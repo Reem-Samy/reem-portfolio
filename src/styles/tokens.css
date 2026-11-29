@@ -1,10 +1,23 @@
 /*
  * Design tokens as CSS custom properties.
  *
- * Populated from the Figma design's variables and styles (colors, typography,
- * spacing, radii, shadows, breakpoints-related values). Only values that exist
- * in the design belong here — intentionally empty until the design is inspected.
+ * Only values from Reem's design belong here. The colour palette below is the
+ * brand palette Reem provided; typography, spacing, radii, and other tokens
+ * are added as the design is inspected.
  */
 
 :root {
+  /* ---------- Brand colour palette ---------- */
+  --color-midnight-base: #0d0821;
+  --color-deep-plum: #241a3f;
+  --color-muted-purple: #473b5f;
+  --color-electric-violet: #812afa;
+  --color-soft-lilac: #a855f7;
+  --color-soft-white: #f5f3ff;
+  --color-warm-gold: #fbd881;
+  --color-golden-glow: #e2ae6d;
+
+  /* ---------- Semantic roles ---------- */
+  --color-bg: var(--color-midnight-base);
+  --color-text: var(--color-soft-white);
 }

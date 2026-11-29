@@ -1,0 +1,76 @@
+/*
+ * Preloader styles.
+ * Colours come from the brand palette in tokens.css. The bar is a size
+ * container, so `cqw` units inside it are % of the bar's width.
+ */
+
+.root {
+  /* Bar width ≈ 21% of the viewport, with sensible limits on small and large screens. */
+  --bar-width: clamp(96px, 21vw, 360px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  /* Temporary system font until the design's typeface is confirmed. */
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-soft-white);
+}
+
+/*
+ * The bar and the panel move together. Whatever is left of the bar is
+ * uncovered, revealing the site behind. The panel is wider than the viewport
+ * so the lean never exposes its right end.
+ */
+.sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  width: calc(var(--bar-width) + 130vw);
+  transform-origin: 0 100%;
+  will-change: transform;
+}
+
+.bar {
+  position: relative;
+  flex: 0 0 var(--bar-width);
+  container-type: inline-size;
+  background: linear-gradient(
+    180deg,
+    var(--color-midnight-base) 0%,
+    var(--color-midnight-base) 25%,
+    var(--color-deep-plum) 60%,
+    color-mix(in srgb, var(--color-electric-violet) 35%, var(--color-muted-purple)) 100%
+  );
+}
+
+.panel {
+  flex: 1 1 auto;
+  background: var(--color-deep-plum);
+}
+
+.percent {
+  position: absolute;
+  top: max(12px, 3.5cqw);
+  left: 6cqw;
+  margin: 0;
+  font-size: max(24px, 27cqw);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.loading {
+  position: absolute;
+  bottom: max(12px, 4cqw);
+  left: 6cqw;
+  margin: 0;
+  font-size: max(9px, 4.2cqw);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}

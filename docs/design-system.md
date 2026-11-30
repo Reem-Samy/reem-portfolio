@@ -90,6 +90,7 @@ Sizes scale fluidly down to proposed small-screen minimums (for example 96px →
 | **Form field** | 972×77 (message 203), `--surface-violet-tint`, 0.8px `#D387FE` border, radius 12, 44–50px icon, placeholder 20px Space Grotesk Medium at `rgb(76 25 148 / 72%)` |
 | **Contact panel** | `#EBDCE6`, 2px `#E0A84E` border, radius 70, gold panel glow + inset glow |
 | **Footer CTA** | "HAVE AN IDEA?" label, "LET'S CREATE SOMETHING TOGETHER." heading, line, gold button, liquid-wave 3D render on the right |
+| **Preloader** | Base background + faint animated grain · "LOADING" rows at the top (moving left) and bottom (moving right), Space Grotesk Medium, 24% tracking, `#DBD9E5` · original REEM logo (`public/brand/reem-logo.webp`) as the progress bar: traced outline when empty, filled bottom-up with the full-colour logo as the page loads. Sizes, speeds, and exit motion are proposed (no Figma frame) |
 | **Footer** | Gold gradient divider · R logo 90×91 · vertical divider · links 16px gap 49 · social links (42px icons, 18px labels, gap 55) · divider · copyright 16px |
 
 Icons come from Iconify sets (akar-icons, clarity, ant-design, famicons, andrsrxn, energy-icons, iconamoon). Export them from Figma as SVGs when each component is built.

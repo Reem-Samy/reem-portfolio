@@ -1,0 +1,33 @@
+/*
+ * Endless "LOADING" row.
+ * Type follows the design system's eyebrow label (Space Grotesk, uppercase,
+ * 24% tracking) at a smaller, proposed size: 12px on phones up to 16px on
+ * desktop. Body text colour #DBD9E5.
+ */
+
+.marquee {
+  overflow: hidden;
+  width: 100%;
+  /* Clip the glyphs' side bearings cleanly at the screen edges. */
+  contain: paint;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.word {
+  flex: none;
+  /* Spacing lives inside each word so both halves of the track are identical. */
+  padding-inline: 3.5em;
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 0.62rem + 0.45vw, 1rem);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text-body);
+}

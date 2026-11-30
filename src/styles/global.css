@@ -1,8 +1,8 @@
 /*
- * Global base styles — a minimal, design-neutral reset.
- * Visual styling (colors, typography, spacing) comes from the design via
- * tokens.css and component-level CSS Modules. Only the page's base background
- * and text colour are set here, from the brand palette.
+ * Global base styles: a minimal reset plus the site-wide defaults from the
+ * design system (page colours, body typeface, heading typeface, focus ring).
+ * Everything else is styled in tokens.css, typography.css, utilities.css,
+ * and component-level CSS Modules.
  */
 
 *,
@@ -21,8 +21,32 @@ body {
   min-height: 100vh;
   background-color: var(--color-bg);
   color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+}
+
+p {
+  margin: 0;
+}
+
+/* Visible keyboard focus in the brand gold. */
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
 }
 
 img,

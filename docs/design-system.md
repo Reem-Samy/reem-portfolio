@@ -1,0 +1,111 @@
+# Reem Portfolio — Design System
+
+Reference for building every page consistently. The source of truth is the Figma file **Reem Samy Portfolio** (page "screens"): **Home** (`331:5`), **About** (`251:48`), **Skills & Tools** (`251:546`), and **Contact** (`251:1777`). All values come from the layers' own properties; the file has no Figma variables or text styles.
+
+Tokens live in [`src/styles/tokens.css`](../src/styles/tokens.css), text styles in [`src/styles/typography.css`](../src/styles/typography.css), and shared helpers in [`src/styles/utilities.css`](../src/styles/utilities.css).
+
+## Visual direction
+
+Futuristic, night-sky purple with warm gold light. Large uppercase Space Grotesk headings where the final word glows gold, glossy purple-and-gold 3D renders as hero art, neon-style gold glows on buttons and cards, and translucent lilac or gold "glass" surfaces.
+
+## Frame & grid
+
+| Property | Value |
+| --- | --- |
+| Design frame | 1728 × 1117 (MacBook Pro 16″); Home sections are one frame tall |
+| Side margins | 84px → content width 1560px (`.container`) |
+| Navigation group | 1259px wide, centred (logo at x 234, CTA ends at x 1493) |
+| Breakpoints | Desktop only in Figma. Proposed: mobile < 768, tablet 768–1199, desktop ≥ 1200 |
+
+## Colour
+
+| Role | Value | Token |
+| --- | --- | --- |
+| Section background | gradient `#0A0820` → `#413369` → `#473A5F` (angle varies per section) | `--gradient-section-*` |
+| Contact page background | gradient `#0A0820` → `#0C0323` → `#06021A` | `--gradient-page-contact` |
+| Heading text | `#F5F3FF` | `--color-text-heading` |
+| Body text | `#DBD9E5` | `--color-text-body` |
+| Gold highlight text | gradient `#F8FE8D` → `#ED9E56` | `--gradient-text-gold` |
+| Section label | text `#F1C36C`, bar `#FBD881` + `#F89722` glow | `--color-gold-400`, `--color-gold-300` |
+| Gold button | gradient `#FADE85` → `#E0A84E`, text `#140612` | `--gradient-gold-fill` |
+| Electric violet | `#812AFA` (active indicator) | `--color-violet-600` |
+| Lilac accent | `#D387FE` (nav pill tint, field/card borders, role text) | `--color-lilac-300` |
+| Light panel | `#EBDCE6` (contact form) | `--color-panel-light` |
+
+**Brand palette vs. Figma:** the palette Reem provided is kept as `--color-midnight-base`, `--color-deep-plum`, etc. Figma's darkest background stop is `#0A0820`, while the palette's Midnight Base is `#0D0821`. Deep Plum, Soft Lilac, and Golden Glow do not appear in the inspected frames.
+
+## Typography
+
+| Style | Font | Size / line-height / tracking | Class |
+| --- | --- | --- | --- |
+| Display (page hero) | Space Grotesk Bold | 96 / 1.18 / 10% | `.type-display` |
+| Section heading | Space Grotesk Bold | 64 / 1.18 / 10% | `.type-heading` |
+| Panel heading | Space Grotesk Bold | 60 / 1.37 / 10% | `.type-heading-panel` |
+| Eyebrow label | Space Grotesk Bold, uppercase | 24 / 1.18 / 24% | `.type-eyebrow` |
+| Value card title | Space Grotesk Bold | 32 / 1.8 | `.type-title-lg` |
+| Card title | Space Grotesk Bold | 24 / 1.5 | `.type-title` |
+| Project title | Space Grotesk Bold | 22 / 1.64 | `.type-title-sm` |
+| Timeline title / field text | Space Grotesk Medium | 20 / 1.8 | `.type-subtitle` |
+| Button / nav | Space Grotesk Bold | 20 / 1.18 | `.type-button`, `.type-nav` |
+| Large button | Space Grotesk Bold | 24 / 1.18 | `.type-button-lg` |
+| Numbers "01"–"04" | Space Grotesk Bold | 20 / 1.18 / 10% | `.type-number` |
+| Intro paragraph | Montserrat Medium | 24 / 1.8 | `.type-body-xl` |
+| Paragraph | Montserrat Medium | 20 / 1.8 | `.type-body` |
+| List / short line | Montserrat Medium | 20 / 1.64 | `.type-body-list` |
+| Card description | Montserrat Medium | 18 / 1.8 | `.type-body-sm` |
+| Caption / footer | Montserrat Medium | 16 / 1.64 | `.type-caption` |
+| Quote card | Montserrat Black | 32 / 1.8 | `.type-quote` |
+
+Sizes scale fluidly down to proposed small-screen minimums (for example 96px → 44px, 64px → 36px, 20px → 16px) and reach the exact Figma size at 1728px.
+
+## Effects
+
+| Effect | Value | Token |
+| --- | --- | --- |
+| Gold button glow | 4 layered `#F89722` drop shadows + inset `#F89722` glow | `--glow-gold-button`, `--glow-gold-button-inset` |
+| Violet button glow | same stack in `rgb(149 0 229)` | `--glow-violet-button` |
+| Gold outline glow | `0 0 5.2px` + `0 0 5.5px #E0A84E` | `--glow-gold-outline` |
+| Label bar glow | `0 0 8px #F89722` | `--glow-label-bar` |
+| Gold card glow | `0 0 17.6px #E0A84E` | `--glow-gold-card` |
+| Glass highlight | `inset 2px 4px 13.4px rgb(255 255 255 / 40%)` | `--highlight-glass-inset` |
+| Gold button texture | grain image tiled at 307.2px, 40% opacity, `plus-lighter` blend | asset to export with the button |
+
+## Components
+
+| Component | Spec |
+| --- | --- |
+| **Navigation** | Logo 144×44 · pill 646×74, `--surface-nav`, radius 59 · links 20px Space Grotesk Bold, gap 50 · active link: white border (1px sides, 2px top/bottom), radius 37, height 30, gold glow · "LET'S TALK" gold button on the right. Home hero variant: logo + CTA only, at 84px margins |
+| **Gold button** | Height 46, padding 10/28, radius 37, 1px white border, gold gradient, gold glow, text 20px `#140612`, 24px arrow icon, gap 8. Large variant (SUBMIT): padding 27/114, text 24px, 32px icon |
+| **Outline button** | 1.5px `#FADE85` border, radius 34, padding 11/29, gold outline glow, text 20px `#F5F3FF` |
+| **Violet outline button** | 1px white border, radius 37, padding 10/28, violet glow ("VIEW ALL PROJECTS") |
+| **Section label** | 6×28 bar `#FBD881` (radius 0 9 16 0, glow) + 23px gap + eyebrow text |
+| **Section heading** | 64px uppercase; last word(s) in gold gradient; optional 135px gold underline 16px below |
+| **Project card** | Rounded glass frame image, screenshot radius 24–26, title 22px + category 18px, 52px circular arrow button; side cards fanned at ±20° with 50%/30% plum scrim |
+| **Carousel indicator** | 92px bars, gap 7, radius 29; active 6px `#812AFA`/`#A05DFF`, inactive 3px `#8C8998` |
+| **Gold glass card** | `--surface-gold-tint`, 0.8px `#FADE85` border, radius 14 (timeline/values) or 27 (contact links) |
+| **Lilac glass card** | `--surface-lilac-tint`, 0.8px `#D387FE` border, radius 27, glass inset highlight (skill cards) |
+| **Quote card** | `--surface-night-tint`, `#E0A84E` border (3px top/left, 1px right/bottom), radius 23, gold card glow |
+| **Icon tile** | 100×100, `--surface-gold-tint-strong`, 0.8px `#FADE85` border, radius 14, 71px gold line icon |
+| **Timeline** | Gold line with glowing dots; cards 317×354 with icon, date (20px `#FADE85`, gold underline), title, description |
+| **Form field** | 972×77 (message 203), `--surface-violet-tint`, 0.8px `#D387FE` border, radius 12, 44–50px icon, placeholder 20px Space Grotesk Medium at `rgb(76 25 148 / 72%)` |
+| **Contact panel** | `#EBDCE6`, 2px `#E0A84E` border, radius 70, gold panel glow + inset glow |
+| **Footer CTA** | "HAVE AN IDEA?" label, "LET'S CREATE SOMETHING TOGETHER." heading, line, gold button, liquid-wave 3D render on the right |
+| **Footer** | Gold gradient divider · R logo 90×91 · vertical divider · links 16px gap 49 · social links (42px icons, 18px labels, gap 55) · divider · copyright 16px |
+
+Icons come from Iconify sets (akar-icons, clarity, ant-design, famicons, andrsrxn, energy-icons, iconamoon). Export them from Figma as SVGs when each component is built.
+
+## Decorative assets
+
+Glossy purple/gold 3D renders: the ID-badge hero, a liquid blob (Home about), a liquid wave (footer CTA), a ribbon knot (About story), a VR-headset bust (About values), a robotic hand (Skills hero), a tool orbit (Skills toolkit), a telephone (Contact), and a device mockup (Contact). Export each one from Figma at full resolution when its section is built. Don't redraw them.
+
+## Candidates for motion (no behaviour decided yet)
+
+Preloader → hero hand-off, the ID badge and its orbit rings, the role titles around the badge, 3D renders (float or parallax), the fanned project carousel, card and button hover states, the timeline line and dots, the tool orbit, the contact telephone cord, section reveals on scroll, and page transitions.
+
+## Conventions
+
+- Use tokens and text-style classes. Never hard-code a colour, size, radius, or shadow that has a token.
+- One folder per component: `ComponentName/ComponentName.tsx` + `ComponentName.module.css`.
+- Reuse global classes from a CSS Module with `composes: type-heading from global;`.
+- Gradient words: wrap them in a `<span>` with a `.text-gradient-*` class inside the heading.
+- Values that aren't in Figma (tablet and mobile layouts, hover states, motion) must be marked as proposed and confirmed with Reem.

@@ -1,0 +1,76 @@
+/*
+ * Shared utilities for patterns that repeat across the design.
+ * Component-specific styling belongs in each component's CSS Module.
+ */
+
+/* Centred content column: 1560px max width with the design's 84px side margins. */
+.container {
+  width: min(100% - 2 * var(--layout-gutter), var(--layout-content-max));
+  margin-inline: auto;
+}
+
+/*
+ * Gradient text — the design highlights key words ("ACTUALLY USE.", "WORK",
+ * "PURPOSE.") with vertical gradients. Fallback colour first for browsers
+ * without background-clip: text.
+ */
+.text-gradient-gold,
+.text-gradient-gold-soft,
+.text-gradient-violet,
+.text-gradient-lilac,
+.text-gradient-orchid {
+  color: var(--color-gold-300);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-gold {
+  background-image: var(--gradient-text-gold);
+}
+
+.text-gradient-gold-soft {
+  background-image: var(--gradient-text-gold-soft);
+}
+
+.text-gradient-violet {
+  color: var(--color-violet-550);
+  background-image: var(--gradient-text-violet);
+}
+
+.text-gradient-lilac {
+  color: var(--color-lilac-200);
+  background-image: var(--gradient-text-lilac);
+}
+
+.text-gradient-orchid {
+  color: var(--color-lilac-300);
+  background-image: var(--gradient-text-orchid);
+}
+
+/* Solid text colours used in the design */
+.text-heading {
+  color: var(--color-text-heading);
+}
+
+.text-body {
+  color: var(--color-text-body);
+}
+
+.text-gold {
+  color: var(--color-gold-400);
+}
+
+/* Visually hidden but available to screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

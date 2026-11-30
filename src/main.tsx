@@ -5,6 +5,8 @@ import { RouterProvider } from 'react-router/dom'
 import { router } from './config/router'
 import './styles/tokens.css'
 import './styles/global.css'
+import './styles/typography.css'
+import './styles/utilities.css'
 
 const rootElement = document.getElementById('root')
 

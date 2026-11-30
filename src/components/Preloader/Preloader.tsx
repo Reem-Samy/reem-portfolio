@@ -12,10 +12,14 @@ interface PreloaderProps {
   onComplete: () => void
 }
 
-/** Easing factor for the displayed progress chasing the real progress (per 60 fps frame). */
-const PROGRESS_SMOOTHING = 0.1
+/** Share of the remaining gap the fill closes per 60 fps frame (softens starts and stops). */
+const PROGRESS_SMOOTHING = 0.08
+/** Gap below which the fill counts as complete (well under a pixel of logo height). */
+const COMPLETE_THRESHOLD = 0.002
 
 const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1)
+/** Paced fill curve: starts and ends softly over the minimum duration. */
+const paceFill = gsap.parseEase('sine.inOut')
 
 /**
  * Full-screen site preloader.
@@ -92,13 +96,18 @@ export function Preloader({ onComplete }: PreloaderProps) {
         return
       }
 
-      // Follow the real progress, but never faster than the minimum fill duration.
+      // The fill follows an eased timeline over the minimum duration, but never
+      // passes the real progress: while an asset is still loading it waits.
       const elapsedRatio = clamp01((performance.now() - startedAt) / PRELOADER_TIMING.minProgressMs)
-      const target = Math.min(realProgress, elapsedRatio)
-      const step = Math.min(1, PROGRESS_SMOOTHING * gsap.ticker.deltaRatio(60))
-      shownProgress += (target - shownProgress) * step
+      const target = Math.min(realProgress, paceFill(elapsedRatio))
 
-      if (target >= 1 && 1 - shownProgress < 0.003) {
+      // Close the gap smoothly, with a speed limit so catching up after a wait never jumps.
+      const frameRatio = gsap.ticker.deltaRatio(60)
+      const gap = target - shownProgress
+      const maxStep = (PRELOADER_TIMING.maxFillRatePerS * frameRatio) / 60
+      shownProgress += Math.min(gap * Math.min(1, PROGRESS_SMOOTHING * frameRatio), maxStep)
+
+      if (target >= 1 && 1 - shownProgress < COMPLETE_THRESHOLD) {
         isFinished = true
         gsap.ticker.remove(tick)
         logoRef.current?.setProgress(1)
@@ -112,18 +121,22 @@ export function Preloader({ onComplete }: PreloaderProps) {
     function playExit() {
       ctx.add(() => {
         const finish = () => onCompleteRef.current()
+        const total = PRELOADER_TIMING.exitDurationS
+        // The complete logo holds for `completeHoldS`, then the exit runs for exactly `exitDurationS`.
         const exit = gsap.timeline({ delay: PRELOADER_TIMING.completeHoldS, onComplete: finish })
 
         if (prefersReducedMotion) {
-          exit.to(root, { autoAlpha: 0, duration: 0.4, ease: 'power1.out' })
+          exit.to(root, { autoAlpha: 0, duration: total, ease: 'sine.inOut' })
           return
         }
 
+        // Rows glide off first, the logo eases forward and fades, and the
+        // overlay dissolves over the second half so the page appears softly.
         exit
-          .to(topRow, { yPercent: -100, autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, 0)
-          .to(bottomRow, { yPercent: 100, autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, 0)
-          .to(logoStage, { scale: 1.06, autoAlpha: 0, duration: 0.6, ease: 'power2.inOut' }, 0.1)
-          .to(root, { autoAlpha: 0, duration: 0.5, ease: 'power1.inOut' }, 0.35)
+          .to(topRow, { yPercent: -100, autoAlpha: 0, duration: total * 0.6, ease: 'power2.inOut' }, 0)
+          .to(bottomRow, { yPercent: 100, autoAlpha: 0, duration: total * 0.6, ease: 'power2.inOut' }, 0)
+          .to(logoStage, { scale: 1.06, autoAlpha: 0, duration: total * 0.75, ease: 'power2.inOut' }, 0)
+          .to(root, { autoAlpha: 0, duration: total * 0.5, ease: 'sine.inOut' }, total * 0.5)
       })
     }
 

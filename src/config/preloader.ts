@@ -10,13 +10,20 @@ export const CRITICAL_ASSETS: readonly string[] = []
 
 export const PRELOADER_TIMING = {
   /**
-   * Shortest time the fill takes to reach 100%. On a fast or cached load the
-   * real progress is instant, so this keeps the fill readable without holding
-   * slow loads back (they follow the real progress).
+   * Shortest time the logo fill takes from 0% to 100%. The fill follows a
+   * gentle ease-in-out over this time, and never runs ahead of the real
+   * loading progress, so slow loads simply take longer.
    */
-  minProgressMs: 1500,
+  minProgressMs: 5000,
+  /**
+   * Fastest the fill may move (share of the logo per second) when it catches
+   * up after waiting for a slow asset, so progress never jumps.
+   */
+  maxFillRatePerS: 0.4,
   /** How long the completed logo stays on screen before the exit transition (seconds). */
-  completeHoldS: 0.45,
+  completeHoldS: 0.5,
+  /** Total length of the exit transition into the page (seconds). */
+  exitDurationS: 0.8,
   /** Safety limit: the site is revealed after this time even if an asset never finishes. */
-  maxWaitMs: 10000,
+  maxWaitMs: 15000,
 } as const

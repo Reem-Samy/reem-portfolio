@@ -1,13 +1,19 @@
 /*
- * Design tokens as CSS custom properties.
+ * Design tokens — Reem Portfolio.
  *
- * Only values from Reem's design belong here. The colour palette below is the
- * brand palette Reem provided; typography, spacing, radii, and other tokens
- * are added as the design is inspected.
+ * Source of truth: the Figma file "Reem Samy Portfolio" (Home, About,
+ * Skills & Tools, Contact frames, 1728px desktop). The file defines no Figma
+ * variables, so every value below is taken from the layers' own properties.
+ * Values marked "proposed" are not in the design (it has no tablet/mobile
+ * frames) and exist only to make the desktop design responsive.
+ *
+ * Desktop reference: 1728 × 1117 frame, 84px side margins, 1560px content.
  */
 
 :root {
-  /* ---------- Brand colour palette ---------- */
+  /* ======================================================================
+   * Colour — brand palette (provided by Reem)
+   * ==================================================================== */
   --color-midnight-base: #0d0821;
   --color-deep-plum: #241a3f;
   --color-muted-purple: #473b5f;
@@ -17,7 +23,263 @@
   --color-warm-gold: #fbd881;
   --color-golden-glow: #e2ae6d;
 
-  /* ---------- Semantic roles ---------- */
+  /* ======================================================================
+   * Colour — values used in the Figma layers
+   * ==================================================================== */
+
+  /* Backgrounds (gradient stops) */
+  --color-night-900: #06021a;
+  --color-night-800: #0a0820;
+  --color-night-750: #0c0323;
+  --color-indigo-700: #413369;
+  --color-plum-700: #473a5f;
+  --color-plum-800: #211539;
+
+  /* Text */
+  --color-text-heading: var(--color-soft-white); /* #F5F3FF */
+  --color-text-body: #dbd9e5;
+  --color-text-pure: #ffffff;
+  --color-text-on-gold: #140612;
+
+  /* Gold family */
+  --color-gold-100: #f8fe8d;
+  --color-gold-200: #fade85;
+  --color-gold-300: var(--color-warm-gold); /* #FBD881 — label bar */
+  --color-gold-400: #f1c36c; /* section label text */
+  --color-gold-500: #e0a84e;
+  --color-gold-600: #ed9e56;
+  --color-gold-700: #f89722; /* glow colour */
+  --color-gold-800: #cb8500; /* label on light panels */
+
+  /* Violet / lilac family */
+  --color-lilac-200: #ccb5ff;
+  --color-lilac-300: #d387fe;
+  --color-lilac-400: #c07eff;
+  --color-violet-400: #b97af7;
+  --color-violet-450: #a05dff;
+  --color-violet-500: #9864f8;
+  --color-violet-550: #8b5cf6;
+  --color-violet-600: var(--color-electric-violet); /* #812AFA */
+  --color-magenta-500: #db1fff;
+  --color-magenta-450: #e040ff;
+  --color-magenta-700: #9200ae;
+  --color-violet-glow: #9500e5;
+  --color-ink-violet: #4c1994; /* placeholder text on light panel (at 72%) */
+
+  /* Neutrals */
+  --color-neutral-400: #8c8998; /* inactive carousel indicator */
+  --color-panel-light: #ebdce6; /* contact form panel */
+
+  /* ======================================================================
+   * Semantic roles
+   * ==================================================================== */
   --color-bg: var(--color-midnight-base);
   --color-text: var(--color-soft-white);
+  --color-accent: var(--color-gold-300);
+  --color-focus-ring: var(--color-gold-200);
+
+  /* ======================================================================
+   * Gradients
+   * ==================================================================== */
+
+  /* Section backgrounds: dark night → indigo → plum, at a per-section angle. */
+  --gradient-section-stops: var(--color-night-800) 20.161%, var(--color-indigo-700) 52.95%,
+    var(--color-plum-700) 86.01%;
+  --gradient-section-hero: linear-gradient(251.98deg, var(--gradient-section-stops));
+  --gradient-section-roles: linear-gradient(
+    105.48deg,
+    var(--color-night-800) 10.33%,
+    var(--color-indigo-700) 43.542%,
+    var(--color-plum-700) 77.029%
+  );
+  --gradient-section-about: linear-gradient(
+    66.9deg,
+    var(--color-night-800) 15.269%,
+    var(--color-indigo-700) 47.429%,
+    var(--color-plum-700) 79.855%
+  );
+  --gradient-section-work: linear-gradient(
+    175.84deg,
+    var(--color-night-800) 13.037%,
+    var(--color-indigo-700) 40.548%,
+    var(--color-plum-700) 94.577%
+  );
+  --gradient-section-cta: linear-gradient(
+    180.46deg,
+    var(--color-night-800) 17.275%,
+    var(--color-indigo-700) 40.398%,
+    var(--color-plum-800) 98.549%
+  );
+  --gradient-page-contact: linear-gradient(
+    264.14deg,
+    var(--color-night-800) 20.161%,
+    var(--color-night-750) 52.95%,
+    var(--color-night-900) 86.01%
+  );
+
+  /* Text gradients (used with background-clip: text) */
+  --gradient-text-gold: linear-gradient(180deg, var(--color-gold-100), var(--color-gold-600));
+  --gradient-text-gold-soft: linear-gradient(180deg, #f1c36b, #eea95d);
+  --gradient-text-gold-number: linear-gradient(90deg, var(--color-gold-200), var(--color-gold-700) 18.269%);
+  --gradient-text-violet: linear-gradient(180deg, var(--color-violet-550), var(--color-magenta-500));
+  --gradient-text-lilac: linear-gradient(180deg, var(--color-lilac-200), var(--color-magenta-450));
+  --gradient-text-orchid: linear-gradient(
+    177.88deg,
+    var(--color-lilac-300) 3.4645%,
+    var(--color-violet-400) 38.652%,
+    var(--color-magenta-700) 73.84%
+  );
+
+  /* Fills */
+  --gradient-gold-fill: linear-gradient(180deg, var(--color-gold-200), var(--color-gold-500));
+  --gradient-violet-fill: linear-gradient(
+    180deg,
+    var(--color-lilac-400),
+    var(--color-violet-500) 50.343%,
+    var(--color-magenta-500)
+  );
+
+  /* ======================================================================
+   * Translucent surfaces
+   * ==================================================================== */
+  --surface-nav: rgb(211 135 254 / 18%);
+  --surface-gold-tint: rgb(250 222 133 / 8%);
+  --surface-gold-tint-strong: rgb(250 222 133 / 9%);
+  --surface-lilac-tint: rgb(211 135 254 / 8%);
+  --surface-violet-tint: rgb(129 42 250 / 8%);
+  --surface-night-tint: rgb(10 8 32 / 21%);
+  --surface-image-scrim: rgb(71 58 95 / 50%);
+  --surface-image-scrim-soft: rgb(71 58 95 / 30%);
+  --color-placeholder-on-light: rgb(76 25 148 / 72%);
+
+  /* ======================================================================
+   * Borders
+   * ==================================================================== */
+  --border-hairline: 0.8px;
+  --border-thin: 1px;
+  --border-button-outline: 1.5px;
+  --border-panel: 2px;
+  --border-frame: 4px;
+
+  /* ======================================================================
+   * Shadows & glows
+   * ==================================================================== */
+  --glow-gold-button:
+    0 42px 107px 0 rgb(248 151 34 / 34%), 0 24.721px 32.257px 0 rgb(248 151 34 / 19%),
+    0 10.268px 13.398px 0 rgb(248 151 34 / 22%), 0 3.714px 4.846px 0 rgb(248 151 34 / 15%);
+  --glow-gold-button-inset: inset 0 1px 18px 0 var(--color-gold-700), inset 0 1px 4px 0 var(--color-gold-700);
+  --glow-violet-button:
+    0 42px 107px 0 rgb(149 0 229 / 34%), 0 24.721px 32.257px 0 rgb(149 0 229 / 19%),
+    0 10.268px 13.398px 0 rgb(149 0 229 / 22%), 0 3.714px 4.846px 0 rgb(149 0 229 / 15%);
+  --glow-gold-outline: 0 0 5.2px 0 var(--color-gold-500), 0 0 5.5px 0 var(--color-gold-500);
+  --glow-label-bar: 0 0 8px 0 var(--color-gold-700);
+  --glow-gold-card: 0 0 17.6px 0 var(--color-gold-500);
+  --glow-gold-panel: 0 0 6.8px 0 var(--color-gold-200), 0 0 8.9px 0 var(--color-gold-200);
+  --glow-gold-panel-inset: inset 0 4px 4px 0 var(--color-gold-200);
+  --highlight-glass-inset: inset 2px 4px 13.4px 0 rgb(255 255 255 / 40%);
+
+  /* ======================================================================
+   * Typography — families & weights
+   * ==================================================================== */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Montserrat', system-ui, sans-serif;
+
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  /*
+   * Type scale. The first value in each clamp() is a proposed small-screen
+   * minimum; the last value is the exact Figma desktop size. Sizes scale
+   * fluidly between a 375px and a 1728px viewport.
+   */
+  --font-size-display-xl: clamp(2.75rem, 1.849rem + 3.843vw, 6rem); /* 96px — page hero */
+  --font-size-display-lg: clamp(2.25rem, 1.765rem + 2.069vw, 4rem); /* 64px — section heading, hero name */
+  --font-size-display-md: clamp(2.125rem, 1.675rem + 1.922vw, 3.75rem); /* 60px — contact heading */
+  --font-size-title-lg: clamp(1.5rem, 1.361rem + 0.591vw, 2rem); /* 32px */
+  --font-size-title-md: clamp(1.25rem, 1.181rem + 0.296vw, 1.5rem); /* 24px — card titles, eyebrow, large body */
+  --font-size-title-sm: clamp(1.125rem, 1.056rem + 0.296vw, 1.375rem); /* 22px — project card title */
+  --font-size-body-lg: clamp(1rem, 0.931rem + 0.296vw, 1.25rem); /* 20px — body, buttons, nav */
+  --font-size-body-md: clamp(1rem, 0.965rem + 0.148vw, 1.125rem); /* 18px */
+  --font-size-body-sm: 1rem; /* 16px */
+
+  --line-height-tight: 1.18; /* headings, labels, nav */
+  --line-height-snug: 1.37; /* contact heading */
+  --line-height-card-title: 1.5;
+  --line-height-role: 1.6;
+  --line-height-list: 1.64; /* lists, short lines, project captions */
+  --line-height-body: 1.8; /* paragraphs */
+
+  /* Letter spacing — Figma uses 10% on display text, 24% on eyebrow labels. */
+  --tracking-display: 0.1em;
+  --tracking-eyebrow: 0.24em;
+  --tracking-number: 0.1em;
+
+  /* ======================================================================
+   * Layout & spacing
+   * ==================================================================== */
+  --layout-design-width: 1728px;
+  --layout-content-max: 1560px;
+  --layout-gutter: clamp(1rem, 4.861vw, 5.25rem); /* 84px at 1728px; proposed minimum 16px */
+  --layout-section-height: 1117px; /* desktop frame height of full-screen sections */
+
+  /* Spacing steps observed in the design (px) */
+  --space-2xs: 0.375rem; /* 6px */
+  --space-xs: 0.5rem; /* 8px — icon/text gap in buttons */
+  --space-sm: 1rem; /* 16px — heading → underline */
+  --space-md: 1.1875rem; /* 19px — button group gap */
+  --space-lg: 1.8125rem; /* 29px — eyebrow/heading/body stack */
+  --space-xl: 2.3125rem; /* 37px — CTA stack */
+  --space-2xl: 2.5625rem; /* 41px — hero stack */
+  --space-3xl: 3.0625rem; /* 49px — eyebrow → heading (Skills) */
+  --space-4xl: 3.125rem; /* 50px — nav link gap */
+  --space-5xl: 4.1875rem; /* 67px — paragraph → quote card */
+
+  /* ======================================================================
+   * Radii
+   * ==================================================================== */
+  --radius-field: 12px;
+  --radius-card-sm: 14px; /* timeline cards, icon tiles */
+  --radius-badge: 19px;
+  --radius-card-quote: 23px;
+  --radius-image: 24px;
+  --radius-project: 26px;
+  --radius-card: 27px; /* skill cards, contact cards */
+  --radius-indicator: 29px;
+  --radius-button-outline: 34px;
+  --radius-button: 37px;
+  --radius-nav: 59px;
+  --radius-panel: 70px;
+  --radius-portrait: 124px;
+  --radius-label-bar: 0 9px 16px 0;
+
+  /* ======================================================================
+   * Component dimensions
+   * ==================================================================== */
+  --size-label-bar-width: 6px;
+  --size-label-bar-height: 28px;
+  --size-label-gap: 23px; /* bar → label text */
+  --size-heading-underline: 135px;
+  --size-icon-sm: 24px;
+  --size-icon-md: 42px;
+  --size-icon-lg: 48px;
+  --size-icon-xl: 71px;
+  --size-button-height: 46px;
+
+  /* ======================================================================
+   * Breakpoints (reference only — CSS custom properties cannot be used in
+   * media queries). Proposed: the design has desktop frames only.
+   *   mobile   < 768px
+   *   tablet   768px – 1199px
+   *   desktop  ≥ 1200px (design reference 1728px)
+   * ==================================================================== */
+
+  /* ======================================================================
+   * Layering
+   * ==================================================================== */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-nav: 100;
+  --z-overlay: 500;
+  --z-preloader: 1000;
 }

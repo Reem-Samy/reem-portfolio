@@ -32,7 +32,7 @@ Futuristic, night-sky purple with warm gold light. Large uppercase Space Grotesk
 | Lilac accent | `#D387FE` (nav pill tint, field/card borders, role text) | `--color-lilac-300` |
 | Light panel | `#EBDCE6` (contact form) | `--color-panel-light` |
 
-**Brand palette vs. Figma:** the palette Reem provided is kept as `--color-midnight-base`, `--color-deep-plum`, etc. Figma's darkest background stop is `#0A0820`, while the palette's Midnight Base is `#0D0821`. Deep Plum, Soft Lilac, and Golden Glow do not appear in the inspected frames.
+**Brand palette vs. Figma:** the palette Reem provided is kept as `--color-midnight-base`, `--color-deep-plum`, etc. The site's base background (`--color-bg`) is Figma's `#0A0820`, chosen by Reem over the palette's Midnight Base `#0D0821`. Deep Plum, Soft Lilac, and Golden Glow do not appear in the inspected frames.
 
 ## Typography
 

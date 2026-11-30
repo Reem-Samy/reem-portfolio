@@ -73,7 +73,7 @@
   /* ======================================================================
    * Semantic roles
    * ==================================================================== */
-  --color-bg: var(--color-midnight-base);
+  --color-bg: var(--color-night-800); /* #0A0820 — Figma's base background (Reem's choice over #0D0821) */
   --color-text: var(--color-soft-white);
   --color-accent: var(--color-gold-300);
   --color-focus-ring: var(--color-gold-200);

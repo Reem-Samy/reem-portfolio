@@ -1,0 +1,31 @@
+/*
+ * REEM logo progress indicator.
+ * Width (proposed — no tablet/mobile design): about half the viewport on
+ * desktop, capped at 920px, never narrower than 260px and always inside the
+ * page gutters. The SVG's viewBox keeps the original proportions, so the
+ * height follows and nothing shifts while loading.
+ */
+
+.root {
+  width: min(100vw - 2 * var(--layout-gutter), clamp(260px, 52vw, 920px));
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* The unfilled part: a thin, constant-width outline of the logo at any size. */
+.outline {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text-heading) 62%, transparent);
+  stroke-width: 1.2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Hidden until decoded; ProgressLogo fades it in. */
+.image {
+  opacity: 0;
+}

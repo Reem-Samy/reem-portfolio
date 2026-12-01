@@ -2,11 +2,13 @@
 
 This project includes code adapted from the following third-party work.
 
-## React Bits — Lanyard
+## React Bits — Lanyard and Drift Wall
 
-- Source: https://reactbits.dev/components/lanyard (https://github.com/DavidHDev/react-bits)
-- Used in: `src/components/Lanyard/` (physics, strap rendering, dragging, and render loop, adapted for the Home intro ID badge)
-- License (reproduced in full):
+- Source: https://reactbits.dev/components/lanyard and https://reactbits.dev/components/drift-wall (https://github.com/DavidHDev/react-bits)
+- Used in:
+  - `src/components/Lanyard/` (physics, strap rendering, dragging, and render loop, adapted for the Home intro ID badge)
+  - `src/components/DriftWall/` (perspective wall, column drift, hover lift, and parallax, adapted for the Home project showcase)
+- License (applies to both; reproduced in full):
 
 > MIT + Commons Clause License Condition v1.0
 >

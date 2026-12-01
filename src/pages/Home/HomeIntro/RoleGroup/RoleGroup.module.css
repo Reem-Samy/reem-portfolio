@@ -2,13 +2,14 @@
  * Role group (Figma "Home S2").
  * Desktop: every part is placed at its Figma coordinates on the scaled
  * artboard (`--u` = CSS px per design px, set by the intro stage).
- * Tablet / mobile (proposed): a compact stacked block inside a 2 × 2 grid.
+ * Tablet / mobile (proposed): a stacked block in the intro's 2-column (tablet)
+ * or 1-column (mobile) grid.
  */
 
 .group {
-  /* Sized from the intro's width (`cqw`) so "DEVELOPER" always fits half the screen. */
-  --part-size-heading: min(2.5rem, 5.1cqw);
-  --part-size-text: clamp(0.75rem, 3.4cqw, 1.0625rem);
+  /* Mobile (one column): sized from the intro's width (`cqw`) so the longest word always fits. */
+  --part-size-heading: clamp(1.5rem, 8.2cqw, 2.25rem);
+  --part-size-text: clamp(0.9375rem, 4.2cqw, 1.125rem);
 
   position: relative;
   display: grid;
@@ -69,6 +70,14 @@
 
 .skills li {
   white-space: nowrap;
+}
+
+/* Tablet (two columns): "DEVELOPER" fits half the width. */
+@media (min-width: 768px) {
+  .group {
+    --part-size-heading: min(2.5rem, 5.1cqw);
+    --part-size-text: clamp(1rem, 2.2cqw, 1.125rem);
+  }
 }
 
 /* ---------- Desktop: exact Figma placement on the artboard ---------- */

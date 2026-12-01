@@ -35,11 +35,12 @@ export function badgeScale(width: number, height: number, progress: number) {
     const unit = desktopUnit(width, height)
     return unit * mix(INTRO_SIZE, DESKTOP_FINAL_RATIO, progress)
   }
-  // Tablet / mobile (proposed): the holder spans ~62% of the width at full intro size,
-  // then shrinks so it ends above the top 36% of the screen, leaving room for the role groups.
+  // Tablet / mobile (proposed): at first the holder spans up to 62% of the width
+  // (and 74% of the height), at 85% of that size; it then shrinks so the holder
+  // ends at 40% of the screen height, with the role groups flowing below it.
+  // Mirrored in HomeIntro.module.css (--badge-end) to place the groups.
   const fullIntro = Math.min((width * 0.62) / 527, (height * 0.74) / HOLDER_BOTTOM_DESIGN_Y)
-  const end = Math.min(fullIntro, (height * 0.36) / HOLDER_BOTTOM_DESIGN_Y)
-  // Never start smaller than the final size, so scrolling only ever shrinks the badge.
-  const start = Math.max(fullIntro * INTRO_SIZE, end)
+  const start = fullIntro * INTRO_SIZE
+  const end = Math.min(start, (height * 0.4) / HOLDER_BOTTOM_DESIGN_Y)
   return mix(start, end, progress)
 }

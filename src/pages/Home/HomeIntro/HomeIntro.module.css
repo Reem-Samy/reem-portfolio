@@ -1,33 +1,51 @@
 /*
  * Home intro (Figma "Home S1" → "Home S2").
  *
- * The section is one viewport tall and pinned while the scroll sequence plays.
- * It is a size container, so `cqw`/`cqh` match the 3D canvas exactly.
- * Desktop: content sits on the 1728 × 1117 artboard scaled to fit (`--u`),
- * aligned to the top edge like the badge. Tablet/mobile values are proposed.
+ * Desktop (≥ 1200px): one viewport tall and pinned while the sequence plays.
+ * The section is a size container, so `cqw`/`cqh` match the 3D canvas, and
+ * the content sits on the 1728 × 1117 artboard scaled to fit (`--u`).
+ *
+ * Tablet / mobile (proposed — no Figma frames): the badge stage is one
+ * viewport tall and pinned while the badge shrinks; the role groups follow in
+ * normal flow below it (2 columns on tablet, 1 on mobile). Their top edge is
+ * placed just under the badge's final size, using the same maths as the 3D
+ * badge (`badgeScale` in introLayout.ts).
  */
 
 .intro {
   position: relative;
-  height: 100svh;
-  overflow: hidden;
-  container-type: size;
+  /* Slides over the pinned showcase wall during the hand-off. */
+  z-index: 1;
 }
 
-/* Intro gradient (S1); the final gradient (S2) fades in over it while scrolling. */
-.background {
+/* Final gradient (S2) behind the whole section. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-section-roles);
+}
+
+.stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.stageInner {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 30%;
+}
+
+/* Intro gradient (S1), faded out as the badge transforms. */
+.introBackground {
   position: absolute;
   inset: 0;
   background: var(--gradient-section-hero);
 }
 
-.backgroundFinal {
-  background: var(--gradient-section-roles);
-  opacity: 0;
-}
-
-/* Text layers sit above the canvas but let pointer events reach the card around them. */
-.stage {
+/* Logo + LET'S TALK. Lets pointer events reach the 3D card around them. */
+.artboard {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -35,11 +53,12 @@
 
 .header {
   position: absolute;
-  top: clamp(16px, 4.5cqw, 28px);
+  top: clamp(16px, 4.5vw, 28px);
   inset-inline: var(--layout-gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .header > * {
@@ -47,33 +66,66 @@
 }
 
 .logo {
-  width: clamp(84px, 22cqw, 112px);
+  width: clamp(84px, 22vw, 112px);
 }
 
 .cta {
   font-size: clamp(0.8125rem, 0.7rem + 0.5vw, 1rem);
 }
 
-/* Tablet / mobile: the four groups share a 2 × 2 grid below the raised badge. */
-.roles {
-  position: absolute;
-  top: 39cqh;
-  inset-inline: var(--layout-gutter);
-  bottom: clamp(16px, 4cqh, 40px);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, auto);
-  align-content: space-evenly;
-  gap: clamp(20px, 4cqh, 48px) clamp(16px, 5cqw, 48px);
+/* ---------- Tablet / mobile: roles flow below the pinned badge stage ---------- */
+@media (max-width: 1199.98px) {
+  .intro {
+    container-type: inline-size;
+    padding-bottom: clamp(56px, 12svh, 112px);
+
+    /*
+     * Final badge scale (CSS px per design px), mirroring badgeScale():
+     * 85% of the size that fits 62% of the width / 74% of the height,
+     * capped so the holder ends at 40% of the screen height.
+     */
+    --badge-end: min(calc(0.85 * min(62cqw / 527, 74svh / 1075)), calc(40svh / 1075));
+    /* Lowest point of the badge, including its orbit ribbons (≈ 1120 design px). */
+    --badge-bottom: calc(1120 * var(--badge-end));
+  }
+
+  .roles {
+    position: relative;
+    inset: auto;
+    /* Pull the grid up so it ends its slide just under the badge's final position. */
+    margin-top: calc(var(--badge-bottom) + clamp(24px, 4svh, 40px) - 100svh);
+    padding-inline: var(--layout-gutter);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(40px, 7svh, 64px);
+    pointer-events: auto;
+  }
 }
 
-.roles > * {
-  pointer-events: auto;
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(32px, 6cqw, 72px);
+    max-width: 960px;
+    margin-inline: auto;
+  }
 }
 
 /* ---------- Desktop: the scaled Figma artboard ---------- */
 @media (min-width: 1200px) {
+  .intro {
+    height: 100svh;
+    overflow: hidden;
+    container-type: size;
+  }
+
   .stage {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+
+  .artboard {
     --u: min(100cqw / 1728, 100cqh / 1117);
 
     left: 50%;
@@ -103,11 +155,6 @@
     right: calc(84 * var(--u));
     top: calc(39 * var(--u));
     font-size: max(14px, calc(20 * var(--u)));
-  }
-
-  .roles {
-    inset: 0;
-    display: block;
   }
 
   /* Each group covers the artboard; only its text parts take pointer events. */

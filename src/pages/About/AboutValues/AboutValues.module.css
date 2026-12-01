@@ -1,0 +1,312 @@
+/*
+ * About "My Values" (Figma "about" frame 251:48, 1728px wide; section y
+ * 3940–4960, coordinates below relative to its top):
+ * - label x 84, y 153; title x 90, y 215 (64px, 997 wide);
+ * - cards 514 × 197 at x 90 / 651, y 344 / 580 (gold tint 8%, 0.8px
+ *   #FADE85, radius 14): a 100px icon tile (31 in, centred), 30 gap, 32px
+ *   title + 18px text;
+ * - the character 547 × 705 at x 1187, y 72;
+ * - light curves 773.6 × 274.3 (with glow) at x 864, y 46 and, turned
+ *   180°, at x −79, 70 from the bottom.
+ * `--s` scales Figma sizes with the screen width (text keeps a readable minimum).
+ * Below 1200px (proposed): character, then label, title and the cards.
+ */
+
+.values {
+  --s: min(100vw / 1728, 1.15px);
+
+  position: relative;
+  z-index: 1;
+  /* Overlaps the section above by a pixel, so no hairline shows between their backgrounds. */
+  margin-top: -1px;
+  overflow-x: clip;
+  background: var(--gradient-page-about-hero);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(1075 * var(--s)) calc(547 * var(--s));
+  column-gap: calc(22 * var(--s));
+  align-items: start;
+  width: calc(1728 * var(--s));
+  margin-inline: auto;
+  padding: calc(153 * var(--s) + 1px) 0 calc(243 * var(--s)) calc(90 * var(--s));
+}
+
+/* ---- Light curves ---- */
+
+.curveTop,
+.curveBottom {
+  position: absolute;
+  width: calc(773.6 * var(--s));
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.curveTop {
+  top: calc(45.7 * var(--s));
+  left: calc(864.2 * var(--s));
+}
+
+.curveBottom {
+  bottom: calc(70 * var(--s));
+  left: calc(-79.3 * var(--s));
+  rotate: 180deg;
+}
+
+/* ---- Content ---- */
+
+.content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.label {
+  margin-left: calc(-6 * var(--s));
+  font-size: max(14px, calc(24 * var(--s)));
+}
+
+/* 64px Space Grotesk Bold, 10% tracking. */
+.title {
+  composes: type-heading from global;
+
+  margin-top: calc(34 * var(--s));
+  font-size: max(28px, calc(64 * var(--s)));
+  color: var(--color-text-heading);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(39 * var(--s)) calc(47 * var(--s));
+  margin: calc(53 * var(--s)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cardItem {
+  min-width: 0;
+}
+
+.holo {
+  --holo-radius: 14px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: calc(30 * var(--s));
+  height: 100%;
+  min-height: calc(197 * var(--s));
+  padding: calc(16 * var(--s)) calc(24 * var(--s)) calc(16 * var(--s)) calc(31 * var(--s));
+  border: 0.8px solid var(--color-gold-200);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgb(255 255 255 / 4%), transparent 45%), rgb(250 222 133 / 8%);
+  backdrop-filter: blur(4px);
+}
+
+/* 100px tile (gold tint 9%, 0.8px #FADE85, radius 14) holding the 71px icon. */
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: max(64px, calc(100 * var(--s)));
+  aspect-ratio: 1;
+  border: 0.8px solid var(--color-gold-200);
+  border-radius: 14px;
+  background: rgb(250 222 133 / 9%);
+  backdrop-filter: blur(4px);
+}
+
+.icon {
+  position: relative;
+  width: 71%;
+  aspect-ratio: 1;
+}
+
+.icon img {
+  position: absolute;
+  max-width: none;
+}
+
+.cardText {
+  min-width: 0;
+}
+
+/* 32px Space Grotesk Bold (white) and 18px Montserrat Medium (#DBD9E5). */
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: max(20px, calc(32 * var(--s)));
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5;
+  color: #fff;
+}
+
+.cardBody {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: max(14px, calc(18 * var(--s)));
+  font-weight: var(--font-weight-medium);
+  line-height: 1.8;
+  color: var(--color-text-body);
+}
+
+/* ---- Character ---- */
+
+.character {
+  position: relative;
+  margin-top: calc(-81 * var(--s));
+  pointer-events: none;
+}
+
+.character img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.visor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 4px rgb(255 214 122 / 90%)) drop-shadow(0 0 12px rgb(248 151 34 / 70%));
+}
+
+.visorGlow,
+.visorGlint {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A steady, softly breathing glow over the visor line. */
+.visorGlow {
+  stroke: #ffc65a;
+  stroke-width: 7;
+  opacity: 0.35;
+  animation: values-visor-breathe 3.6s ease-in-out infinite paused;
+}
+
+/* A bright glint travelling along the line, then a rest. */
+.visorGlint {
+  stroke: #fff4cf;
+  stroke-width: 9;
+  stroke-dasharray: 0.2 1.4;
+  stroke-dashoffset: 0.2;
+  animation: values-visor-glint 4.2s cubic-bezier(0.45, 0, 0.3, 1) infinite paused;
+}
+
+.visor[data-active] :is(.visorGlow, .visorGlint) {
+  animation-play-state: running;
+}
+
+@keyframes values-visor-breathe {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes values-visor-glint {
+  0% {
+    stroke-dashoffset: 0.2;
+  }
+
+  55%,
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
+/* ---- Below 1200px: character, then the text and cards ---- */
+
+@media (width < 1200px) {
+  .stage {
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 820px;
+    padding: 72px var(--layout-gutter) 110px;
+  }
+
+  .character {
+    order: -1;
+    justify-self: center;
+    width: min(70%, 420px);
+    margin: 0 0 24px;
+  }
+
+  .curveTop {
+    top: 8px;
+    left: auto;
+    right: -12%;
+    width: min(80%, 520px);
+  }
+
+  .curveBottom {
+    bottom: 20px;
+    left: -14%;
+    width: min(80%, 520px);
+  }
+
+  .label {
+    margin-left: 0;
+    font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.125rem);
+  }
+
+  .title {
+    margin-top: 18px;
+    font-size: clamp(1.75rem, 1rem + 3.6vw, 3.25rem);
+  }
+
+  .cards {
+    gap: 18px;
+    margin-top: 32px;
+  }
+
+  .card {
+    gap: 18px;
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .tile {
+    width: 64px;
+  }
+
+  .cardTitle {
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  }
+
+  .cardBody {
+    font-size: clamp(0.875rem, 0.85rem + 0.2vw, 1rem);
+  }
+}
+
+@media (width < 640px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visorGlow {
+    animation: none;
+    opacity: 0.45;
+  }
+
+  .visorGlint {
+    animation: none;
+    opacity: 0;
+  }
+}

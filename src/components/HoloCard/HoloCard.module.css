@@ -1,0 +1,102 @@
+/*
+ * Holo card light layers (adapted from React Bits Holo Card). The child is
+ * the card itself; these layers sit over it, inside its rounded shape
+ * (`--holo-radius`), and follow `--hc-x`, `--hc-y`, `--hc-angle` and
+ * `--hc-awake` set by the motion engine. Gold only.
+ */
+.holo {
+  --holo-radius: 14px;
+
+  position: relative;
+  height: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rotor {
+  position: relative;
+  height: 100%;
+  border-radius: var(--holo-radius);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Soft shadow under the card, shifting with the tilt. */
+.shadow {
+  position: absolute;
+  inset: 8% 6% -4%;
+  z-index: -1;
+  border-radius: var(--holo-radius);
+  background: rgb(10 4 28 / 70%);
+  filter: blur(22px);
+  opacity: calc(0.45 + var(--hc-awake, 0) * 0.35);
+  pointer-events: none;
+}
+
+.shimmer,
+.glare,
+.edge {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* A faint gold foil: fine diagonal bands that slide with the light. */
+.shimmer {
+  background: repeating-linear-gradient(
+    115deg,
+    rgb(250 222 133 / 0%) 0%,
+    rgb(250 222 133 / 55%) 4%,
+    rgb(248 151 34 / 0%) 9%,
+    rgb(255 240 200 / 40%) 13%,
+    rgb(250 222 133 / 0%) 18%
+  );
+  background-size: 260% 260%;
+  background-position: var(--hc-x, 36%) var(--hc-y, 26%);
+  mix-blend-mode: color-dodge;
+  opacity: calc(0.05 + var(--hc-awake, 0) * 0.14);
+  mask: radial-gradient(
+    70% 70% at var(--hc-x, 36%) var(--hc-y, 26%),
+    #000 0%,
+    rgb(0 0 0 / 35%) 60%,
+    transparent 100%
+  );
+}
+
+/* Warm glare where the light hits. */
+.glare {
+  background: radial-gradient(
+    55% 60% at var(--hc-x, 36%) var(--hc-y, 26%),
+    rgb(255 244 214 / 32%) 0%,
+    rgb(250 222 133 / 12%) 30%,
+    transparent 65%
+  );
+  mix-blend-mode: soft-light;
+  opacity: calc(0.4 + var(--hc-awake, 0) * 0.6);
+}
+
+/* A gold highlight on the border, turned towards the light. */
+.edge {
+  inset: -1px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from calc(var(--hc-angle, 0deg) - 60deg),
+    transparent 0deg,
+    rgb(250 222 133 / 55%) 40deg,
+    #fff3cc 60deg,
+    rgb(250 222 133 / 55%) 80deg,
+    transparent 130deg,
+    transparent 360deg
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 4px rgb(248 151 34 / 80%));
+  opacity: calc(0.35 + var(--hc-awake, 0) * 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotor {
+    will-change: auto;
+  }
+}

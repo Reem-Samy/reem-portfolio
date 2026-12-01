@@ -1,0 +1,230 @@
+/*
+ * Home closing section (Figma "Home S5", 1728 × 1117, node 251:2175).
+ *
+ * Desktop: one screen tall under the fixed header. The upper part splits in
+ * two equal columns: the copy (label, 64px heading, 20px text, LET'S TALK,
+ * 37px apart) at the left margin, and the 884 × 658 glossy shape bleeding
+ * off the right edge. A glowing
+ * gold rule separates it from the site footer. `--s` scales Figma sizes with
+ * both the width and the height of the screen.
+ *
+ * Tablet / mobile (proposed — not in Figma): the shape above the copy, both
+ * full width; the footer stacks below.
+ */
+
+.contact {
+  --s: min(100vw / 1728, 100svh / 1117, 1.15px);
+
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: var(--site-header-h);
+  background: var(--gradient-section-cta);
+  /* The shape bleeds off the right edge and slides in from there. */
+  overflow-x: clip;
+}
+
+/*
+ * Seamless hand-over from About Me: a vertically mirrored copy of the About
+ * gradient (same size as that section), so its top edge repeats About's
+ * bottom edge colour for colour, fading out downwards.
+ */
+.contact::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  background: var(--gradient-section-about);
+  transform: scaleY(-1);
+  mask: linear-gradient(to top, #000 0, rgb(0 0 0 / 0%) clamp(140px, calc(320 * var(--s)), 360px));
+  pointer-events: none;
+}
+
+.upper {
+  /* Positioned, so it paints above the hand-over fade. */
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding-inline: var(--layout-gutter);
+  padding-block: max(16px, calc(24 * var(--s)));
+}
+
+/* ---- Copy: label, heading, text, button (37px apart) ---- */
+
+.copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: max(18px, calc(37 * var(--s)));
+  margin-left: calc(-7 * var(--s));
+}
+
+.label {
+  font-size: max(14px, calc(24 * var(--s)));
+}
+
+/* 64px Space Grotesk Bold, 10% tracking, line height 1.18; one line per span (Figma wraps at 670px). */
+.heading {
+  composes: type-heading from global;
+
+  font-size: max(30px, calc(64 * var(--s)));
+  color: var(--color-text-heading);
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* 20px Montserrat Medium, line height 1.64, #DBD9E5, 430px wide. */
+.text {
+  max-width: max(300px, calc(430 * var(--s)));
+  font-family: var(--font-body);
+  font-size: max(15px, calc(20 * var(--s)));
+  font-weight: var(--font-weight-medium);
+  line-height: 1.64;
+  color: var(--color-text-body);
+}
+
+.button {
+  font-size: max(15px, calc(20 * var(--s)));
+}
+
+/* ---- Shape (Figma image 209: 884 × 658, centred on the copy, bleeding off the right edge) ---- */
+
+.shape {
+  /* Anchored to bleed 6px past the right edge (its image ends in a straight cut there). */
+  justify-self: end;
+  width: calc(884 * var(--s));
+  margin-right: calc(-1 * var(--layout-gutter) - 6 * var(--s));
+  pointer-events: none;
+}
+
+.float {
+  position: relative;
+  isolation: isolate;
+  will-change: transform;
+}
+
+.float img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/*
+ * Moving reflection: a soft, slightly warm light band travelling diagonally
+ * across the surface every few seconds, then resting. The layer is masked to
+ * the shape's own outline, and only its inner band moves (a transform), so
+ * the browser animates it without repainting the image.
+ */
+.reflection {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask: url('../../../assets/images/footer/glossy-shape.webp') center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.reflection::before {
+  content: '';
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 45%;
+  background: linear-gradient(
+    100deg,
+    rgb(255 244 214 / 0%) 0%,
+    rgb(255 244 214 / 12%) 35%,
+    rgb(255 250 235 / 55%) 50%,
+    rgb(255 244 214 / 12%) 65%,
+    rgb(255 244 214 / 0%) 100%
+  );
+  transform: translateX(-120%) skewX(-14deg);
+  animation: contact-reflection 7.5s cubic-bezier(0.45, 0, 0.25, 1) infinite paused;
+}
+
+.shape[data-active] .reflection::before {
+  animation-play-state: running;
+}
+
+@keyframes contact-reflection {
+  0% {
+    transform: translateX(-120%) skewX(-14deg);
+  }
+
+  55%,
+  100% {
+    transform: translateX(340%) skewX(-14deg);
+  }
+}
+
+/* ---- Glowing gold rule (Figma "Vector 2": 2px, #F89722 30% → #E0A84E → 30%, gold drop glow) ---- */
+
+.glow {
+  display: block;
+  width: calc(100% - 2 * max(5px, calc(10 * var(--s))) + 2.14%);
+  max-width: none;
+  height: max(24px, calc(38.6 * var(--s)));
+  margin: calc(-15.3 * var(--s)) 0 calc(-23.3 * var(--s)) calc(max(5px, calc(10 * var(--s))) - 1.07%);
+}
+
+/* ---- Tablet / mobile: shape above the copy ---- */
+
+@media (width < 1024px) {
+  .contact {
+    min-height: 0;
+  }
+
+  .upper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-block: 24px 56px;
+  }
+
+  .shape {
+    order: -1;
+    justify-self: end;
+    width: min(112%, 720px);
+    margin: 0 calc(-1 * var(--layout-gutter)) 0 0;
+  }
+
+  .copy {
+    margin-left: 0;
+  }
+
+  .label {
+    font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.125rem);
+  }
+
+  .heading {
+    font-size: clamp(1.75rem, 1rem + 3.6vw, 3.25rem);
+  }
+
+  .line {
+    white-space: normal;
+  }
+
+  .text,
+  .button {
+    font-size: clamp(0.9375rem, 0.88rem + 0.3vw, 1.125rem);
+  }
+
+  .glow {
+    width: 100%;
+    margin: -12px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reflection {
+    display: none;
+  }
+}

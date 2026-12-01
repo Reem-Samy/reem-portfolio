@@ -1,0 +1,165 @@
+/*
+ * Site footer (Figma "Home S5", 1728px frame, nodes 251:2177–251:2229).
+ * Desktop: R mark (90px wide, its own proportions) at the 88px margin, a 1.5px gold divider (87px,
+ * #E0A84E 75%) 25px to its right, the links 44px further (16px Space Grotesk
+ * Bold, gap 49); the contact links on the right (42px icons, 18px labels,
+ * gap 55); a faint lilac rule; the copyright (16px Montserrat Medium).
+ * `--f` scales Figma sizes with the screen width; text keeps a readable minimum.
+ * Tablet / mobile (proposed — not in Figma): the rows wrap and stack.
+ */
+
+.footer {
+  --f: min(100vw / 1728, 1.15px);
+
+  padding-inline: var(--layout-gutter);
+  color: var(--color-text-heading);
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: max(24px, calc(48 * var(--f)));
+  padding-block: max(28px, calc(61 * var(--f))) max(24px, calc(44 * var(--f)));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.mark {
+  flex: none;
+  display: block;
+  width: max(52px, calc(90 * var(--f)));
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.markDivider {
+  flex: none;
+  width: 1.5px;
+  height: max(52px, calc(87 * var(--f)));
+  margin-inline: max(14px, calc(25 * var(--f))) max(22px, calc(44 * var(--f)));
+}
+
+.nav,
+.socials {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px max(20px, calc(49 * var(--f)));
+}
+
+.navLink {
+  font-family: var(--font-display);
+  font-size: max(14px, calc(16 * var(--f)));
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-heading);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px max(24px, calc(55 * var(--f)));
+}
+
+.social {
+  display: inline-flex;
+  align-items: center;
+  gap: max(12px, calc(22 * var(--f)));
+  font-family: var(--font-display);
+  font-size: max(15px, calc(18 * var(--f)));
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-heading);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.icon {
+  flex: none;
+  width: max(30px, calc(42 * var(--f)));
+  height: max(30px, calc(42 * var(--f)));
+  transition: transform 0.3s ease;
+}
+
+/* The lilac rule runs almost edge to edge (20px from the screen sides in Figma). */
+.rule {
+  display: block;
+  width: calc(100% + 2 * var(--layout-gutter) - 2 * max(10px, calc(20 * var(--f))));
+  max-width: none;
+  height: 1.5px;
+  margin-inline: calc(max(10px, calc(20 * var(--f))) - var(--layout-gutter));
+}
+
+.copyright {
+  padding-block: max(12px, calc(16 * var(--f))) max(20px, calc(27 * var(--f)));
+  padding-inline-start: calc(4 * var(--f));
+  font-family: var(--font-body);
+  font-size: max(13px, calc(16 * var(--f)));
+  font-weight: var(--font-weight-medium);
+  line-height: 1.64;
+  color: var(--color-text-body);
+}
+
+/* Hover (proposed — not in the design): gold text, a slight lift on the icons and mark. */
+@media (hover: hover) {
+  .navLink:hover,
+  a.social:hover {
+    color: var(--color-gold-200);
+  }
+
+  a.social:hover .icon,
+  .mark:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Tablet: the contact links move to their own row. */
+@media (width < 1100px) {
+  .main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Mobile: two columns of contact links; the divider gives way to a tighter row. */
+@media (width < 640px) {
+  .markDivider {
+    margin-inline: 14px 18px;
+  }
+
+  .socials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark,
+  .navLink,
+  .social,
+  .icon {
+    transition: none;
+  }
+}

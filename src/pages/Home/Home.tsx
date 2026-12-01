@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLayoutEffect, useRef } from 'react'
 import { useRootOutletContext } from '../../layouts/RootLayout/rootOutletContext'
 import { HomeAbout } from './HomeAbout/HomeAbout'
+import { HomeContact } from './HomeContact/HomeContact'
 import { HomeIntro } from './HomeIntro/HomeIntro'
 import { HomeShowcase } from './HomeShowcase/HomeShowcase'
 import { HomeWork } from './HomeWork/HomeWork'
@@ -15,6 +16,7 @@ gsap.registerPlugin(ScrollTrigger)
  * 2. Intro — interactive 3D lanyard and the scroll-driven role reveals.
  * 3. Selected Work — featured projects (Supabase) in the curved gallery.
  * 4. About Me — introduction around the glass orb, revealed with the scroll.
+ * 5. Closing call to action with the glossy shape, and the site footer.
  * Further sections are added as their designs arrive.
  *
  * Hand-off from 1 to 2 (scroll-driven, reversible): the wall stays pinned
@@ -67,6 +69,7 @@ export function HomePage() {
       <HomeIntro revealed={isRevealed} />
       <HomeWork />
       <HomeAbout />
+      <HomeContact />
     </main>
   )
 }

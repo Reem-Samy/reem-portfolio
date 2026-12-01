@@ -1,0 +1,299 @@
+/*
+ * About hero (Figma "about" frame 251:48, group 251:66; 1728px wide).
+ *
+ * Wide screens: the Figma composition on a 1728 × 820 stage (design y 140 →
+ * 960, just under the header), scaled by `--s` to fit both the width and the
+ * height left under the fixed header, and centred in one screen:
+ * - copy at x 84, y 259 (856 wide, 41 apart): 96px heading (10% tracking),
+ *   20px text (554 wide), LET'S TALK and EXPLORE MY WORK (19 apart);
+ * - portrait 596 × 634 at x 811, y 259 (radius 124, 4px gradient stroke
+ *   outside on the top, right and bottom);
+ * - the handwritten note 213 × 347 at x 1447, y 173.
+ *
+ * Stacked (tablet / mobile, proposed — not in Figma): the portrait with the
+ * note beside it, then the copy.
+ */
+
+.hero {
+  --s: min(100vw / 1728, (100svh - var(--site-header-h)) / 820, 1.15px);
+
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding-top: var(--site-header-h);
+  overflow-x: clip;
+  background: var(--gradient-page-about-hero);
+}
+
+.stage {
+  position: relative;
+  width: calc(1728 * var(--s));
+  height: calc(820 * var(--s));
+  margin-inline: auto;
+}
+
+/* ---- Copy ---- */
+
+.copy {
+  position: absolute;
+  z-index: 2;
+  top: calc(119 * var(--s));
+  left: calc(84 * var(--s));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(41 * var(--s));
+  width: calc(856 * var(--s));
+}
+
+/* 96px Space Grotesk Bold, line height 1.18, 10% tracking; one line per span as in Figma. */
+.heading {
+  composes: type-display from global;
+
+  font-size: calc(96 * var(--s));
+  color: var(--color-text-heading);
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* 20px Montserrat Medium, line height 1.8, #DBD9E5, 554 wide. */
+.text {
+  composes: type-body from global;
+
+  max-width: calc(554 * var(--s));
+  font-size: max(15px, calc(20 * var(--s)));
+  color: var(--color-text-body);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: max(12px, calc(19 * var(--s)));
+}
+
+/* ---- Portrait and note: positioned on the stage directly ---- */
+
+.visual {
+  display: contents;
+}
+
+.portrait {
+  position: absolute;
+  z-index: 1;
+  top: calc(119 * var(--s));
+  left: calc(811 * var(--s));
+  width: calc(596 * var(--s));
+  aspect-ratio: 596 / 634;
+}
+
+/*
+ * The frame's gradient stroke (Figma: 4px outside on top, right and bottom;
+ * #F89722 → #E0A84E → #FADE85 at 78% → 67%, top to bottom). No left side,
+ * so the stroke thins away around the left corners as in the design.
+ */
+.portrait::before {
+  --ring: max(2px, calc(4 * var(--s)));
+
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--ring)) calc(-1 * var(--ring)) calc(-1 * var(--ring)) 0;
+  padding: var(--ring) var(--ring) var(--ring) 0;
+  /* Radius 124 on a 596 × 634 box, as percentages so it scales with the frame. */
+  border-radius: 20.8% / 19.56%;
+  background: linear-gradient(
+    180deg,
+    var(--color-gold-700) 0%,
+    var(--color-gold-500) 50%,
+    rgb(250 222 133 / 78%) 75%,
+    rgb(250 222 133 / 67%) 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* The square portrait fills the frame's height, aligned left (Figma crop: 106.35% wide). */
+.portraitClip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 20.8% / 19.56%;
+}
+
+.portraitClip img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+/* ---- Gold neon note ---- */
+
+.neon {
+  position: absolute;
+  z-index: 1;
+  top: calc(33 * var(--s));
+  left: calc(1447 * var(--s));
+  width: calc(213 * var(--s));
+  aspect-ratio: 640 / 1044;
+  --neon-blur: max(2px, calc(4 * var(--s)));
+  --neon-bloom: max(8px, calc(16 * var(--s)));
+}
+
+.neon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* The tube when "off": the design's gold, slightly dimmed. */
+.neonTube {
+  filter: brightness(0.8);
+}
+
+/*
+ * The light: a brighter copy of the lettering, a tight halo and a wide soft
+ * bloom. They share one opacity cycle (screened onto the tube below), so
+ * switching the sign on and off only animates opacity, which stays smooth.
+ */
+.neonLit,
+.neonHalo,
+.neonBloom {
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: about-neon 9s ease-in-out infinite paused;
+}
+
+.neonLit {
+  filter: brightness(1.45) saturate(1.15);
+}
+
+.neonHalo {
+  filter: blur(var(--neon-blur)) brightness(1.7) saturate(1.3);
+}
+
+.neonBloom {
+  --neon-peak: 0.75;
+
+  filter: blur(var(--neon-bloom)) brightness(1.5) saturate(1.2);
+}
+
+.neon[data-active] :is(.neonLit, .neonHalo, .neonBloom) {
+  animation-play-state: running;
+}
+
+/*
+ * Lit, then a slow fade out, a pause in the dark, and back on with one soft
+ * dip as the "gas" catches — never a rapid flicker. The cycle starts lit, so
+ * it resumes seamlessly after a hover.
+ */
+@keyframes about-neon {
+  0%,
+  42% {
+    opacity: var(--neon-peak, 1);
+  }
+
+  52%,
+  63% {
+    opacity: 0;
+  }
+
+  70% {
+    opacity: calc(var(--neon-peak, 1) * 0.6);
+  }
+
+  73% {
+    opacity: calc(var(--neon-peak, 1) * 0.35);
+  }
+
+  80%,
+  100% {
+    opacity: var(--neon-peak, 1);
+  }
+}
+
+/* Hover: the whole sign lights up and stays lit; leaving resumes the cycle. */
+@media (hover: hover) {
+  .neon:hover :is(.neonLit, .neonHalo, .neonBloom) {
+    animation: none;
+    opacity: var(--neon-peak, 1);
+    transition: opacity 0.45s ease;
+  }
+}
+
+/* ---- Stacked: portrait (with the note beside it), then the copy ---- */
+
+@media (width < 1200px), (height < 600px) {
+  .hero {
+    align-content: start;
+    padding: calc(var(--site-header-h) + 28px) var(--layout-gutter) 72px;
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+  }
+
+  .visual {
+    position: relative;
+    order: -1;
+    display: block;
+    width: min(100%, 600px);
+    align-self: center;
+  }
+
+  .portrait {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 76%;
+  }
+
+  .neon {
+    top: 0;
+    left: auto;
+    right: 0;
+    width: 21%;
+    --neon-blur: 3px;
+    --neon-bloom: 10px;
+  }
+
+  .copy {
+    position: static;
+    gap: 22px;
+    width: auto;
+  }
+
+  .heading {
+    font-size: clamp(1.9rem, 0.9rem + 5.2vw, 4.25rem);
+  }
+
+  .text {
+    max-width: 60ch;
+    font-size: clamp(0.9375rem, 0.88rem + 0.3vw, 1.125rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neonLit,
+  .neonHalo,
+  .neonBloom {
+    animation: none;
+    opacity: calc(var(--neon-peak, 1) * 0.85);
+  }
+}

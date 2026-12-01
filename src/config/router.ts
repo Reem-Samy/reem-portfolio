@@ -1,6 +1,7 @@
 import { createElement } from 'react'
 import { createBrowserRouter } from 'react-router'
 import { RootLayout } from '../layouts/RootLayout/RootLayout'
+import { AboutPage } from '../pages/About/About'
 import { HomePage } from '../pages/Home/Home'
 import { PagePlaceholder } from '../pages/PagePlaceholder/PagePlaceholder'
 import { ProjectDetailsPage } from '../pages/ProjectDetails/ProjectDetailsPage'
@@ -23,7 +24,7 @@ export const router = createBrowserRouter([
       { index: true, Component: HomePage },
       { path: 'projects', Component: placeholder('All Projects') },
       { path: 'projects/:slug', Component: ProjectDetailsPage },
-      { path: 'about', Component: placeholder('About') },
+      { path: 'about', Component: AboutPage },
       { path: 'services', Component: placeholder('Services') },
       { path: 'contact', Component: placeholder('Contact') },
     ],

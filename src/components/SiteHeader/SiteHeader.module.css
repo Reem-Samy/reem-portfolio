@@ -35,6 +35,22 @@
   transform: none;
 }
 
+/*
+ * Tablet / mobile (and short screens), where sections scroll beneath the
+ * header (proposed — not in Figma): a soft night-tone fade behind the
+ * navigation keeps passing text from showing through it.
+ */
+@media (width < 1200px), (height < 640px) {
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -28px;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgb(10 8 32 / 94%) 62%, rgb(10 8 32 / 0%));
+    pointer-events: none;
+  }
+}
+
 /* Only the navigation itself takes clicks, never the empty strip around it. */
 .header[data-visible] > * {
   pointer-events: auto;

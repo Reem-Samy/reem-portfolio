@@ -1,0 +1,52 @@
+/*
+ * Gold outline button (Figma "MORE ABOUT ME", node 270:2332): padding 11/29,
+ * radius 34, 1.5px #FADE85 border, gold outline glow; label 20px Space
+ * Grotesk Bold #F5F3FF, 24px arrow, 8px gap.
+ */
+.button {
+  composes: type-button from global;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 0.55em 1.45em;
+  border: 1.5px solid var(--color-gold-200);
+  border-radius: var(--radius-button-outline);
+  box-shadow: var(--glow-gold-outline);
+  color: var(--color-text-heading);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Hover (proposed — not in the design): a gentle lift, a warm tint and a stronger glow. */
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(-2px);
+    background-color: rgb(250 222 133 / 10%);
+    box-shadow:
+      var(--glow-gold-outline),
+      0 0 18px rgb(224 168 78 / 45%);
+  }
+
+  .button:hover .icon {
+    transform: translate(2px, -2px);
+  }
+}
+
+.icon {
+  width: 1.2em;
+  height: 1.2em;
+  transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .icon {
+    transition: none;
+  }
+}

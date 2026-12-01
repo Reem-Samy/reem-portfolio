@@ -93,4 +93,4 @@ The site is built as a static single-page application (`npm run build`) and depl
 
 Copyright © 2026 Reem Samy. All rights reserved.
 
-The design, content, and images in this repository are the original work of Reem Samy. They may not be reused without permission. Third-party open-source dependencies remain under their own licenses. The interactive ID badge, the project showcase wall and the Selected Work gallery are adapted from the React Bits Lanyard, Drift Wall and Circular Gallery components by David Haz; their license is reproduced in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The design, content, and images in this repository are the original work of Reem Samy. They may not be reused without permission. Third-party open-source dependencies remain under their own licenses. The interactive ID badge, the project showcase wall, the Selected Work gallery, the mobile menu and the orbiting skill cards are adapted from the React Bits Lanyard, Drift Wall, Circular Gallery, Staggered Menu and Orbit Images components (React Bits by David Haz; Orbit Images by Dominik Koch); their license is reproduced in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

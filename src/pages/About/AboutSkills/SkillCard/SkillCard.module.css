@@ -1,0 +1,135 @@
+/*
+ * Skill card (from Figma image 212): dark violet glass, a neon violet border
+ * with a soft violet glow, a warm gold rim light along the top-left edge,
+ * gold neon icon, white title, lilac list and a small numbered badge. All
+ * sizes are in container units of the card, so it scales with its width.
+ */
+.card {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 9% / 13%;
+  border: 1.5px solid rgb(192 132 252 / 85%);
+  background:
+    radial-gradient(80% 90% at 0% 0%, rgb(129 42 250 / 32%), transparent 60%),
+    linear-gradient(160deg, rgb(46 16 92 / 94%) 0%, rgb(16 8 38 / 96%) 55%, rgb(36 12 74 / 94%) 100%);
+  box-shadow:
+    0 0 14px rgb(168 85 247 / 55%),
+    0 0 34px rgb(129 42 250 / 28%),
+    inset 0 0 22px rgb(168 85 247 / 30%);
+  outline: none;
+  transition:
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Gold rim light along the top-left edge (the design's warm reflections). */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgb(255 214 120 / 95%) 0%,
+    rgb(248 151 34 / 55%) 14%,
+    transparent 34%,
+    transparent 72%,
+    rgb(250 222 133 / 40%) 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Lifted (hovered, focused or tapped): a stronger gold and violet glow. */
+:global([data-lifted]) > .card,
+.card:focus-visible {
+  border-color: rgb(216 180 254 / 100%);
+  box-shadow:
+    0 0 18px rgb(168 85 247 / 75%),
+    0 0 46px rgb(129 42 250 / 40%),
+    0 0 26px rgb(248 151 34 / 35%),
+    inset 0 0 24px rgb(168 85 247 / 38%);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
+}
+
+.body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 19cqw 1fr;
+  gap: 0 5cqw;
+  align-items: start;
+  height: 100%;
+  padding: 9cqw 8cqw 7cqw 7cqw;
+  font-family: var(--font-body);
+}
+
+.number {
+  position: absolute;
+  top: 6cqw;
+  right: 6cqw;
+  display: grid;
+  place-items: center;
+  min-width: 12cqw;
+  padding: 1.2cqw 2.6cqw;
+  border: 1px solid rgb(192 132 252 / 80%);
+  border-radius: 99px;
+  background: rgb(20 8 48 / 85%);
+  box-shadow: 0 0 8px rgb(168 85 247 / 55%);
+  font-family: var(--font-display);
+  font-size: 4.6cqw;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  color: var(--color-text-heading);
+}
+
+/* Gold neon line icon. */
+.icon {
+  width: 17cqw;
+  height: 17cqw;
+  color: #ffc65a;
+  filter: drop-shadow(0 0 2px rgb(255 198 90 / 90%)) drop-shadow(0 0 7px rgb(248 151 34 / 70%));
+}
+
+.text {
+  min-width: 0;
+  padding-top: 1cqw;
+}
+
+.title {
+  margin: 0 0 3cqw;
+  padding-right: 13cqw;
+  font-family: var(--font-display);
+  font-size: 7.2cqw;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+  color: var(--color-text-heading);
+  text-shadow: 0 0 10px rgb(168 85 247 / 45%);
+}
+
+.list {
+  display: grid;
+  gap: 0.6cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 5.3cqw;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.35;
+  color: rgb(237 229 255 / 92%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

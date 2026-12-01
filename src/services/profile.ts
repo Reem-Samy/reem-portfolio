@@ -48,3 +48,13 @@ export async function fetchContactLinks(signal?: AbortSignal): Promise<ContactLi
     github: linkFor(rows, 'github'),
   }
 }
+
+/** Resume file URL from `public.site_profile.cv_url` (a full URL or a site path), or null while none is set. */
+export async function fetchResumeUrl(signal?: AbortSignal): Promise<string | null> {
+  const supabase = await getSupabaseClient()
+  let query = supabase.from('site_profile').select('cv_url').order('id', { ascending: true }).limit(1)
+  if (signal) query = query.abortSignal(signal)
+  const { data, error } = await query.returns<{ cv_url: string | null }[]>()
+  if (error) throw new Error(`Could not load the resume link: ${error.message}`)
+  return data?.[0]?.cv_url?.trim() || null
+}

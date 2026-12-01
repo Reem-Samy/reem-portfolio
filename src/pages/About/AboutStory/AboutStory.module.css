@@ -1,0 +1,159 @@
+/*
+ * About "My Story" (Figma "about" frame 251:48, group 251:81; 1728px wide).
+ *
+ * Wide screens: a 1728 × 760 stage (design y 1100 → 1860), scaled by `--s`
+ * to fit both the width and the height under the fixed header, centred in
+ * one screen:
+ * - MY STORY label at x 84, y 1142;
+ * - the ribbon knot 802 × 589 at x 62, y 1187;
+ * - copy at x 917, y 1185.5 (727 wide, 29 apart): 64px heading (670 wide),
+ *   20px paragraphs (638 / 717 wide), DOWNLOAD RESUME.
+ * The background continues the About frame's gradient from the hero.
+ *
+ * Stacked (tablet / mobile, proposed — not in Figma): label, knot, copy.
+ */
+
+.story {
+  --s: min(100vw / 1728, (100svh - var(--site-header-h)) / 760, 1.15px);
+
+  position: relative;
+  /* Above the hero, so the knot can drop in over it. */
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding-top: var(--site-header-h);
+  overflow-x: clip;
+  background: var(--gradient-page-about-hero);
+}
+
+.stage {
+  position: relative;
+  width: calc(1728 * var(--s));
+  height: calc(760 * var(--s));
+  margin-inline: auto;
+}
+
+.label {
+  position: absolute;
+  top: calc(42 * var(--s));
+  left: calc(84 * var(--s));
+  font-size: max(14px, calc(24 * var(--s)));
+}
+
+/* ---- Knot slot: where the shared knot (About page) lands ---- */
+
+.knot {
+  position: absolute;
+  top: calc(87 * var(--s));
+  left: calc(62 * var(--s));
+  width: calc(802 * var(--s));
+  aspect-ratio: 1463 / 1075;
+  pointer-events: none;
+}
+
+/* ---- Copy ---- */
+
+.copy {
+  position: absolute;
+  z-index: 1;
+  top: calc(85.5 * var(--s));
+  left: calc(917 * var(--s));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(29 * var(--s));
+  width: calc(727 * var(--s));
+}
+
+/* 64px Space Grotesk Bold, line height 1.18, 10% tracking; one line per span (Figma wraps at 670px). */
+.heading {
+  composes: type-heading from global;
+
+  font-size: calc(64 * var(--s));
+  color: var(--color-text-heading);
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* "BIGGER VISION." shares one top-to-bottom gold gradient across its two lines. */
+.goldTop,
+.goldBottom {
+  background-size: 100% 200%;
+}
+
+.goldTop {
+  background-position: 0 0;
+}
+
+.goldBottom {
+  background-position: 0 100%;
+}
+
+/* 20px Montserrat Medium, line height 1.8, #DBD9E5. */
+.text {
+  composes: type-body from global;
+
+  max-width: calc(717 * var(--s));
+  font-size: max(15px, calc(20 * var(--s)));
+  color: var(--color-text-body);
+}
+
+.textFirst {
+  max-width: calc(638 * var(--s));
+}
+
+/* ---- Stacked: label, knot, copy ---- */
+
+@media (width < 1200px), (height < 600px) {
+  .story {
+    align-content: start;
+    min-height: 0;
+    padding: 56px var(--layout-gutter) 72px;
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+  }
+
+  .label {
+    position: static;
+    font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.125rem);
+  }
+
+  .knot {
+    position: relative;
+    top: auto;
+    left: auto;
+    align-self: center;
+    width: min(100%, 620px);
+  }
+
+  .copy {
+    position: static;
+    gap: 20px;
+    width: auto;
+  }
+
+  .heading {
+    font-size: clamp(1.75rem, 1rem + 3.6vw, 3.25rem);
+  }
+
+  .line {
+    white-space: normal;
+  }
+
+  .text,
+  .textFirst {
+    max-width: 62ch;
+    font-size: clamp(0.9375rem, 0.88rem + 0.3vw, 1.125rem);
+  }
+}

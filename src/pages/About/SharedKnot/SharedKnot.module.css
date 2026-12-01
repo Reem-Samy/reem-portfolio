@@ -1,0 +1,22 @@
+/* The About page's shared knot: positioned on the page by its scroll controller (transforms only). */
+.knot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.float {
+  will-change: transform;
+}
+
+.float img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

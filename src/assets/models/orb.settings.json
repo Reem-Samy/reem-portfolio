@@ -1,0 +1,140 @@
+{
+  "note": "Settings used to build orb.glb. Lighting is an environment map made from these emissive panels (see src/components/GlossyOrb/material.ts); glTF files do not carry environment lighting.",
+  "geometry": {
+    "radius": 1,
+    "widthSegments": 128,
+    "heightSegments": 64
+  },
+  "material": {
+    "color": "#ffffff",
+    "metalness": 0,
+    "roughness": 0.03,
+    "transmission": 1,
+    "ior": 1.33,
+    "thickness": 0.04,
+    "specularIntensity": 1,
+    "envMapIntensity": 1,
+    "iridescence": 0.45,
+    "iridescenceIOR": 1.3,
+    "iridescenceThicknessMinimum": 190,
+    "iridescenceThicknessMaximum": 260,
+    "shellDimming": 0.04,
+    "farWallReflection": 0.3
+  },
+  "studio": {
+    "background": "#030208",
+    "glows": [
+      {
+        "color": "#9d4dff",
+        "intensity": 0.8,
+        "direction": [
+          -0.4,
+          0.35,
+          -1
+        ],
+        "falloff": 4
+      },
+      {
+        "color": "#fbb33c",
+        "intensity": 0.8,
+        "direction": [
+          1,
+          -0.3,
+          -0.25
+        ],
+        "falloff": 4
+      },
+      {
+        "color": "#a35cff",
+        "intensity": 0.7,
+        "direction": [
+          0.4,
+          0.3,
+          1
+        ],
+        "falloff": 4
+      },
+      {
+        "color": "#f5a524",
+        "intensity": 0.7,
+        "direction": [
+          -1,
+          -0.3,
+          0.25
+        ],
+        "falloff": 4
+      }
+    ],
+    "lights": [
+      {
+        "color": "#f3eaff",
+        "intensity": 22,
+        "position": [
+          -3.6,
+          3.6,
+          5.5
+        ],
+        "size": [
+          2.6,
+          1.7
+        ],
+        "roll": 0.15
+      },
+      {
+        "color": "#f3eaff",
+        "intensity": 18,
+        "position": [
+          -1.6,
+          4.4,
+          5.5
+        ],
+        "size": [
+          0.7,
+          1.7
+        ],
+        "roll": 0.15
+      },
+      {
+        "color": "#ffc65a",
+        "intensity": 16,
+        "position": [
+          4.2,
+          -3.2,
+          5
+        ],
+        "size": [
+          2.2,
+          1.2
+        ],
+        "roll": -0.2
+      },
+      {
+        "color": "#b76bff",
+        "intensity": 14,
+        "position": [
+          -5.5,
+          -1,
+          4
+        ],
+        "size": [
+          0.4,
+          4.5
+        ]
+      },
+      {
+        "color": "#ffd27a",
+        "intensity": 20,
+        "position": [
+          4.6,
+          3,
+          4.5
+        ],
+        "size": [
+          0.6,
+          0.6
+        ],
+        "shape": "disc"
+      }
+    ]
+  }
+}

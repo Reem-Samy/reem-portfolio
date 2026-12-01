@@ -1,0 +1,79 @@
+/* Full-screen inspection page on the site's base background (#0A0820). */
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  justify-items: center;
+  gap: 12px;
+  min-height: 100svh;
+  padding: clamp(16px, 3vw, 32px) 16px clamp(16px, 3vw, 28px);
+  background: var(--color-night-800);
+  color: var(--color-text-body);
+}
+
+.header {
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-heading);
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--color-lilac-200);
+}
+
+/* The orb's stage: square-ish, as large as the screen allows. */
+.stage {
+  width: min(100%, 900px);
+  min-height: 320px;
+  height: 100%;
+}
+
+.fallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  text-align: center;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: var(--radius-button);
+  background: rgb(10 8 32 / 60%);
+  box-shadow: var(--glow-violet-button);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-heading);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: rgb(129 42 250 / 30%);
+}
+
+.hint {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--color-neutral-400);
+}

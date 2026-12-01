@@ -1,0 +1,26 @@
+/* Transparent stage for the glass orb: it fills its parent. */
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+}
+
+.root[data-interactive] {
+  cursor: grab;
+}
+
+.root[data-interactive]:active {
+  cursor: grabbing;
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

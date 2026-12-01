@@ -11,8 +11,13 @@
 export const DESIGN_FRAME = { width: 1728, height: 1117 } as const
 export const DESKTOP_MIN_WIDTH = 1200
 
-/** Badge scale at the end of the scroll sequence, relative to the intro (Figma "Home S2" / "Home S1"). */
+/** Badge scale at the end of the scroll sequence, relative to the Figma intro frame ("Home S2" / "Home S1"). */
 const DESKTOP_FINAL_RATIO = 0.515
+/**
+ * Starting size of the badge relative to the Figma intro frame (Reem's request:
+ * about 15% smaller before scrolling). The final size is unaffected.
+ */
+const INTRO_SIZE = 0.85
 /** Bottom edge of the glass holder in the intro frame (design px). */
 const HOLDER_BOTTOM_DESIGN_Y = 1075
 
@@ -28,11 +33,13 @@ export const desktopUnit = (width: number, height: number) =>
 export function badgeScale(width: number, height: number, progress: number) {
   if (width >= DESKTOP_MIN_WIDTH) {
     const unit = desktopUnit(width, height)
-    return unit * mix(1, DESKTOP_FINAL_RATIO, progress)
+    return unit * mix(INTRO_SIZE, DESKTOP_FINAL_RATIO, progress)
   }
-  // Tablet / mobile (proposed): the holder spans ~62% of the width at first,
+  // Tablet / mobile (proposed): the holder spans ~62% of the width at full intro size,
   // then shrinks so it ends above the top 36% of the screen, leaving room for the role groups.
-  const start = Math.min((width * 0.62) / 527, (height * 0.74) / HOLDER_BOTTOM_DESIGN_Y)
-  const end = Math.min(start, (height * 0.36) / HOLDER_BOTTOM_DESIGN_Y)
+  const fullIntro = Math.min((width * 0.62) / 527, (height * 0.74) / HOLDER_BOTTOM_DESIGN_Y)
+  const end = Math.min(fullIntro, (height * 0.36) / HOLDER_BOTTOM_DESIGN_Y)
+  // Never start smaller than the final size, so scrolling only ever shrinks the badge.
+  const start = Math.max(fullIntro * INTRO_SIZE, end)
   return mix(start, end, progress)
 }

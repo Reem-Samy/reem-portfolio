@@ -1,0 +1,102 @@
+/*
+ * Gallery item (React Bits Circular Gallery style): portrait cover with
+ * radius ≈ 5% of its width, project name (Space Grotesk Bold, white) and type
+ * (Montserrat Medium, light purple) beneath. Items away from the centre are
+ * shaded so the centre image stays the focus.
+ */
+
+.card {
+  --focus-value: var(--focus, 1);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--item-w) * 0.045);
+  width: var(--item-w);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card:focus-visible {
+  outline: none;
+}
+
+.card:focus-visible .media {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
+}
+
+.media {
+  position: relative;
+  width: var(--item-w);
+  height: var(--item-h);
+  overflow: hidden;
+  border-radius: max(10px, calc(var(--item-w) * 0.05));
+  background: var(--color-night-750);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Off-centre shading: none at the centre, up to 45% two items out. */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: var(--color-night-800);
+  opacity: calc((1 - var(--focus-value)) * 0.45);
+  pointer-events: none;
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  opacity: calc(0.55 + 0.45 * var(--focus-value));
+}
+
+.title,
+.label {
+  max-width: 100%;
+  overflow: hidden;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--item-title, 1.25rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-heading);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: var(--item-label, 1rem);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-lilac-200);
+}
+
+@media (hover: hover) {
+  .card:hover .image {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+}

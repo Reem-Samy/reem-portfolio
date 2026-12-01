@@ -1,0 +1,188 @@
+/*
+ * Home "Selected Work" — one screen tall on desktop.
+ * A flex column under the fixed site header: heading (64px in Figma, 10%
+ * tracking) with glowing gold lines, subtitle (20px), the gallery (fills the
+ * remaining height; items are sized from it), pagination, and the button.
+ * `--s` scales Figma sizes with both the width and the height of the screen.
+ * On short or narrow screens the section grows instead of squeezing content.
+ */
+
+.work {
+  --s: min(100vw / 1728, 100svh / 1117, 1.15px);
+
+  position: relative;
+  /* Above the intro, so the soft top edge below can blend over its last pixels. */
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  /* Side items tilt past the edges: clip sideways only. */
+  overflow-x: clip;
+  padding-top: calc(var(--site-header-h) + max(12px, calc(28 * var(--s))));
+  padding-bottom: max(18px, calc(36 * var(--s)));
+  background: var(--gradient-section-work);
+}
+
+/* Soft hand-over from the roles section: the Selected Work night tone fades in above the edge. */
+.work::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: clamp(64px, calc(120 * var(--s)), 140px);
+  background: linear-gradient(to bottom, rgb(10 8 32 / 0%), var(--color-night-800));
+  pointer-events: none;
+}
+
+.intro {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: max(4px, calc(6 * var(--s)));
+  padding-inline: var(--layout-gutter);
+  text-align: center;
+}
+
+.heading {
+  composes: type-heading from global;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: max(10px, calc(18 * var(--s)));
+  font-size: clamp(1.375rem, 0.6rem + 4.2vw, max(28px, calc(64 * var(--s))));
+  white-space: nowrap;
+  color: var(--color-text-heading);
+}
+
+/* Glowing gold lines (Figma "Vector 26/27": 93px, 1.5px #FADE85, #F89722 glow). */
+.line {
+  flex: none;
+  width: max(16px, calc(93 * var(--s)));
+  height: 1.5px;
+  background: var(--color-gold-200);
+  box-shadow:
+    0 0 17.7px var(--color-gold-700),
+    0 4px 16.2px var(--color-gold-700),
+    0 -4px 11.9px var(--color-gold-700);
+}
+
+.lineStart {
+  transform-origin: 100% 50%;
+}
+
+.lineEnd {
+  transform-origin: 0 50%;
+}
+
+.subtitle {
+  composes: type-body-list from global;
+
+  max-width: 100%;
+  font-size: clamp(0.875rem, 0.6rem + 0.85vw, max(15px, calc(20 * var(--s))));
+  color: var(--color-text-body);
+}
+
+/* The gallery takes the remaining height (with a readable minimum on short screens). */
+.galleryArea {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: clamp(340px, 52svh, 420px);
+  margin-top: max(16px, calc(32 * var(--s)));
+}
+
+/* The gallery fills the area exactly (its height comes from the flex layout, not a percentage). */
+.gallery {
+  position: absolute;
+  inset: 0;
+}
+
+.status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 16px;
+  height: 100%;
+  color: var(--color-text-body);
+  font-size: var(--font-size-body-md);
+}
+
+.retry {
+  composes: type-button from global;
+
+  padding: 10px 24px;
+  border: 1px solid #fff;
+  border-radius: var(--radius-button);
+  background: transparent;
+  box-shadow: var(--glow-violet-button);
+  color: var(--color-text-heading);
+  cursor: pointer;
+}
+
+/* Pagination (Figma "Frame 8"): 92px bars, 7px apart; active 6px violet, others 3px grey. */
+.pagination {
+  position: relative;
+  z-index: 200;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: max(10px, calc(18 * var(--s)));
+}
+
+.dot {
+  position: relative;
+  width: clamp(36px, calc(92 * var(--s)), 92px);
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 3px;
+  border-radius: 29px;
+  background: var(--color-neutral-400);
+  transform: translateY(-50%);
+  transition:
+    height 0.3s ease,
+    background 0.3s ease;
+}
+
+.dot:hover::before {
+  background: var(--color-lilac-300);
+}
+
+.dot[aria-current]::before {
+  height: 6px;
+  background: linear-gradient(90deg, var(--color-violet-600), var(--color-violet-450));
+}
+
+.cta {
+  position: relative;
+  z-index: 200;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  margin-top: max(12px, calc(22 * var(--s)));
+}
+
+.cta > a {
+  font-size: clamp(0.875rem, 0.6rem + 0.85vw, max(15px, calc(20 * var(--s))));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot::before {
+    transition: none;
+  }
+}

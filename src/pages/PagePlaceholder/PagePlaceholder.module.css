@@ -1,0 +1,28 @@
+.page {
+  min-height: 100svh;
+  /* Clear the fixed site header. */
+  padding-top: var(--site-header-h);
+  background: var(--gradient-section-work);
+}
+
+.main {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 16px;
+  min-height: 60svh;
+  padding: 48px var(--layout-gutter);
+  text-align: center;
+}
+
+.title {
+  composes: type-heading from global;
+
+  color: var(--color-text-heading);
+}
+
+.note {
+  composes: type-body from global;
+
+  color: var(--color-text-body);
+}

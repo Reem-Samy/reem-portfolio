@@ -2,13 +2,14 @@
 
 This project includes code adapted from the following third-party work.
 
-## React Bits — Lanyard and Drift Wall
+## React Bits — Lanyard, Drift Wall and Circular Gallery
 
-- Source: https://reactbits.dev/components/lanyard and https://reactbits.dev/components/drift-wall (https://github.com/DavidHDev/react-bits)
+- Source: https://reactbits.dev/components/lanyard, https://reactbits.dev/components/drift-wall and https://reactbits.dev/components/circular-gallery (https://github.com/DavidHDev/react-bits)
 - Used in:
   - `src/components/Lanyard/` (physics, strap rendering, dragging, and render loop, adapted for the Home intro ID badge)
   - `src/components/DriftWall/` (perspective wall, column drift, hover lift, and parallax, adapted for the Home project showcase)
-- License (applies to both; reproduced in full):
+  - `src/components/CircularGallery/` and `src/pages/Home/HomeWork/workLayout.ts` (arc geometry, eased follow, drag inertia, snapping and edge fade, re-implemented with DOM elements for the Home Selected Work gallery)
+- License (applies to all three; reproduced in full):
 
 > MIT + Commons Clause License Condition v1.0
 >

@@ -1,16 +1,18 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { env } from '../../config/env'
 
-let client: SupabaseClient | undefined
+let client: Promise<SupabaseClient> | undefined
 
 /**
  * Returns the shared Supabase client, creating it on first use.
  *
  * Created lazily so the app still renders when Supabase isn't configured yet;
- * the error only surfaces when a feature actually needs the backend.
+ * the error only surfaces when a feature actually needs the backend. The SDK
+ * is loaded on demand too, keeping it out of the initial bundle (it isn't
+ * needed until the first data request, after the preloader has started).
  * Uses the public publishable key only — access is governed by Row Level Security.
  */
-export function getSupabaseClient(): SupabaseClient {
+export function getSupabaseClient(): Promise<SupabaseClient> {
   if (client) {
     return client
   }
@@ -18,12 +20,16 @@ export function getSupabaseClient(): SupabaseClient {
   const { supabaseUrl, supabasePublishableKey } = env
 
   if (!supabaseUrl || !supabasePublishableKey) {
-    throw new Error(
-      'Supabase is not configured. Copy .env.example to .env.local and set ' +
-        'VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.',
+    return Promise.reject(
+      new Error(
+        'Supabase is not configured. Copy .env.example to .env.local and set ' +
+          'VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.',
+      ),
     )
   }
 
-  client = createClient(supabaseUrl, supabasePublishableKey)
+  client = import('@supabase/supabase-js').then(({ createClient }) =>
+    createClient(supabaseUrl, supabasePublishableKey),
+  )
   return client
 }

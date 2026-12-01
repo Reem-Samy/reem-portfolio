@@ -1,0 +1,339 @@
+/*
+ * Home "About Me" (Figma "Home S3", 1728 × 1117, node 251:2055).
+ *
+ * Desktop (≥ 1200px): one screen tall under the fixed header; three columns
+ * centred vertically — the 637px lead column at the 84px gutter, the glass
+ * orb in the middle, the 501px aside on the right. `--s` scales Figma sizes
+ * with both the width and the height of the screen (text sizes keep a
+ * readable minimum).
+ *
+ * Tablet / mobile (proposed — not in Figma): one centred column in reveal
+ * order — orb, label, heading, introduction, paragraph, card, button.
+ */
+
+.about {
+  --s: min(100vw / 1728, 100svh / 1117, 1.15px);
+
+  position: relative;
+  /* Above Selected Work, so the orb can descend over the seam between the two sections. */
+  z-index: 3;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding: calc(var(--site-header-h) + max(12px, calc(20 * var(--s)))) var(--layout-gutter)
+    max(24px, calc(40 * var(--s)));
+  background: var(--gradient-section-about);
+  /* Side content slides in from the screen edge: clip sideways only (the orb enters from above). */
+  overflow-x: clip;
+}
+
+/* Soft hand-over from Selected Work: its plum lower edge fades into this section's gradient. */
+.about::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(64px, calc(140 * var(--s)), 160px);
+  background: linear-gradient(to bottom, var(--color-plum-700), rgb(71 58 95 / 0%));
+  pointer-events: none;
+}
+
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: max(440px, calc(637 * var(--s))) minmax(0, 1fr) max(360px, calc(501 * var(--s)));
+  align-items: center;
+  width: 100%;
+  max-width: var(--layout-content-max);
+  margin-inline: auto;
+}
+
+/* ---- Lead column: label, heading, introduction, button (gap 29) ---- */
+
+.lead {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: max(16px, calc(29 * var(--s)));
+}
+
+.labelWrap {
+  font-size: max(14px, calc(24 * var(--s)));
+}
+
+/* 64px Space Grotesk Bold, 10% tracking, line height 1.18; one line per span (Figma wraps at 670px). */
+.heading {
+  composes: type-heading from global;
+
+  font-size: max(30px, calc(64 * var(--s)));
+  color: var(--color-text-heading);
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* "ACTUALLY USE." shares one top-to-bottom gold gradient across its two lines. */
+.goldTop,
+.goldBottom {
+  background-size: 100% 200%;
+}
+
+.goldTop {
+  background-position: 0 0;
+}
+
+.goldBottom {
+  background-position: 0 100%;
+}
+
+/* 20px Montserrat Medium, line height 1.8, #DBD9E5; 554px wide. */
+.intro,
+.detail {
+  composes: type-body from global;
+
+  font-size: max(15px, calc(20 * var(--s)));
+  color: var(--color-text-body);
+}
+
+.intro {
+  max-width: max(400px, calc(554 * var(--s)));
+}
+
+.cta {
+  font-size: max(15px, calc(20 * var(--s)));
+}
+
+/* ---- Centre: the glass orb (≈ 415px in Figma; the canvas leaves room for its float) ---- */
+
+/* Centred on the page as in Figma (the side columns differ in width, so not on the middle column). */
+.orb {
+  --orb-size: min(calc(500 * var(--s)), 28vw);
+
+  position: absolute;
+  /* Centred with offsets, not a translate: GSAP owns this element's transform (it descends with the scroll). */
+  top: calc(50% - var(--orb-size) / 2 - 5 * var(--s));
+  left: calc(50% - var(--orb-size) / 2);
+  width: var(--orb-size);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.lead {
+  grid-column: 1;
+}
+
+.aside {
+  grid-column: 3;
+}
+
+/* Without WebGL: a quiet glass circle with violet and gold rims. */
+.orbFallback {
+  width: 80%;
+  height: 80%;
+  margin: 10%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgb(244 236 255 / 55%), transparent 9%),
+    radial-gradient(circle, transparent 62%, rgb(157 77 255 / 30%) 86%, rgb(251 179 60 / 45%) 100%);
+  box-shadow: inset 0 0 24px rgb(157 77 255 / 25%);
+}
+
+/* ---- Aside: paragraph and statement card (gap 67) ---- */
+
+.aside {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: max(28px, calc(67 * var(--s)));
+}
+
+/*
+ * Statement card (Figma 251:2085): 501 × 287, #0A0820 at 21%, #E0A84E border
+ * (3px top/left, 1px right/bottom), radius 23, gold glow. Text: 32px
+ * Montserrat Black, line height 1.8, centred, 443px wide.
+ *
+ * The border carries a travelling gold reflection: a conic gradient whose
+ * start angle turns clockwise once every 8s, masked to the border ring. A
+ * bright head with a fading trail moves along the edges and corners while
+ * the rest of the border stays softly lit; a blurred copy of the same light
+ * glows just outside the edge. Only the border animates — the card and text
+ * never move.
+ */
+@property --about-card-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.card {
+  --card-radius: max(16px, calc(23 * var(--s)));
+  --card-base: rgb(224 168 78 / 45%);
+
+  position: relative;
+  isolation: isolate;
+  padding: max(28px, calc(57 * var(--s))) max(20px, calc(29 * var(--s)));
+  border-radius: var(--card-radius);
+  background: var(--surface-night-tint);
+  box-shadow: 0 0 calc(17.6 * var(--s)) rgb(224 168 78 / 55%);
+}
+
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  /* Keeps only the ring between the padding box and the border box. */
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: about-card-reflection 8s linear infinite paused;
+}
+
+/*
+ * The gradients are declared on the animated layers themselves: a custom
+ * property defined on the card would resolve the angle there (never animated).
+ */
+
+/* The border itself (thicker top/left, as in the design): softly lit, with a bright head and a fading trail. */
+.card::before {
+  inset: 0;
+  padding: 3px 1px 1px 3px;
+  background: conic-gradient(
+    from var(--about-card-angle),
+    var(--card-base) 0deg,
+    var(--card-base) 210deg,
+    rgb(251 216 129 / 70%) 300deg,
+    #fff3c9 350deg,
+    var(--color-gold-300) 356deg,
+    var(--card-base) 360deg
+  );
+}
+
+/* A soft glow travelling with the reflection, just outside the edge. */
+.card::after {
+  z-index: -1;
+  inset: -7px;
+  padding: 10px;
+  background: conic-gradient(
+    from var(--about-card-angle),
+    transparent 0deg,
+    transparent 240deg,
+    rgb(251 216 129 / 45%) 320deg,
+    var(--color-gold-300) 354deg,
+    transparent 360deg
+  );
+  filter: blur(6px);
+  opacity: 0.75;
+}
+
+.card[data-active]::before,
+.card[data-active]::after {
+  animation-play-state: running;
+}
+
+@keyframes about-card-reflection {
+  to {
+    --about-card-angle: 360deg;
+  }
+}
+
+.statement {
+  font-family: var(--font-body);
+  font-size: max(18px, calc(32 * var(--s)));
+  font-weight: 900;
+  line-height: 1.8;
+  text-align: center;
+  color: var(--color-text-heading);
+}
+
+/* ---- Tablet / mobile: one column, in reveal order ---- */
+
+@media (width < 1200px) {
+  .about {
+    align-items: start;
+    min-height: 0;
+    padding-top: calc(var(--site-header-h) + 32px);
+    padding-bottom: 72px;
+  }
+
+  .layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    max-width: 680px;
+  }
+
+  .lead,
+  .aside {
+    display: contents;
+  }
+
+  .orb {
+    position: relative;
+    top: auto;
+    left: auto;
+    order: 0;
+    align-self: center;
+    width: min(76vw, 400px);
+    margin-bottom: -8px;
+  }
+
+  .labelWrap {
+    order: 1;
+    font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.125rem);
+  }
+
+  .heading {
+    order: 2;
+    font-size: clamp(1.75rem, 1rem + 3.6vw, 3.25rem);
+  }
+
+  /* Narrow screens: let a long line wrap instead of overflowing. */
+  .line {
+    white-space: normal;
+  }
+
+  .intro,
+  .detail {
+    font-size: clamp(0.9375rem, 0.88rem + 0.3vw, 1.125rem);
+    max-width: none;
+  }
+
+  .intro {
+    order: 3;
+  }
+
+  .detail {
+    order: 4;
+  }
+
+  .card {
+    order: 5;
+    margin-top: 10px;
+  }
+
+  .statement {
+    font-size: clamp(1.125rem, 0.95rem + 1vw, 1.75rem);
+  }
+
+  .cta {
+    order: 6;
+    margin-top: 6px;
+    font-size: clamp(0.9375rem, 0.88rem + 0.3vw, 1.125rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* A still reflection: the bright highlight rests on the top-left corner. */
+  .card::before,
+  .card::after {
+    animation: none;
+    --about-card-angle: 300deg;
+  }
+}

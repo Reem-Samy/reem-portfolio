@@ -1,0 +1,23 @@
+/*
+ * Section label (Figma node 251:2073): 6 × 28 bar #FBD881 (radius 0 9 16 0,
+ * #F89722 glow) and the eyebrow 23px from the bar's left edge: 24px Space
+ * Grotesk Bold, 24% tracking, #F1C36C. Lengths are in `em` of the 24px text.
+ */
+.label {
+  composes: type-eyebrow from global;
+
+  display: flex;
+  align-items: center;
+  gap: 0.71em;
+  color: var(--color-gold-400);
+  white-space: nowrap;
+}
+
+.bar {
+  flex: none;
+  width: 0.25em;
+  height: 1.17em;
+  border-radius: var(--radius-label-bar);
+  background: var(--color-gold-300);
+  box-shadow: var(--glow-label-bar);
+}

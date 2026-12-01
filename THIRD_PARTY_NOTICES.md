@@ -2,14 +2,16 @@
 
 This project includes code adapted from the following third-party work.
 
-## React Bits — Lanyard, Drift Wall and Circular Gallery
+## React Bits — Lanyard, Drift Wall, Circular Gallery, Staggered Menu and Orbit Images
 
-- Source: https://reactbits.dev/components/lanyard, https://reactbits.dev/components/drift-wall and https://reactbits.dev/components/circular-gallery (https://github.com/DavidHDev/react-bits)
+- Source: https://reactbits.dev/components/lanyard, https://reactbits.dev/components/drift-wall, https://reactbits.dev/components/circular-gallery, https://reactbits.dev/components/staggered-menu and https://reactbits.dev/animations/orbit-images (https://github.com/DavidHDev/react-bits)
 - Used in:
   - `src/components/Lanyard/` (physics, strap rendering, dragging, and render loop, adapted for the Home intro ID badge)
   - `src/components/DriftWall/` (perspective wall, column drift, hover lift, and parallax, adapted for the Home project showcase)
   - `src/components/CircularGallery/` and `src/pages/Home/HomeWork/workLayout.ts` (arc geometry, eased follow, drag inertia, snapping and edge fade, re-implemented with DOM elements for the Home Selected Work gallery)
-- License (applies to all three; reproduced in full):
+  - `src/components/StaggeredMenu/` (pre-layer and panel sweep, staggered item reveal, numbering and socials timelines, adapted for the mobile navigation)
+  - `src/components/OrbitCards/` (orbit sampling, depth layering, two-layer orbit line and intro, adapted from Orbit Images by Dominik Koch for the About skill cards)
+- License (applies to all of them; reproduced in full):
 
 > MIT + Commons Clause License Condition v1.0
 >

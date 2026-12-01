@@ -1,0 +1,5 @@
+/* The page is the shared knot's positioning box; it travels in from beyond the right edge. */
+.page {
+  position: relative;
+  overflow-x: clip;
+}

@@ -6,6 +6,19 @@ import { useEffect, useRef } from 'react'
 
 gsap.registerPlugin(ScrollTrigger)
 
+/** The running Lenis instance (null with reduced motion or before it starts). */
+let activeLenis: Lenis | null = null
+
+/**
+ * Locks or unlocks page scrolling (for example while a full-screen menu is
+ * open): stops Lenis and the native scroll, then restores both.
+ */
+export function setScrollLocked(locked: boolean) {
+  document.documentElement.style.overflow = locked ? 'hidden' : ''
+  if (locked) activeLenis?.stop()
+  else activeLenis?.start()
+}
+
 /**
  * Site-wide smooth scrolling with Lenis, driven by GSAP's ticker so
  * ScrollTrigger animations read the same scroll position every frame.
@@ -31,6 +44,7 @@ export function useSmoothScroll(enabled: boolean) {
       stopInertiaOnNavigate: true,
     })
     lenisRef.current = lenis
+    activeLenis = lenis
 
     lenis.on('scroll', () => ScrollTrigger.update())
     const tick = (time: number) => lenis.raf(time * 1000)
@@ -43,6 +57,7 @@ export function useSmoothScroll(enabled: boolean) {
       gsap.ticker.lagSmoothing(500, 33)
       lenis.destroy()
       lenisRef.current = null
+      activeLenis = null
     }
   }, [])
 

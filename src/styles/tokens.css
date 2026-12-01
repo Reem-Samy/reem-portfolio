@@ -110,6 +110,17 @@
     var(--color-indigo-700) 40.398%,
     var(--color-plum-800) 98.549%
   );
+  /*
+   * About page hero: the About frame's gradient (#0A0820 → #413369 → #473A5F)
+   * over its top screen, where it runs almost horizontally — dark on the
+   * right, plum on the left.
+   */
+  --gradient-page-about-hero: linear-gradient(
+    270deg,
+    var(--color-night-800) 22.5%,
+    var(--color-indigo-700) 62.2%,
+    var(--color-plum-700) 102%
+  );
   --gradient-page-contact: linear-gradient(
     264.14deg,
     var(--color-night-800) 20.161%,

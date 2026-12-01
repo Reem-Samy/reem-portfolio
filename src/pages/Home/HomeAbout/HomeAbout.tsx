@@ -214,7 +214,9 @@ export function HomeAbout() {
             x: 0,
             y: 0,
             yPercent: 0,
-            clipPath: 'inset(0% 0% 0% 0%)',
+            // Only elements that start clipped (the label's wipe) animate a clip-path; it ends
+            // past their edges, so glows and borders are never cut. Others are never clipped.
+            ...(from.clipPath ? { clipPath: 'inset(-50% -10% -50% -10%)' } : {}),
             ease: 'power2.out',
             scrollTrigger: {
               trigger: target,

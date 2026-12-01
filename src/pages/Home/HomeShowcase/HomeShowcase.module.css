@@ -1,0 +1,14 @@
+/* Full-screen project wall on the site's base colour (#0A0820). */
+.showcase {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+/* Scaled and faded by the scroll hand-off to the intro. */
+.wall {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 40%;
+}

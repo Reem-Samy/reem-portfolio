@@ -411,6 +411,8 @@ export function Lanyard({ artwork, config, active, ref, className, onUnavailable
           sim.nodes[i].y += (lift * i) / JOINTS
           sim.previous[i].copy(sim.nodes[i])
         }
+        // Draw the lifted pose now: if the card is off-screen, the swing starts when it scrolls into view.
+        render()
       }
       start()
     }

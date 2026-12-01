@@ -108,6 +108,29 @@ export function IdBadge({ ref, active }: IdBadgeProps) {
     }
   }, [])
 
+  // Development only (stripped from production builds): lets automated layout
+  // tests read where the badge — holder plus orbit ribbons — currently is.
+  useEffect(() => {
+    if (!import.meta.env.DEV) return
+    const target = window as Window & { __introBadgeRect?: () => DOMRect | null }
+    target.__introBadgeRect = () => {
+      const stage = document.querySelector('[data-intro="stage"]')
+      if (!stage) return null
+      const box = stage.getBoundingClientRect()
+      const scale = badgeScale(stage.clientWidth, stage.clientHeight, progressRef.current)
+      const halfWidth = 460 * scale
+      return new DOMRect(
+        box.left + box.width / 2 - halfWidth,
+        box.top + 195 * scale,
+        halfWidth * 2,
+        (1120 - 195) * scale,
+      )
+    }
+    return () => {
+      delete target.__introBadgeRect
+    }
+  }, [])
+
   useImperativeHandle(
     ref,
     () => ({

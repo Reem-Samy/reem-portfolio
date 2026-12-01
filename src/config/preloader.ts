@@ -1,4 +1,5 @@
 import { BADGE_ASSET_URLS } from '../pages/Home/HomeIntro/IdBadge/badgeArtwork'
+import { SHOWCASE_IMAGE_URLS } from '../pages/Home/HomeShowcase/projects'
 
 /**
  * Preloader configuration.
@@ -9,6 +10,8 @@ import { BADGE_ASSET_URLS } from '../pages/Home/HomeIntro/IdBadge/badgeArtwork'
  * here as pages are built.
  */
 export const CRITICAL_ASSETS: readonly string[] = [
+  // Home showcase: the project images on the Drift Wall (seen first).
+  ...SHOWCASE_IMAGE_URLS,
   // Home intro: the ID badge render, portrait, and arrow button.
   ...BADGE_ASSET_URLS,
 ]

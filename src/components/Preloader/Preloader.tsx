@@ -5,9 +5,11 @@ import { trackPageLoad } from '../../utils/trackPageLoad'
 import { LoadingMarquee } from './LoadingMarquee/LoadingMarquee'
 import styles from './Preloader.module.css'
 import { ProgressLogo, type ProgressLogoHandle } from './ProgressLogo/ProgressLogo'
-import { REEM_LOGO_SRC } from './ProgressLogo/reemLogo'
+import { REEM_LOGO_SRC } from '../BrandLogo/reemLogo'
 
 interface PreloaderProps {
+  /** Called when the exit transition starts, so the page can begin its entrance underneath. */
+  onExitStart?: () => void
   /** Called once the exit transition has finished and the site can be shown. */
   onComplete: () => void
 }
@@ -35,14 +37,16 @@ const paceFill = gsap.parseEase('sine.inOut')
  * `prefers-reduced-motion`, the rows and grain stay still and the exit is a
  * plain fade.
  */
-export function Preloader({ onComplete }: PreloaderProps) {
+export function Preloader({ onExitStart, onComplete }: PreloaderProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const logoRef = useRef<ProgressLogoHandle>(null)
   const onCompleteRef = useRef(onComplete)
+  const onExitStartRef = useRef(onExitStart)
 
   useEffect(() => {
     onCompleteRef.current = onComplete
-  }, [onComplete])
+    onExitStartRef.current = onExitStart
+  }, [onComplete, onExitStart])
 
   useLayoutEffect(() => {
     const root = rootRef.current
@@ -123,7 +127,11 @@ export function Preloader({ onComplete }: PreloaderProps) {
         const finish = () => onCompleteRef.current()
         const total = PRELOADER_TIMING.exitDurationS
         // The complete logo holds for `completeHoldS`, then the exit runs for exactly `exitDurationS`.
-        const exit = gsap.timeline({ delay: PRELOADER_TIMING.completeHoldS, onComplete: finish })
+        const exit = gsap.timeline({
+          delay: PRELOADER_TIMING.completeHoldS,
+          onStart: () => onExitStartRef.current?.(),
+          onComplete: finish,
+        })
 
         if (prefersReducedMotion) {
           exit.to(root, { autoAlpha: 0, duration: total, ease: 'sine.inOut' })

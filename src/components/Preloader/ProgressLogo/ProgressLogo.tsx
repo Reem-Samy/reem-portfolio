@@ -7,7 +7,7 @@ import {
   REEM_LOGO_SIZE,
   REEM_LOGO_SRC,
   REEM_LOGO_VIEWBOX,
-} from './reemLogo'
+} from '../../BrandLogo/reemLogo'
 
 /** Imperative API used by the preloader to drive the fill every frame without re-rendering. */
 export interface ProgressLogoHandle {

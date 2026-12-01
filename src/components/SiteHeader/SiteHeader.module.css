@@ -1,0 +1,48 @@
+/*
+ * Fixed site header. The navigation keeps its Figma styling; the header only
+ * adds the fixed position, a top offset, and the show/hide transition.
+ * `--site-header-h` = top offset + navigation height (74px pill on desktop,
+ * 46px button row below 1024px).
+ */
+:global(:root) {
+  --site-header-top: clamp(14px, 1.6vw, 28px);
+  --site-header-h: calc(var(--site-header-top) + 74px);
+}
+
+@media (max-width: 1023.98px) {
+  :global(:root) {
+    --site-header-h: calc(var(--site-header-top) + 46px);
+  }
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  padding-top: var(--site-header-top);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-110%);
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.header[data-visible] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Only the navigation itself takes clicks, never the empty strip around it. */
+.header[data-visible] > * {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transform: none;
+    transition: opacity 0.2s linear;
+  }
+}

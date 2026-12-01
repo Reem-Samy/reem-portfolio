@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { useRootOutletContext } from '../../layouts/RootLayout/rootOutletContext'
 import { HomeIntro } from './HomeIntro/HomeIntro'
 import { HomeShowcase } from './HomeShowcase/HomeShowcase'
+import { HomeWork } from './HomeWork/HomeWork'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -11,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger)
  * Home page, in order:
  * 1. Showcase — full-screen Drift Wall of projects (right after the preloader).
  * 2. Intro — interactive 3D lanyard and the scroll-driven role reveals.
+ * 3. Selected Work — featured projects (Supabase) in the curved gallery.
  * Further sections are added as their designs arrive.
  *
  * Hand-off from 1 to 2 (scroll-driven, reversible): the wall stays pinned
@@ -61,6 +63,7 @@ export function HomePage() {
     <main ref={mainRef}>
       <HomeShowcase revealed={isRevealed} />
       <HomeIntro revealed={isRevealed} />
+      <HomeWork />
     </main>
   )
 }

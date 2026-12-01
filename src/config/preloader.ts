@@ -1,12 +1,17 @@
+import { BADGE_ASSET_URLS } from '../pages/Home/HomeIntro/IdBadge/badgeArtwork'
+
 /**
  * Preloader configuration.
  *
- * `CRITICAL_ASSETS` lists the image URLs the site needs before it is shown
- * (for example hero images). The preloader's logo fill reflects their real
- * loading progress, together with web fonts, the logo itself, and the window
- * `load` event. Add entries here as pages are built.
+ * `CRITICAL_ASSETS` lists the image URLs the site needs before it is shown.
+ * The preloader's logo fill reflects their real loading progress, together
+ * with web fonts, the logo itself, and the window `load` event. Add entries
+ * here as pages are built.
  */
-export const CRITICAL_ASSETS: readonly string[] = []
+export const CRITICAL_ASSETS: readonly string[] = [
+  // Home intro: the ID badge render, portrait, and arrow button.
+  ...BADGE_ASSET_URLS,
+]
 
 export const PRELOADER_TIMING = {
   /**

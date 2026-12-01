@@ -91,6 +91,7 @@ Sizes scale fluidly down to proposed small-screen minimums (for example 96px →
 | **Contact panel** | `#EBDCE6`, 2px `#E0A84E` border, radius 70, gold panel glow + inset glow |
 | **Footer CTA** | "HAVE AN IDEA?" label, "LET'S CREATE SOMETHING TOGETHER." heading, line, gold button, liquid-wave 3D render on the right |
 | **Preloader** | Base background + faint animated grain · "LOADING" rows at the top (moving left) and bottom (moving right), Space Grotesk Medium, 24% tracking, `#DBD9E5` · original REEM logo (`public/brand/reem-logo.webp`) as the progress bar: traced outline when empty, filled bottom-up with the full-colour logo as the page loads. Sizes, speeds, and exit motion are proposed (no Figma frame) |
+| **Home intro** | Figma `251:2005` → `251:2023`. 3D ID badge (React Bits Lanyard physics, `src/components/Lanyard`) whose face is the glass-holder render + portrait + text painted at Figma positions; pinned, scrubbed scroll lifts and shrinks it (anchor kept at the top edge) while the gradient turns 251.98° → 105.48°, then reveals roles 01–04 (number → title → accent → rule → skills). Desktop uses the 1728 × 1117 artboard scaled to fit (`--u`); tablet/mobile 2 × 2 grid is proposed |
 | **Footer** | Gold gradient divider · R logo 90×91 · vertical divider · links 16px gap 49 · social links (42px icons, 18px labels, gap 55) · divider · copyright 16px |
 
 Icons come from Iconify sets (akar-icons, clarity, ant-design, famicons, andrsrxn, energy-icons, iconamoon). Export them from Figma as SVGs when each component is built.

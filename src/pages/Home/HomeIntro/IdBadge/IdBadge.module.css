@@ -1,0 +1,26 @@
+.lanyard {
+  position: absolute;
+  inset: 0;
+}
+
+/*
+ * No-WebGL fallback: the badge artwork as a still image hanging from the top
+ * edge, scaled like the 3D badge (render px → design px → CSS px).
+ */
+.still {
+  --badge-scale: 1;
+
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 921px;
+  transform: translateX(-50%) scale(var(--badge-scale));
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.stillCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}

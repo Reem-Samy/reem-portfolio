@@ -1,0 +1,116 @@
+/*
+ * Role group (Figma "Home S2").
+ * Desktop: every part is placed at its Figma coordinates on the scaled
+ * artboard (`--u` = CSS px per design px, set by the intro stage).
+ * Tablet / mobile (proposed): a compact stacked block inside a 2 × 2 grid.
+ */
+
+.group {
+  /* Sized from the intro's width (`cqw`) so "DEVELOPER" always fits half the screen. */
+  --part-size-heading: min(2.5rem, 5.1cqw);
+  --part-size-text: clamp(0.75rem, 3.4cqw, 1.0625rem);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.number {
+  composes: type-number from global;
+
+  grid-column: 1 / -1;
+  margin-bottom: 0.4em;
+  font-size: var(--part-size-text);
+  color: var(--color-gold-200);
+}
+
+.heading {
+  composes: type-heading from global;
+
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.45em;
+  font-size: var(--part-size-heading);
+  color: var(--color-text-heading);
+}
+
+.title,
+.accent {
+  display: block;
+  width: fit-content;
+}
+
+/* Glowing gold rule (Figma "Vector 22": 1.5px #FADE85 with three #F89722 glows). */
+.rule {
+  display: block;
+  width: 1.5px;
+  height: 100%;
+  background: var(--color-gold-200);
+  box-shadow:
+    0 0 17.7px var(--color-gold-700),
+    0 4px 16.2px var(--color-gold-700),
+    0 -4px 11.9px var(--color-gold-700);
+  transform-origin: 50% 0;
+}
+
+.skills {
+  composes: type-body-list from global;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--part-size-text);
+  color: var(--color-text-body);
+}
+
+.skills li {
+  white-space: nowrap;
+}
+
+/* ---------- Desktop: exact Figma placement on the artboard ---------- */
+@media (min-width: 1200px) {
+  .group {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .number,
+  .heading,
+  .rule,
+  .skills {
+    position: absolute;
+    margin: 0;
+    pointer-events: auto;
+  }
+
+  .number {
+    left: calc(var(--number-x) * var(--u));
+    top: calc(var(--number-y) * var(--u));
+    font-size: calc(20 * var(--u));
+  }
+
+  .heading {
+    left: calc(var(--heading-x) * var(--u));
+    top: calc(var(--heading-y) * var(--u));
+    font-size: calc(64 * var(--u));
+    white-space: nowrap;
+  }
+
+  .rule {
+    left: calc(var(--rule-x) * var(--u));
+    top: calc(var(--rule-y) * var(--u));
+    height: calc(129 * var(--u));
+  }
+
+  .skills {
+    left: calc(var(--skills-x) * var(--u));
+    top: calc(var(--skills-y) * var(--u));
+    font-size: calc(20 * var(--u));
+  }
+}

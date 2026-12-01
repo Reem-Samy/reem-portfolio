@@ -1,0 +1,77 @@
+/*
+ * Gold button (Figma "Frame 24"): 46 × auto, padding 10/28, radius 37,
+ * 1px white border, gold gradient + grain at 40% (plus-lighter), 4-layer gold
+ * glow plus an inner glow; label 20px Space Grotesk Bold #140612, 24px icon,
+ * 8px gap. All lengths are expressed in em of the 20px label.
+ */
+.button {
+  composes: type-button from global;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  height: 2.3em;
+  padding: 0.5em 1.4em;
+  border: 1px solid #fff;
+  border-radius: 1.85em;
+  background: var(--gradient-gold-fill);
+  box-shadow: var(--glow-gold-button);
+  color: var(--color-text-on-gold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+/* Grain texture over the gold fill (Figma: 307.2px tile, 40%, plus-lighter). */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url('../../assets/images/home/button-grain.webp') 0 0 / 15.36em 15.36em;
+  mix-blend-mode: plus-lighter;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Inner glow sits above the fill, under the label. */
+.button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--glow-gold-button-inset);
+  pointer-events: none;
+}
+
+/* Hover feedback (proposed — not in the design): a slight lift and brighten. */
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+  }
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+}
+
+.icon {
+  position: relative;
+  z-index: 1;
+  width: 1.2em;
+  height: 1.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

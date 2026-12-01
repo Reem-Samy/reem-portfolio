@@ -1,0 +1,117 @@
+/*
+ * Home intro (Figma "Home S1" → "Home S2").
+ *
+ * The section is one viewport tall and pinned while the scroll sequence plays.
+ * It is a size container, so `cqw`/`cqh` match the 3D canvas exactly.
+ * Desktop: content sits on the 1728 × 1117 artboard scaled to fit (`--u`),
+ * aligned to the top edge like the badge. Tablet/mobile values are proposed.
+ */
+
+.intro {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  container-type: size;
+}
+
+/* Intro gradient (S1); the final gradient (S2) fades in over it while scrolling. */
+.background {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-section-hero);
+}
+
+.backgroundFinal {
+  background: var(--gradient-section-roles);
+  opacity: 0;
+}
+
+/* Text layers sit above the canvas but let pointer events reach the card around them. */
+.stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.header {
+  position: absolute;
+  top: clamp(16px, 4.5cqw, 28px);
+  inset-inline: var(--layout-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header > * {
+  pointer-events: auto;
+}
+
+.logo {
+  width: clamp(84px, 22cqw, 112px);
+}
+
+.cta {
+  font-size: clamp(0.8125rem, 0.7rem + 0.5vw, 1rem);
+}
+
+/* Tablet / mobile: the four groups share a 2 × 2 grid below the raised badge. */
+.roles {
+  position: absolute;
+  top: 39cqh;
+  inset-inline: var(--layout-gutter);
+  bottom: clamp(16px, 4cqh, 40px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, auto);
+  align-content: space-evenly;
+  gap: clamp(20px, 4cqh, 48px) clamp(16px, 5cqw, 48px);
+}
+
+.roles > * {
+  pointer-events: auto;
+}
+
+/* ---------- Desktop: the scaled Figma artboard ---------- */
+@media (min-width: 1200px) {
+  .stage {
+    --u: min(100cqw / 1728, 100cqh / 1117);
+
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    width: calc(1728 * var(--u));
+    height: calc(1117 * var(--u));
+    transform: translateX(-50%);
+  }
+
+  /* Logo: 124.9 × 28 at (92.9, 48.7); button: right edge at 1644, top 39, 20px label. */
+  .header {
+    top: 0;
+    inset-inline: 0;
+    display: block;
+  }
+
+  .logo {
+    position: absolute;
+    left: calc(92.5 * var(--u));
+    top: calc(48.5 * var(--u));
+    width: calc(125.85 * var(--u));
+  }
+
+  .cta {
+    position: absolute;
+    right: calc(84 * var(--u));
+    top: calc(39 * var(--u));
+    font-size: max(14px, calc(20 * var(--u)));
+  }
+
+  .roles {
+    inset: 0;
+    display: block;
+  }
+
+  /* Each group covers the artboard; only its text parts take pointer events. */
+  .roles > * {
+    pointer-events: none;
+  }
+}

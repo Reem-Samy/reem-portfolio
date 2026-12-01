@@ -1,8 +1,11 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { NAV_ITEMS, ROUTES } from '../../config/navigation'
+import { useAsyncData } from '../../hooks/useAsyncData'
+import { fetchContactLinks } from '../../services/profile'
 import { BrandLogo } from '../BrandLogo/BrandLogo'
 import { GoldButton } from '../GoldButton/GoldButton'
+import { StaggeredMenu, type StaggeredMenuSocial } from '../StaggeredMenu/StaggeredMenu'
 import styles from './SiteNav.module.css'
 
 interface SiteNavProps {
@@ -14,7 +17,8 @@ interface SiteNavProps {
  * with the page links, and the gold LET'S TALK button.
  *
  * Below 1024px the pill folds into a menu button that opens the same links in
- * a glass panel (proposed — the design has desktop frames only).
+ * a full-screen Staggered Menu (React Bits; proposed — the design has desktop
+ * frames only).
  */
 export function SiteNav({ className }: SiteNavProps) {
   const { pathname } = useLocation()
@@ -24,6 +28,27 @@ export function SiteNav({ className }: SiteNavProps) {
   const setIsOpen = (open: boolean) => setOpenOn(open ? pathname : null)
   const menuId = useId()
   const toggleRef = useRef<HTMLButtonElement>(null)
+
+  // Contact and social links for the menu (from Supabase, as in the footer).
+  const contact = useAsyncData(fetchContactLinks, 'contact-links')
+  const socials = useMemo<StaggeredMenuSocial[]>(() => {
+    if (contact.status !== 'ready') return []
+    const { email, linkedin, behance, github } = contact.data
+    return [
+      email ? { label: 'Email', href: `mailto:${email}` } : null,
+      linkedin ? { label: 'LinkedIn', href: linkedin, external: true } : null,
+      behance ? { label: 'Behance', href: behance, external: true } : null,
+      github ? { label: 'GitHub', href: github, external: true } : null,
+    ].filter((item): item is StaggeredMenuSocial => item !== null)
+  }, [contact.status, contact.data])
+
+  // Growing to the desktop layout closes the menu.
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const onChange = () => desktop.matches && setOpenOn(null)
+    desktop.addEventListener('change', onChange)
+    return () => desktop.removeEventListener('change', onChange)
+  }, [])
 
   // Escape closes the menu and returns focus to its button.
   useEffect(() => {
@@ -56,7 +81,15 @@ export function SiteNav({ className }: SiteNavProps) {
           <span className={styles.toggleIcon} data-open={isOpen || undefined} aria-hidden="true" />
         </button>
 
-        <ul id={menuId} className={styles.links} data-open={isOpen || undefined}>
+        <StaggeredMenu
+          id={menuId}
+          open={isOpen}
+          onClose={() => setOpenOn(null)}
+          items={NAV_ITEMS.map((item) => ({ label: item.label, to: item.to, end: item.to === ROUTES.home }))}
+          socials={socials}
+        />
+
+        <ul className={styles.links}>
           {NAV_ITEMS.map((item) => (
             <li key={item.to}>
               <NavLink

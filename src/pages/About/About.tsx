@@ -1,4 +1,5 @@
 import { AboutHero } from './AboutHero/AboutHero'
+import { AboutJourney } from './AboutJourney/AboutJourney'
 import { AboutSkills } from './AboutSkills/AboutSkills'
 import styles from './About.module.css'
 import { AboutStory } from './AboutStory/AboutStory'
@@ -9,6 +10,7 @@ import { SharedKnot } from './SharedKnot/SharedKnot'
  * 1. Hero — "I DESIGN EXPERIENCES WITH PURPOSE.", the portrait and the neon note.
  * 2. My Story — the ribbon knot gliding in, the story text and DOWNLOAD RESUME.
  * 3. My Skills — the eight skill cards orbiting the knot.
+ * 4. Education & Experience — the gold timeline and three holo journey cards.
  * The ribbon knot is one shared element travelling through 2 and 3 (`SharedKnot`).
  * Further sections are added as each one is approved.
  */
@@ -19,6 +21,7 @@ export function AboutPage() {
       <AboutHero />
       <AboutStory />
       <AboutSkills />
+      <AboutJourney />
       {/* After the sections, so it measures them once they're laid out. */}
       <SharedKnot />
     </main>

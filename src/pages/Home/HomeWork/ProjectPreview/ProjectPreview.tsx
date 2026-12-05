@@ -121,6 +121,7 @@ export function ProjectPreview({ project, origin, onClose, getReturnOrigin }: Pr
         ref={frameRef}
         to={ROUTES.project(project.slug)}
         className={styles.frame}
+        data-cursor="explore"
         style={{ visibility: aspect === null ? 'hidden' : undefined }}
         aria-label={`Open the ${project.title} project`}
         draggable={false}

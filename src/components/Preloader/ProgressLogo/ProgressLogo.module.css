@@ -19,13 +19,8 @@
 /* The unfilled part: a thin, constant-width outline of the logo at any size. */
 .outline {
   fill: none;
-  stroke: color-mix(in srgb, var(--color-text-heading) 62%, transparent);
+  stroke: color-mix(in srgb, var(--color-text-heading) 55%, transparent);
   stroke-width: 1.2px;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-}
-
-/* Hidden until decoded; ProgressLogo fades it in. */
-.image {
-  opacity: 0;
 }

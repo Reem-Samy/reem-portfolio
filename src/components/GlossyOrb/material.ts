@@ -6,11 +6,11 @@ import * as THREE from 'three'
  * (Fresnel).
  *
  * The shell itself is colourless: every colour comes from what it reflects.
- * A studio of violet and gold lights gives crisp window-like highlights and
- * coloured rims, and a thin-film iridescence layer adds the soap-bubble
- * shimmer. Its film thickness is limited to the range where interference
- * shifts reflections between violet, magenta and gold, so the shimmer stays
- * in the portfolio's palette. All values are plain data so they can be tuned
+ * A studio of neutral white softboxes with brand-orange and cool slate glows
+ * gives crisp window-like highlights and coloured rims, and a thin-film
+ * iridescence layer adds the soap-bubble shimmer. Its film thickness is
+ * limited to the thin range where interference stays in warm amber and
+ * bronze tones, so the shimmer stays in the portfolio's palette. All values are plain data so they can be tuned
  * (or exported with the GLB) without touching the renderer code.
  */
 
@@ -47,11 +47,11 @@ export const ORB_MATERIAL: OrbMaterialSettings = {
   thickness: 0.04,
   specularIntensity: 1,
   envMapIntensity: 1,
-  iridescence: 0.45,
+  iridescence: 0.35,
   iridescenceIOR: 1.3,
-  // ≈ 190–260 nm of soap film reflects gold through magenta to violet.
-  iridescenceThicknessMinimum: 190,
-  iridescenceThicknessMaximum: 260,
+  // ≈ 120–200 nm of soap film reflects first-order amber, bronze and orange (no violet band yet).
+  iridescenceThicknessMinimum: 120,
+  iridescenceThicknessMaximum: 200,
   shellDimming: 0.04,
   farWallReflection: 0.3,
 }
@@ -156,31 +156,31 @@ export interface OrbStudio {
 }
 
 /**
- * Purple + gold studio. Very bright softboxes produce the sharp window
- * reflections that stay visible even where the glass is almost fully
- * transparent; the glows tint the reflective rims violet on one side and gold
- * on the other.
+ * Orange + slate studio (the site palette). Very bright softboxes produce the
+ * sharp window reflections that stay visible even where the glass is almost
+ * fully transparent; the glows tint the reflective rims brand orange on one
+ * side and cool slate white on the other.
  */
 export const ORB_STUDIO: OrbStudio = {
-  background: '#030208',
+  background: '#050608',
   glows: [
-    // A ring of alternating violet and gold light around the orb. A sphere's edge reflects what is behind
+    // A ring of alternating orange and slate light around the orb. A sphere's edge reflects what is behind
     // it, so whichever way the orb turns there is light behind its rim: the rim stays lit as a fine edge,
-    // drifting between violet and gold. Kept soft so the centre stays clear.
-    { color: '#9d4dff', intensity: 0.8, direction: [-0.4, 0.35, -1], falloff: 4 },
-    { color: '#fbb33c', intensity: 0.8, direction: [1, -0.3, -0.25], falloff: 4 },
-    { color: '#a35cff', intensity: 0.7, direction: [0.4, 0.3, 1], falloff: 4 },
-    { color: '#f5a524', intensity: 0.7, direction: [-1, -0.3, 0.25], falloff: 4 },
+    // drifting between orange and cool white. Kept soft so the centre stays clear.
+    { color: '#ff641c', intensity: 0.85, direction: [-0.4, 0.35, -1], falloff: 4 },
+    { color: '#aeb3c2', intensity: 0.7, direction: [1, -0.3, -0.25], falloff: 4 },
+    { color: '#ff8a4a', intensity: 0.7, direction: [0.4, 0.3, 1], falloff: 4 },
+    { color: '#6f7a90', intensity: 0.7, direction: [-1, -0.3, 0.25], falloff: 4 },
   ],
   lights: [
-    // Main window softbox above-left (lavender white) and its small companion.
-    { color: '#f3eaff', intensity: 22, position: [-3.6, 3.6, 5.5], size: [2.6, 1.7], roll: 0.15 },
-    { color: '#f3eaff', intensity: 18, position: [-1.6, 4.4, 5.5], size: [0.7, 1.7], roll: 0.15 },
-    // Gold softbox low on the right.
-    { color: '#ffc65a', intensity: 16, position: [4.2, -3.2, 5], size: [2.2, 1.2], roll: -0.2 },
-    // Thin violet strip on the left and a small gold lamp on the right: accent glints.
-    { color: '#b76bff', intensity: 14, position: [-5.5, -1, 4], size: [0.4, 4.5] },
-    { color: '#ffd27a', intensity: 20, position: [4.6, 3, 4.5], size: [0.6, 0.6], shape: 'disc' },
+    // Main window softbox above-left (neutral white) and its small companion.
+    { color: '#f4f6fb', intensity: 22, position: [-3.6, 3.6, 5.5], size: [2.6, 1.7], roll: 0.15 },
+    { color: '#f4f6fb', intensity: 18, position: [-1.6, 4.4, 5.5], size: [0.7, 1.7], roll: 0.15 },
+    // Warm orange softbox low on the right.
+    { color: '#ff9a5c', intensity: 16, position: [4.2, -3.2, 5], size: [2.2, 1.2], roll: -0.2 },
+    // Thin cool strip on the left and a small orange lamp on the right: accent glints.
+    { color: '#c3cad8', intensity: 14, position: [-5.5, -1, 4], size: [0.4, 4.5] },
+    { color: '#ff7a33', intensity: 20, position: [4.6, 3, 4.5], size: [0.6, 0.6], shape: 'disc' },
   ],
 }
 

@@ -1,28 +1,30 @@
-import type { CSSProperties } from 'react'
-import type { RoleGroupData } from '../roles'
-import styles from './RoleGroup.module.css'
+import type { CSSProperties } from "react";
+import type { RoleGroupData } from "../roles";
+import styles from "./RoleGroup.module.css";
 
 interface RoleGroupProps {
-  role: RoleGroupData
+  role: RoleGroupData;
 }
 
 /** Converts a Figma point into custom properties the desktop layout positions from. */
-const at = (name: string, [x, y]: readonly [number, number]) => ({ [`--${name}-x`]: x, [`--${name}-y`]: y })
+const at = (name: string, [x, y]: readonly [number, number]) => ({
+  [`--${name}-x`]: x,
+  [`--${name}-y`]: y,
+});
 
 /**
- * One professional role: gold number, white title, gold accent word, glowing
- * gold rule, and the supporting skills. Parts carry `data-part` so the intro
+ * One professional role: mono number, white title, orange accent word, a
+ * thin orange rule, and the supporting skills. Parts carry `data-part` so the intro
  * timeline can reveal them one after another.
  */
 export function RoleGroup({ role }: RoleGroupProps) {
-  const { layout } = role
+  const { layout } = role;
   const style = {
-    ...at('number', layout.number),
-    ...at('heading', layout.heading),
-    ...at('rule', layout.rule),
-    ...at('skills', layout.skills),
-  } as CSSProperties
-  const accentClass = role.accentGradient === 'gold-soft' ? 'text-gradient-gold-soft' : 'text-gradient-gold'
+    ...at("number", layout.number),
+    ...at("heading", layout.heading),
+    ...at("rule", layout.rule),
+    ...at("skills", layout.skills),
+  } as CSSProperties;
 
   return (
     <article className={styles.group} style={style} data-role-group>
@@ -33,7 +35,7 @@ export function RoleGroup({ role }: RoleGroupProps) {
         <span className={styles.title} data-part="title">
           {role.title}
         </span>
-        <span className={`${styles.accent} ${accentClass}`} data-part="accent">
+        <span className={`${styles.accent} text-accent`} data-part="accent">
           {role.accent}
         </span>
       </h2>
@@ -46,5 +48,5 @@ export function RoleGroup({ role }: RoleGroupProps) {
         ))}
       </ul>
     </article>
-  )
+  );
 }

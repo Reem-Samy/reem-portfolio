@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
+import { Button } from '../../components/Button/Button'
 import { ROUTES } from '../../config/navigation'
 import { useAsyncData } from '../../hooks/useAsyncData'
 import { fetchProjectBySlug } from '../../services/projects'
@@ -31,9 +32,9 @@ export function ProjectDetailsPage() {
     return (
       <PagePlaceholder title="Project">
         <p className={styles.note}>This project couldn’t be loaded right now.</p>
-        <button type="button" className={styles.action} onClick={project.retry}>
+        <Button variant="outline" icon="none" onClick={project.retry}>
           Try again
-        </button>
+        </Button>
       </PagePlaceholder>
     )
   }
@@ -41,9 +42,9 @@ export function ProjectDetailsPage() {
   if (!project.data) {
     return (
       <PagePlaceholder title="Project not found">
-        <Link to={ROUTES.projects} className={styles.action}>
+        <Button to={ROUTES.projects} variant="outline">
           See all projects
-        </Link>
+        </Button>
       </PagePlaceholder>
     )
   }

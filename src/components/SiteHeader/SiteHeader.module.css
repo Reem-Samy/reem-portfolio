@@ -1,17 +1,40 @@
 /*
- * Fixed site header. The navigation keeps its Figma styling; the header only
- * adds the fixed position, a top offset, and the show/hide transition.
- * `--site-header-h` = top offset + navigation height (74px pill on desktop,
- * 46px button row below 1024px).
+ * Fixed site header (reference: torquestudio.es).
+ *
+ * Desktop: a 72px bar 14px below the top edge and 16px from the sides
+ * (proposed: the side inset grows with the page gutter on large screens).
+ * Transparent at the top; once scrolled it becomes a frosted glass pill —
+ * reference values: rgba(16 11 8 / 50%) tinted to the palette's ink,
+ * blur(28px) saturate(1.4), inset light rim and a soft drop shadow.
+ * Links 14.4px, muted → white on hover; current page white with a 1px
+ * underline 5px below. A glass "drop" (40px tall) slides under the hovered
+ * link. Easing: cubic-bezier(.16, .84, .3, 1).
+ *
+ * ≤ 880px: burger → cross, full-screen panel (reference rgba(7 5 4 / 97%),
+ * here the palette's veil) dropping from the top, 2.6rem links.
  */
-:global(:root) {
-  --site-header-top: clamp(14px, 1.6vw, 28px);
-  --site-header-h: calc(var(--site-header-top) + 74px);
+
+/*
+ * Registered as a length so its computed value resolves to px: scripts read it
+ * (the Home intro keeps the profile card clear of the header) and an
+ * unregistered calc() would compute to an unparsed string.
+ */
+@property --site-header-h {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 86px;
 }
 
-@media (max-width: 1023.98px) {
+:global(:root) {
+  --site-header-top: 14px;
+  --site-header-bar: 72px;
+  --site-header-h: calc(var(--site-header-top) + var(--site-header-bar));
+}
+
+@media (max-width: 880px) {
   :global(:root) {
-    --site-header-h: calc(var(--site-header-top) + 46px);
+    --site-header-top: 10px;
+    --site-header-bar: 60px;
   }
 }
 
@@ -21,44 +44,446 @@
   left: 0;
   right: 0;
   z-index: var(--z-nav);
-  padding-top: var(--site-header-top);
+  padding: var(--site-header-top) max(16px, calc(var(--layout-gutter) - 28px)) 0;
   pointer-events: none;
-  opacity: 0;
-  transform: translateY(-110%);
+}
+
+.bar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--site-header-bar);
+  max-width: calc(var(--layout-content-max) + 56px);
+  margin-inline: auto;
+  padding-inline: 28px 12px;
+  border-radius: 48px;
+  pointer-events: auto;
+  background: transparent;
+  box-shadow: none;
   transition:
-    opacity 0.45s ease,
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 0.6s var(--ease-out-expo),
+    box-shadow 0.6s var(--ease-out-expo),
+    backdrop-filter 0.6s var(--ease-out-expo);
 }
 
-.header[data-visible] {
+.header[data-pill] .bar {
+  background: rgb(14 16 21 / 50%);
+  backdrop-filter: blur(28px) saturate(1.4);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  box-shadow: var(--highlight-glass-inset), var(--shadow-raised);
+}
+
+/* ---------- Entrance: logo, links and CTA drop in one after another ---------- */
+.item {
+  opacity: 0;
+  translate: 0 -18px;
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    translate 0.9s var(--ease-out-expo);
+  transition-delay: calc(0.15s + var(--i, 0) * 0.07s);
+}
+
+.header[data-entered] .item {
   opacity: 1;
-  transform: none;
+  translate: 0 0;
 }
 
-/*
- * Tablet / mobile (and short screens), where sections scroll beneath the
- * header (proposed — not in Figma): a soft night-tone fade behind the
- * navigation keeps passing text from showing through it.
- */
-@media (width < 1200px), (height < 640px) {
-  .header::before {
-    content: '';
+/* ---------- Logo ---------- */
+.logoLink {
+  justify-self: start;
+  display: block;
+  padding: 6px 0;
+}
+
+.logo {
+  width: clamp(84px, 6.4vw, 108px);
+}
+
+/* ---------- Desktop links ---------- */
+.desktopNav {
+  justify-self: center;
+}
+
+.linkRow {
+  position: relative;
+}
+
+.links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Glass drop sliding under the hovered link. */
+.drop {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--drop-w, 0);
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(rgb(255 255 255 / 16%), rgb(255 255 255 / 7%));
+  box-shadow:
+    inset 1px 1px 0 -0.2px rgb(255 255 255 / 34%),
+    inset -1px -1px 0 -0.2px rgb(255 255 255 / 10%);
+  opacity: 0;
+  translate: var(--drop-x, 0) -50%;
+  scale: 0.85;
+  pointer-events: none;
+  transition:
+    translate 0.55s var(--ease-out-expo),
+    width 0.55s var(--ease-out-expo),
+    opacity 0.3s ease,
+    scale 0.45s var(--ease-spring);
+}
+
+.drop[data-visible] {
+  opacity: 1;
+  scale: 1;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding-inline: 16px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.01em;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-out-expo);
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 5px;
+  height: 1px;
+  background: currentcolor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.link:hover,
+.link:focus-visible,
+.link[aria-current="page"] {
+  color: var(--color-text-heading);
+}
+
+.link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- CTA: glass pill that turns white, with the arrow swap ---------- */
+.cta,
+.panelCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px 11px 20px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(rgb(255 255 255 / 12%), rgb(255 255 255 / 5%));
+  box-shadow: var(--highlight-glass-inset);
+  color: var(--color-text-heading);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.45s var(--ease-out-expo),
+    color 0.45s var(--ease-out-expo);
+}
+
+.cta {
+  justify-self: end;
+}
+
+.cta:hover,
+.cta:focus-visible,
+.panelCta:hover,
+.panelCta:focus-visible {
+  background: var(--color-text-heading);
+  color: var(--color-on-accent);
+}
+
+/* Arrow badge: an orange disc whose arrow flies out to the top right and back in. */
+.arrow {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.arrow svg {
+  position: absolute;
+  inset: 5px;
+  width: 16px;
+  height: 16px;
+  transition: translate 0.55s var(--ease-out-expo);
+}
+
+.arrow svg:last-child {
+  translate: -170% 170%;
+}
+
+.cta:hover .arrow svg:first-child,
+.cta:focus-visible .arrow svg:first-child,
+.panelCta:hover .arrow svg:first-child,
+.panelCta:focus-visible .arrow svg:first-child {
+  translate: 170% -170%;
+}
+
+.cta:hover .arrow svg:last-child,
+.cta:focus-visible .arrow svg:last-child,
+.panelCta:hover .arrow svg:last-child,
+.panelCta:focus-visible .arrow svg:last-child {
+  translate: 0 0;
+}
+
+/* ---------- Burger (mobile) ---------- */
+.toggle {
+  display: none;
+}
+
+/* ---------- Mobile panel ---------- */
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: none;
+}
+
+@media (max-width: 880px) {
+  .bar {
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    padding-inline: 18px 8px;
+  }
+
+  .desktopNav {
+    display: none;
+  }
+
+  .cta {
+    padding: 8px 8px 8px 14px;
+    font-size: 0.75rem;
+  }
+
+  .toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(rgb(255 255 255 / 12%), rgb(255 255 255 / 5%));
+    box-shadow: var(--highlight-glass-inset);
+    color: var(--color-text-heading);
+    cursor: pointer;
+  }
+
+  .burger {
+    position: relative;
+    display: block;
+    width: 20px;
+    height: 14px;
+  }
+
+  .burger span {
     position: absolute;
-    inset: 0 0 -28px;
-    z-index: -1;
-    background: linear-gradient(to bottom, rgb(10 8 32 / 94%) 62%, rgb(10 8 32 / 0%));
-    pointer-events: none;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: currentcolor;
+    transition:
+      translate 0.5s var(--ease-out-expo),
+      rotate 0.5s var(--ease-out-expo),
+      opacity 0.3s ease,
+      scale 0.5s var(--ease-out-expo);
+  }
+
+  .burger span:nth-child(1) {
+    top: 0;
+  }
+
+  .burger span:nth-child(2) {
+    top: calc(50% - 0.75px);
+    transform-origin: right;
+  }
+
+  .burger span:nth-child(3) {
+    bottom: 0;
+  }
+
+  .header[data-open] .burger span:nth-child(1) {
+    translate: 0 6.25px;
+    rotate: 45deg;
+  }
+
+  .header[data-open] .burger span:nth-child(2) {
+    opacity: 0;
+    scale: 0 1;
+  }
+
+  .header[data-open] .burger span:nth-child(3) {
+    translate: 0 -6.25px;
+    rotate: -45deg;
+  }
+
+  /* The bar stays clear over the panel so the burger reads as part of it. */
+  .header[data-open] .bar {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: calc(var(--site-header-h) + 32px) 28px
+      max(32px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--gradient-glow-bottom), var(--color-veil);
+    pointer-events: auto;
+    visibility: hidden;
+    translate: 0 -100%;
+    transition:
+      translate 0.75s var(--ease-out-expo),
+      visibility 0s linear 0.75s;
+  }
+
+  .header[data-open] .panel {
+    visibility: visible;
+    translate: 0 0;
+    transition:
+      translate 0.75s var(--ease-out-expo),
+      visibility 0s linear 0s;
   }
 }
 
-/* Only the navigation itself takes clicks, never the empty strip around it. */
-.header[data-visible] > * {
-  pointer-events: auto;
+.panelLinks {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each link rises out of its own mask after the panel has dropped in. */
+.panelLinks li {
+  overflow: hidden;
+}
+
+.panelLink {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 4px;
+  color: var(--color-text-heading);
+  text-decoration: none;
+  translate: 0 105%;
+  transition:
+    translate 0.6s var(--ease-out-expo),
+    color var(--duration-fast) ease;
+}
+
+.header[data-open] .panelLink {
+  translate: 0 0;
+  transition-delay: calc(0.18s + var(--i, 0) * 0.06s), 0s;
+}
+
+.panelIndex {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-text-muted);
+}
+
+.panelLabel {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 9vw, 2.6rem);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+.panelLink:hover,
+.panelLink:focus-visible,
+.panelLink[aria-current="page"] {
+  color: var(--color-accent);
+}
+
+.panelFooter {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.header[data-open] .panelFooter {
+  opacity: 1;
+  transition-delay: 0.45s;
+}
+
+.panelSocials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .header {
-    transform: none;
-    transition: opacity 0.2s linear;
+  .item,
+  .drop,
+  .bar,
+  .link::after,
+  .arrow svg,
+  .burger span,
+  .panel,
+  .panelLink,
+  .panelFooter {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+
+  .item {
+    translate: 0 0;
   }
 }

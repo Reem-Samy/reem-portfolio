@@ -1,11 +1,10 @@
-import { gsap } from 'gsap'
-import { useEffect, useId, useImperativeHandle, useRef, type Ref } from 'react'
+import { useId, useImperativeHandle, useRef, type Ref } from 'react'
 import styles from './ProgressLogo.module.css'
 import {
-  REEM_LOGO_OUTLINE,
+  REEM_LOGO_COLORS,
+  REEM_LOGO_ORANGE_PATH,
+  REEM_LOGO_PATH,
   REEM_LOGO_SHAPE,
-  REEM_LOGO_SIZE,
-  REEM_LOGO_SRC,
   REEM_LOGO_VIEWBOX,
 } from '../../BrandLogo/reemLogo'
 
@@ -29,18 +28,17 @@ const SHAPE_HEIGHT = REEM_LOGO_SHAPE.bottom - REEM_LOGO_SHAPE.top
  * The original REEM logo used as a progress indicator.
  *
  * Two layers share one SVG coordinate system:
- * - the logo's traced outline, clipped to the part that is not filled yet;
- * - the original full-colour logo image, clipped to the filled part.
+ * - the logo's outline, clipped to the part that is not filled yet;
+ * - the logo in its original white and orange, clipped to the filled part.
  *
  * The boundary between the two clip rectangles rises from the bottom of the
  * logo shape (0%) to its top (100%), so 50% fills exactly half of the visible
- * letters. The image fades in once it has decoded, so it never pops in.
+ * letters. Both layers are vector paths, so there is nothing to download.
  */
 export function ProgressLogo({ ref, label }: ProgressLogoProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const fillRectRef = useRef<SVGRectElement>(null)
   const outlineRectRef = useRef<SVGRectElement>(null)
-  const imageRef = useRef<SVGImageElement>(null)
   const lastPercentRef = useRef(-1)
 
   // Unique, URL-safe ids for the clip paths (useId may contain characters invalid in url(#…)).
@@ -69,30 +67,6 @@ export function ProgressLogo({ ref, label }: ProgressLogoProps) {
     }),
     [],
   )
-
-  // Reveal the colour layer only once the image is decoded.
-  useEffect(() => {
-    const image = imageRef.current
-    if (!image) {
-      return
-    }
-
-    let isActive = true
-    const reveal = () => {
-      if (isActive) {
-        gsap.to(image, { opacity: 1, duration: 0.3, ease: 'power1.out' })
-      }
-    }
-
-    const decoder = new Image()
-    decoder.src = REEM_LOGO_SRC
-    decoder.decode().then(reveal, reveal)
-
-    return () => {
-      isActive = false
-      gsap.killTweensOf(image)
-    }
-  }, [])
 
   return (
     <div
@@ -131,15 +105,11 @@ export function ProgressLogo({ ref, label }: ProgressLogoProps) {
           </clipPath>
         </defs>
 
-        <path className={styles.outline} d={REEM_LOGO_OUTLINE} clipPath={`url(#${outlineClipId})`} />
-        <image
-          ref={imageRef}
-          className={styles.image}
-          href={REEM_LOGO_SRC}
-          width={REEM_LOGO_SIZE.width}
-          height={REEM_LOGO_SIZE.height}
-          clipPath={`url(#${fillClipId})`}
-        />
+        <path className={styles.outline} d={REEM_LOGO_PATH} clipPath={`url(#${outlineClipId})`} />
+        <g clipPath={`url(#${fillClipId})`}>
+          <path d={REEM_LOGO_PATH} fill={REEM_LOGO_COLORS.white} fillRule="evenodd" />
+          <path d={REEM_LOGO_ORANGE_PATH} fill={REEM_LOGO_COLORS.orange} fillRule="evenodd" />
+        </g>
       </svg>
     </div>
   )

@@ -7,10 +7,9 @@ import {
   type CircularGalleryHandle,
 } from '../../../components/CircularGallery/CircularGallery'
 import { ProjectCard } from '../../../components/ProjectCard/ProjectCard'
-import { VioletButton } from '../../../components/VioletButton/VioletButton'
+import { Button } from '../../../components/Button/Button'
 import { ROUTES } from '../../../config/navigation'
 import { useAsyncData } from '../../../hooks/useAsyncData'
-import { useRootOutletContext } from '../../../layouts/RootLayout/rootOutletContext'
 import { fetchFeaturedProjects, type ProjectSummary } from '../../../services/projects'
 import styles from './HomeWork.module.css'
 import { ProjectPreview, type PreviewOrigin } from './ProjectPreview/ProjectPreview'
@@ -49,10 +48,9 @@ interface OpenProject {
 }
 
 /**
- * Home "Selected Work": the SELECTED WORK heading with glowing gold lines, a
+ * Home "Selected Work": the SELECTED WORK heading with thin orange lines, a
  * subtitle, the circular project gallery (featured projects from Supabase),
- * pagination, and VIEW ALL PROJECTS — all within one screen on desktop. The
- * fixed site header appears as this section arrives.
+ * pagination, and VIEW ALL PROJECTS — all within one screen on desktop.
  *
  * Opening a project is two steps: clicking a portrait image expands its
  * landscape preview; clicking the preview opens the project page.
@@ -63,7 +61,6 @@ interface OpenProject {
  * Reduced motion shows everything in place.
  */
 export function HomeWork() {
-  const { setHomeHeaderVisible } = useRootOutletContext()
   const sectionRef = useRef<HTMLElement>(null)
   const areaRef = useRef<HTMLDivElement>(null)
   const galleryRef = useRef<CircularGalleryHandle>(null)
@@ -84,26 +81,6 @@ export function HomeWork() {
     galleryRef.current = handle
     handle?.setEntrance(entranceRef.current)
   }, [])
-
-  // Fixed site header: shown from this section onwards, hidden above it.
-  useLayoutEffect(() => {
-    const section = sectionRef.current
-    if (!section) return
-    // Visible whenever the page is scrolled past the start (robust at the very bottom of the page too).
-    const sync = (self: ScrollTrigger) => setHomeHeaderVisible(self.scroll() >= self.start)
-    const trigger = ScrollTrigger.create({
-      trigger: section,
-      start: 'top 45%',
-      onEnter: () => setHomeHeaderVisible(true),
-      onLeaveBack: () => setHomeHeaderVisible(false),
-      onRefresh: sync,
-    })
-    sync(trigger)
-    return () => {
-      trigger.kill()
-      setHomeHeaderVisible(false)
-    }
-  }, [setHomeHeaderVisible])
 
   // Scroll-driven entrance.
   useLayoutEffect(() => {
@@ -216,7 +193,7 @@ export function HomeWork() {
         <h2 id="selected-work-title" className={styles.heading}>
           <span className={`${styles.line} ${styles.lineStart}`} data-work="line" aria-hidden="true" />
           <span data-work="title">
-            SELECTED <span className="text-gradient-gold">WORK</span>
+            SELECTED <span className="text-accent">WORK</span>
           </span>
           <span className={`${styles.line} ${styles.lineEnd}`} data-work="line" aria-hidden="true" />
         </h2>
@@ -249,9 +226,9 @@ export function HomeWork() {
             {projects.status === 'error' && (
               <>
                 <p>Projects couldn’t be loaded right now.</p>
-                <button type="button" className={styles.retry} onClick={projects.retry}>
+                <Button variant="outline" icon="none" onClick={projects.retry}>
                   Try again
-                </button>
+                </Button>
               </>
             )}
             {projects.status === 'ready' && <p>Projects will be added soon.</p>}
@@ -285,7 +262,9 @@ export function HomeWork() {
       )}
 
       <div className={styles.cta} data-work="cta">
-        <VioletButton to={ROUTES.projects}>VIEW ALL PROJECTS</VioletButton>
+        <Button to={ROUTES.projects} variant="outline">
+          View all projects
+        </Button>
       </div>
     </section>
   )

@@ -1,0 +1,44 @@
+/*
+ * About intro (reference: aerukart.com/about): heading column on the left,
+ * the introduction and actions bottom-aligned on the right. One column on
+ * tablet and mobile (proposed).
+ */
+
+.intro {
+  padding-top: calc(var(--site-header-h) + clamp(56px, 12svh, 150px));
+  padding-bottom: clamp(56px, 9svh, 110px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 96px);
+}
+
+.lead {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3svh, 32px);
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 520px;
+  padding-bottom: 0.6em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 1023.98px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}

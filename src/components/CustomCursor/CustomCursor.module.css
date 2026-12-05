@@ -1,0 +1,127 @@
+/*
+ * Custom cursor: Reem's eight-pointed star (36px, solid brand orange, no
+ * glow), and the weflash.studio tilted marker label over project images
+ * (44px tall, 0 18px padding, 11px uppercase, 0.14em tracking). The element
+ * is translated to the pointer by CustomCursor; everything inside is centred
+ * on that point, so the star's centre is the hotspot.
+ */
+
+/* Hide the system cursor while the custom one is active, except in text fields. */
+:global(html.has-custom-cursor),
+:global(html.has-custom-cursor *) {
+  cursor: none !important;
+}
+
+:global(html.has-custom-cursor :is(input, textarea, [contenteditable="true"])) {
+  cursor: text !important;
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cursor[data-visible] {
+  opacity: 1;
+}
+
+.cursor[data-mode="text"] {
+  opacity: 0;
+}
+
+/* The star. Hover: a subtle scale-up; click: a quick dip, then back. */
+.star {
+  position: absolute;
+  top: -18px;
+  left: -18px;
+  width: 36px;
+  height: 36px;
+  /* The global reset caps media at 100% of their parent, and the cursor's own box is 0 × 0. */
+  max-width: none;
+  overflow: visible;
+  fill: var(--color-accent);
+  transition:
+    scale 0.35s var(--ease-out-expo),
+    opacity 0.25s ease;
+}
+
+.cursor[data-mode="hover"] .star {
+  scale: 1.3;
+}
+
+.cursor[data-pressed] .star {
+  scale: 0.8;
+  transition-duration: 0.12s;
+}
+
+.cursor[data-mode="hover"][data-pressed] .star {
+  scale: 1.1;
+}
+
+/* Over a project the star shrinks away as the EXPLORE label wipes in. */
+.cursor[data-mode="label"] .star {
+  opacity: 0;
+  scale: 0.4;
+}
+
+/* Marker label: a rough, tilted orange block that wipes in from the left. */
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 18px;
+  translate: -50% -50%;
+  rotate: -3deg;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-on-accent);
+}
+
+.label::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-accent);
+  box-shadow: 0 14px 30px -14px rgb(0 0 0 / 60%);
+  /* Collapsed to zero width on the left edge, so nothing of it shows beside the star until it wipes in. */
+  clip-path: polygon(0% 8%, 0% 8%, 0% 94%, 0% 94%);
+  transition: clip-path 0.42s var(--ease-out-expo);
+}
+
+.labelText {
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 0.25s ease,
+    translate 0.42s var(--ease-out-expo);
+}
+
+.cursor[data-mode="label"] .label::before {
+  clip-path: polygon(2% 8%, 99% 0%, 97% 100%, 0% 94%);
+}
+
+.cursor[data-mode="label"] .labelText {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0.08s;
+}
+
+.cursor[data-mode="label"][data-pressed] .label {
+  scale: 0.92;
+}

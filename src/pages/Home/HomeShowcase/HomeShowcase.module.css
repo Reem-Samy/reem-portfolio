@@ -1,4 +1,11 @@
-/* Full-screen project wall on the site's base colour (#0A0820). */
+/*
+ * Full-screen project wall on the site's base colour (#0E1015), which the
+ * wall itself carries (so the iris opens through it).
+ *
+ * With motion: a fixed layer over the top of the page, so the profile card intro
+ * sits still behind it while the iris opens; hidden once fully open.
+ * Reduced motion: an ordinary first section, with the intro after it.
+ */
 .showcase {
   position: relative;
   height: 100svh;
@@ -6,9 +13,25 @@
   background-color: var(--color-bg);
 }
 
-/* Scaled and faded by the scroll hand-off to the intro. */
+@media (prefers-reduced-motion: no-preference) {
+  .showcase {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 2;
+    background-color: transparent;
+  }
+
+  /* While opening, pointer events pass through to the intro (the profile card stays interactive). */
+  .showcase[data-opening] {
+    pointer-events: none;
+  }
+
+  .showcase[data-parked] {
+    visibility: hidden;
+  }
+}
+
 .wall {
   position: absolute;
   inset: 0;
-  transform-origin: 50% 40%;
 }

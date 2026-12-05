@@ -5,7 +5,6 @@ import { trackPageLoad } from '../../utils/trackPageLoad'
 import { LoadingMarquee } from './LoadingMarquee/LoadingMarquee'
 import styles from './Preloader.module.css'
 import { ProgressLogo, type ProgressLogoHandle } from './ProgressLogo/ProgressLogo'
-import { REEM_LOGO_SRC } from '../BrandLogo/reemLogo'
 
 interface PreloaderProps {
   /** Called when the exit transition starts, so the page can begin its entrance underneath. */
@@ -30,7 +29,7 @@ const paceFill = gsap.parseEase('sine.inOut')
  * - Top and bottom: endless "LOADING" rows moving in opposite directions.
  * - Centre: the original REEM logo, drawn as an outline and filled with the
  *   full-colour logo from the bottom up as the page really loads (web fonts,
- *   the logo image, critical assets, and the window `load` event).
+ *   critical assets, and the window `load` event).
  *
  * At 100% the complete logo holds for a moment, then the rows slide away, the
  * logo fades forward, and the overlay dissolves into the page. With
@@ -86,7 +85,7 @@ export function Preloader({ onExitStart, onComplete }: PreloaderProps) {
     })
 
     const stopTracking = trackPageLoad(
-      [REEM_LOGO_SRC, ...CRITICAL_ASSETS],
+      CRITICAL_ASSETS,
       PRELOADER_TIMING.maxWaitMs,
       (progress) => {
         realProgress = progress

@@ -19,6 +19,30 @@ export function setScrollLocked(locked: boolean) {
   else activeLenis?.start()
 }
 
+/** Scrolls back to the top of the page (smoothly unless the visitor prefers reduced motion). */
+export function scrollToTop() {
+  if (activeLenis) {
+    activeLenis.scrollTo(0)
+    return
+  }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+}
+
+/**
+ * Scrolls the page to `top` (px). `immediate` jumps there in the same frame
+ * (for example while dragging the scroll indicator); otherwise it glides,
+ * unless the visitor prefers reduced motion.
+ */
+export function scrollToPosition(top: number, immediate = false) {
+  if (activeLenis) {
+    activeLenis.scrollTo(top, { immediate })
+    return
+  }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top, behavior: immediate || reduce ? 'auto' : 'smooth' })
+}
+
 /**
  * Site-wide smooth scrolling with Lenis, driven by GSAP's ticker so
  * ScrollTrigger animations read the same scroll position every frame.

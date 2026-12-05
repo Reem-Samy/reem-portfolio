@@ -1,5 +1,5 @@
 /*
- * Shared utilities for patterns that repeat across the design.
+ * Shared utilities for patterns that repeat across the site.
  * Component-specific styling belongs in each component's CSS Module.
  */
 
@@ -9,46 +9,12 @@
   margin-inline: auto;
 }
 
-/*
- * Gradient text — the design highlights key words ("ACTUALLY USE.", "WORK",
- * "PURPOSE.") with vertical gradients. Fallback colour first for browsers
- * without background-clip: text.
- */
-.text-gradient-gold,
-.text-gradient-gold-soft,
-.text-gradient-violet,
-.text-gradient-lilac,
-.text-gradient-orchid {
-  color: var(--color-gold-300);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Accent words in headings ("WORK", "TOGETHER."): flat brand orange, as in the reference. */
+.text-accent {
+  color: var(--color-accent);
 }
 
-.text-gradient-gold {
-  background-image: var(--gradient-text-gold);
-}
-
-.text-gradient-gold-soft {
-  background-image: var(--gradient-text-gold-soft);
-}
-
-.text-gradient-violet {
-  color: var(--color-violet-550);
-  background-image: var(--gradient-text-violet);
-}
-
-.text-gradient-lilac {
-  color: var(--color-lilac-200);
-  background-image: var(--gradient-text-lilac);
-}
-
-.text-gradient-orchid {
-  color: var(--color-lilac-300);
-  background-image: var(--gradient-text-orchid);
-}
-
-/* Solid text colours used in the design */
+/* Solid text colours */
 .text-heading {
   color: var(--color-text-heading);
 }
@@ -57,8 +23,82 @@
   color: var(--color-text-body);
 }
 
-.text-gold {
-  color: var(--color-gold-400);
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+/*
+ * Marker highlight (reference: weflash.studio footer and project links).
+ * On hover or keyboard focus a slightly tilted, rough-cornered block of
+ * "ink" sweeps in behind the label from the left, and the label's colour
+ * flips to the ink's contrast colour in the same sweep (a two-colour
+ * background-clip: text gradient sliding with the block). The ink is the
+ * brand orange; the label turns the page's dark ink.
+ *
+ * Use: `<a class="marker"><span class="marker__label">Text</span></a>`.
+ */
+.marker {
+  --marker-ink: var(--color-accent);
+  --marker-on: var(--color-on-accent);
+
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  color: inherit;
+  text-decoration: none;
+}
+
+.marker::before {
+  content: '';
+  position: absolute;
+  inset: -0.28em -0.42em;
+  z-index: -1;
+  background: var(--marker-ink);
+  /* Rough, hand-cut corners. */
+  clip-path: polygon(0% 6%, 0% 6%, 0% 97%, 0% 97%);
+  rotate: -1.6deg;
+  transition: clip-path 0.42s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.marker__label {
+  position: relative;
+  /* The glyphs show the background; `color` stays inherited so currentcolor is the link's own colour. */
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(90deg, var(--marker-on) 50%, currentcolor 50%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-position 0.42s var(--ease-out-expo);
+}
+
+.marker:hover::before,
+.marker:focus-visible::before,
+.marker[aria-current='page']::before {
+  clip-path: polygon(1.5% 6%, 99% 0%, 97.5% 100%, 0% 97%);
+}
+
+.marker:hover .marker__label,
+.marker:focus-visible .marker__label,
+.marker[aria-current='page'] .marker__label {
+  background-position: 0 0;
+}
+
+/* The highlight itself is the focus indicator; the outline is kept as a fallback ring. */
+.marker:focus-visible {
+  outline-offset: 0.45em;
+}
+
+/* Mono label above headings ("SELECTED WORK", "ABOUT ME"). */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
 /* Visually hidden but available to screen readers. */
@@ -73,4 +113,11 @@
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker::before,
+  .marker__label {
+    transition-duration: 0.01s;
+  }
 }

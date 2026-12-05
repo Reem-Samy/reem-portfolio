@@ -12,9 +12,26 @@
  * - every tile has the same size; images fill it (cover) around a focal point;
  * - motion starts only when `active`, and pauses off-screen or in hidden tabs;
  * - tiles are presentational (not focusable), duplicates are hidden from
- *   assistive technology, and styles are a CSS Module.
+ *   assistive technology, and styles are a CSS Module;
+ * - an iris opening (`ref.setOpening(progress)`): a circular hole opens at
+ *   the centre and grows until it uncovers the four corners, showing what is
+ *   behind the wall. The wall around it gives way physically — the whole
+ *   plane eases towards the viewer, and the tiles near the rim are pushed
+ *   outward, lifted and turned away from the centre, fading off with
+ *   distance — while a faint orange and grey light runs along the moving
+ *   edge and dims as it widens. The drift keeps running throughout.
  */
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type Ref,
+} from 'react'
 import styles from './DriftWall.module.css'
 
 export interface DriftWallItem {
@@ -60,8 +77,17 @@ export interface DriftWallProps {
   overlayOpacity?: number
   overlayColor?: string
   label?: string
+  /** Background behind the tiles (the iris opens through it too). */
+  background?: string
   className?: string
   style?: CSSProperties
+  ref?: Ref<DriftWallHandle>
+}
+
+/** Imperative control, for scroll-driven transitions. */
+export interface DriftWallHandle {
+  /** Iris opening, 0 (closed, the full wall) to 1 (open past the corners). */
+  setOpening: (progress: number) => void
 }
 
 interface Column {
@@ -78,6 +104,39 @@ const columnFactor = (index: number, variance: number) => {
 }
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/* Iris tuning: how far the opening overshoots the corners (past its soft edge), and how the rim gives way. */
+const IRIS_OVERSHOOT = 1.06
+/** Extra plane zoom when fully open (the wall moves outward, towards the viewer). */
+const IRIS_ZOOM = 0.22
+const RIM_PUSH = 0.12
+const RIM_PUSH_MIN = 28
+const RIM_LIFT = 70
+const RIM_TURN = 20
+const PLANE_SCALE = 1.18
+
+const clamp01 = (value: number) => Math.min(1, Math.max(0, value))
+
+interface RimTile {
+  element: HTMLElement
+  col: number
+  /** Position down its column's track. */
+  row: number
+  /** Whether the iris has moved it (so it is reset only once). */
+  moved: boolean
+}
+
+/** Moves a tile for the iris rim, or puts it back (`null`). */
+const placeRimTile = (tile: RimTile, transform: string | null) => {
+  if (transform === null) {
+    if (!tile.moved) return
+    tile.element.style.transform = ''
+    tile.moved = false
+    return
+  }
+  tile.element.style.transform = transform
+  tile.moved = true
+}
 
 export function DriftWall({
   columns,
@@ -101,12 +160,17 @@ export function DriftWall({
   overlayOpacity = 0.42,
   overlayColor = '#060010',
   label = 'Project showcase',
+  background = 'transparent',
   className,
   style,
+  ref,
 }: DriftWallProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const planeRef = useRef<HTMLDivElement>(null)
   const trackRefs = useRef<(HTMLDivElement | null)[]>([])
+  /** Every tile with its place in the wall, for the iris rim. */
+  const tilesRef = useRef<RimTile[]>([])
+  const openingRef = useRef(0)
   const offsetsRef = useRef<number[]>([])
   const velocitiesRef = useRef<number[]>([])
   const hoveredColRef = useRef(-1)
@@ -155,12 +219,25 @@ export function DriftWall({
     velocitiesRef.current = columnData.map(() => 0)
   }, [columnData])
 
+  useLayoutEffect(() => {
+    tilesRef.current = Array.from(
+      containerRef.current?.querySelectorAll<HTMLElement>('[data-tile-id]') ?? [],
+      (element) => ({
+        element,
+        col: Number(element.dataset.col),
+        row: Number(element.dataset.row),
+        moved: false,
+      }),
+    )
+  }, [columnData])
+
   const applyPlaneTransform = useCallback(
     (px: number, py: number) => {
       const plane = planeRef.current
       if (!plane) return
+      const scale = PLANE_SCALE + IRIS_ZOOM * openingRef.current
       plane.style.transform =
-        `translate(-50%, -50%) scale(1.18) ` +
+        `translate(-50%, -50%) scale(${scale.toFixed(4)}) ` +
         `rotateX(${tilt + py}deg) rotateY(${turn + px}deg) rotateZ(${roll}deg) translateZ(${-depth}px)`
     },
     [tilt, turn, roll, depth],
@@ -171,6 +248,74 @@ export function DriftWall({
       if (track) track.style.transform = `translate3d(0, ${-(offsetsRef.current[c] ?? 0)}px, 0)`
     })
   }, [])
+
+  /**
+   * The iris: the hole and its edge light (CSS variables on the wall), and the
+   * rim tiles giving way. Tile positions are worked out on the flat plane
+   * (centred on the screen centre) from each column's drift offset, so nothing
+   * is measured from the DOM per frame.
+   */
+  const applyIris = useCallback(() => {
+    const container = containerRef.current
+    if (!container) return
+    const open = openingRef.current
+    const width = container.clientWidth
+    const height = container.clientHeight
+    const radius = open * Math.hypot(width / 2, height / 2) * IRIS_OVERSHOOT
+    container.toggleAttribute('data-iris', open > 0)
+    container.style.setProperty('--dw-iris', `${radius.toFixed(1)}px`)
+    // The edge light comes up as the hole appears and fades as it widens.
+    container.style.setProperty('--dw-iris-glow', (clamp01(open / 0.06) * (1 - open) ** 1.6).toFixed(3))
+    container.style.setProperty('--dw-iris-turn', `${(open * 140).toFixed(1)}deg`)
+
+    const unit = tileHeight + gap
+    const columnWidth = tileWidth + gap
+    const planeWidth = columnData.length * columnWidth
+    const planeHeight = Math.max(0, ...columnData.map((column) => column.copies * column.copyHeight))
+    const scale = PLANE_SCALE + IRIS_ZOOM * open
+    const rim = radius / scale
+    const band = Math.max(unit * 2.2, 220)
+    // Nothing moves while closed; the give ramps in over the first moments of the opening.
+    const envelope = clamp01(open / 0.08)
+
+    for (const tile of tilesRef.current) {
+      const x = tile.col * columnWidth + columnWidth / 2 - planeWidth / 2
+      const y = tile.row * unit + unit / 2 - (offsetsRef.current[tile.col] ?? 0) - planeHeight / 2
+      const distance = Math.hypot(x, y) || 1
+      const near = distance <= rim ? 1 : (1 - clamp01((distance - rim) / band)) ** 2
+      const give = near * envelope
+      if (give < 0.002) {
+        placeRimTile(tile, null)
+        continue
+      }
+      const ux = x / distance
+      const uy = y / distance
+      const push = give * (RIM_PUSH_MIN + rim * RIM_PUSH)
+      // Turned about the axis along the rim, so each tile faces away from the centre.
+      placeRimTile(
+        tile,
+        `translate3d(${(ux * push).toFixed(1)}px, ${(uy * push).toFixed(1)}px, ${(give * RIM_LIFT).toFixed(1)}px) ` +
+          `rotate3d(${(-uy).toFixed(3)}, ${ux.toFixed(3)}, 0, ${(give * RIM_TURN).toFixed(2)}deg)`,
+      )
+    }
+  }, [columnData, tileWidth, tileHeight, gap])
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      setOpening: (progress: number) => {
+        openingRef.current = clamp01(progress)
+        applyPlaneTransform(pointerDampedRef.current.x, pointerDampedRef.current.y)
+        applyIris()
+      },
+    }),
+    [applyPlaneTransform, applyIris],
+  )
+
+  // Keep the iris in step with size changes (its radius reaches the corners).
+  useLayoutEffect(() => {
+    if (openingRef.current > 0) applyIris()
+  }, [applyIris, containerHeight])
 
   // Animation loop: runs only while active, on screen, and the tab is visible.
   useEffect(() => {
@@ -205,6 +350,8 @@ export function DriftWall({
         offsetsRef.current[c] = ((next % column.copyHeight) + column.copyHeight) % column.copyHeight
       })
       placeTracks()
+      // Tiles drift through the rim while the iris is open, so it follows them.
+      if (openingRef.current > 0) applyIris()
 
       if (onScreen && !document.hidden) raf = requestAnimationFrame(animate)
     }
@@ -228,7 +375,7 @@ export function DriftWall({
       observer.disconnect()
       document.removeEventListener('visibilitychange', resume)
     }
-  }, [active, reduced, parallax, columnData, baseVelocities, applyPlaneTransform, placeTracks])
+  }, [active, reduced, parallax, columnData, baseVelocities, applyPlaneTransform, placeTracks, applyIris])
 
   const handlePointerMove = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
@@ -271,6 +418,7 @@ export function DriftWall({
     '--dw-overlay': overlayColor,
     '--dw-overlay-opacity': overlayOpacity,
     '--dw-edge': `${Math.max(0, (1 - fade) * 100)}%`,
+    '--dw-background': background,
     ...style,
   } as CSSProperties
 
@@ -284,48 +432,55 @@ export function DriftWall({
       role="group"
       aria-label={label}
     >
-      <div ref={planeRef} className={styles.plane}>
-        {columnData.map((column, c) => (
-          <div className={styles.column} key={c}>
-            <div
-              className={styles.track}
-              ref={(element) => {
-                trackRefs.current[c] = element
-              }}
-            >
-              {Array.from({ length: column.copies }, (_, copy) =>
-                column.items.map((item, index) => {
-                  const id = `${c}-${copy}-${index}`
-                  // Only the first column's first run is announced; repeats are decorative.
-                  const announced = c === 0 && copy === 0
-                  return (
-                    <div
-                      key={id}
-                      className={`${styles.tile}${activeId === id ? ` ${styles.isActive}` : ''}`}
-                      data-tile-id={id}
-                      data-col={c}
-                      aria-hidden={announced ? undefined : true}
-                    >
-                      <span className={styles.inner}>
-                        <img
-                          src={item.image}
-                          alt={announced ? item.title : ''}
-                          width={item.width}
-                          height={item.height}
-                          style={item.focus ? { objectPosition: item.focus } : undefined}
-                          decoding="async"
-                          draggable={false}
-                        />
-                        <span className={styles.overlay} aria-hidden="true" />
-                      </span>
-                    </div>
-                  )
-                }),
-              )}
-            </div>
+      <div className={styles.layer}>
+        <div className={styles.surface}>
+          <div ref={planeRef} className={styles.plane}>
+            {columnData.map((column, c) => (
+              <div className={styles.column} key={c}>
+                <div
+                  className={styles.track}
+                  ref={(element) => {
+                    trackRefs.current[c] = element
+                  }}
+                >
+                  {Array.from({ length: column.copies }, (_, copy) =>
+                    column.items.map((item, index) => {
+                      const id = `${c}-${copy}-${index}`
+                      // Only the first column's first run is announced; repeats are decorative.
+                      const announced = c === 0 && copy === 0
+                      return (
+                        <div
+                          key={id}
+                          className={`${styles.tile}${activeId === id ? ` ${styles.isActive}` : ''}`}
+                          data-tile-id={id}
+                          data-col={c}
+                          data-row={copy * column.items.length + index}
+                          aria-hidden={announced ? undefined : true}
+                        >
+                          <span className={styles.inner}>
+                            <img
+                              src={item.image}
+                              alt={announced ? item.title : ''}
+                              width={item.width}
+                              height={item.height}
+                              style={item.focus ? { objectPosition: item.focus } : undefined}
+                              decoding="async"
+                              draggable={false}
+                            />
+                            <span className={styles.overlay} aria-hidden="true" />
+                          </span>
+                        </div>
+                      )
+                    }),
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
+      {/* Faint orange and grey light along the iris edge. */}
+      <span className={styles.irisEdge} aria-hidden="true" />
     </div>
   )
 }

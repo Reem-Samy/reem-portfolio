@@ -14,8 +14,9 @@ The personal portfolio website of **Reem Samy**, built from an original Figma de
 | Styling | CSS Modules + CSS custom properties (design tokens) |
 | Animation | [GSAP](https://gsap.com) with ScrollTrigger |
 | Smooth scrolling | [Lenis](https://lenis.darkroom.engineering) |
-| 3D | [Three.js](https://threejs.org) (interactive ID badge, adapted from the [React Bits Lanyard](https://reactbits.dev/components/lanyard)) |
-| Project showcase | Adapted from the [React Bits Drift Wall](https://reactbits.dev/components/drift-wall) |
+| Physics | [Matter.js](https://brm.io/matter-js/) (Home About Me discs) |
+| 3D | [Three.js](https://threejs.org) (glass orb export tool) |
+| Interactive components | [React Bits](https://reactbits.dev): Drift Wall (project showcase), Circular Gallery (Selected Work), Profile Card (Home intro) and Holo Mosaic (call-to-action background) |
 | Backend | [Supabase](https://supabase.com) |
 | Code quality | ESLint (type-aware TypeScript rules) |
 | Hosting | Hostinger |
@@ -93,4 +94,4 @@ The site is built as a static single-page application (`npm run build`) and depl
 
 Copyright © 2026 Reem Samy. All rights reserved.
 
-The design, content, and images in this repository are the original work of Reem Samy. They may not be reused without permission. Third-party open-source dependencies remain under their own licenses. The interactive ID badge, the project showcase wall, the Selected Work gallery, the mobile menu, the orbiting skill cards and the journey cards are adapted from the React Bits Lanyard, Drift Wall, Circular Gallery, Staggered Menu, Orbit Images and Holo Card components (React Bits by David Haz; Orbit Images by Dominik Koch); their license is reproduced in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The design, content, and images in this repository are the original work of Reem Samy. They may not be reused without permission. Third-party open-source dependencies remain under their own licenses. The project showcase wall, the Selected Work gallery, the profile card and the call-to-action background come from the React Bits Drift Wall, Circular Gallery, Profile Card and Holo Mosaic components (React Bits by David Haz); their license is reproduced in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

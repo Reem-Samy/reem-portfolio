@@ -1,5 +1,6 @@
-/* The page is the shared knot's positioning box; it travels in from beyond the right edge. */
+/* About page: the base tone with a faint warm light at the top. */
 .page {
   position: relative;
   overflow-x: clip;
+  background: var(--gradient-glow-top), var(--color-bg);
 }

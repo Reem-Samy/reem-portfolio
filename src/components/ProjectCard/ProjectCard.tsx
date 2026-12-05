@@ -29,6 +29,7 @@ export function ProjectCard({ project, focusable, eager = false, onOpen }: Proje
     <button
       type="button"
       className={styles.card}
+      data-cursor="explore"
       tabIndex={focusable ? 0 : -1}
       aria-label={`${project.title}, ${project.label}. Open preview`}
       aria-haspopup="dialog"

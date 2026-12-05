@@ -1,116 +1,235 @@
-import { Link } from 'react-router'
-import dividerLineUrl from '../../assets/images/footer/divider-line.svg'
-import dividerVerticalUrl from '../../assets/images/footer/divider-vertical.svg'
-import iconBehanceUrl from '../../assets/images/footer/icon-behance.svg'
-import iconEmailUrl from '../../assets/images/footer/icon-email.svg'
-import iconGithubUrl from '../../assets/images/footer/icon-github.svg'
-import iconLinkedinUrl from '../../assets/images/footer/icon-linkedin.svg'
-import rMarkUrl from '../../assets/images/footer/r-mark.webp'
-import { ROUTES } from '../../config/navigation'
-import { useAsyncData } from '../../hooks/useAsyncData'
-import { fetchContactLinks, type ContactLinks } from '../../services/profile'
-import styles from './SiteFooter.module.css'
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLayoutEffect, useRef } from "react";
+import { Link, useLocation } from "react-router";
+import { NAV_ITEMS, ROUTES } from "../../config/navigation";
+import { useAsyncData } from "../../hooks/useAsyncData";
+import { scrollToTop } from "../../hooks/useSmoothScroll";
+import { fetchContactLinks } from "../../services/profile";
+import { fetchFeaturedProjects } from "../../services/projects";
+import { BrandLogo } from "../BrandLogo/BrandLogo";
+import styles from "./SiteFooter.module.css";
 
-/** Footer navigation (Figma: Home, Work, About, Contact). */
-const FOOTER_LINKS = [
-  { label: 'Home', to: ROUTES.home },
-  { label: 'Work', to: ROUTES.projects },
-  { label: 'About', to: ROUTES.about },
-  { label: 'Contact', to: ROUTES.contact },
-] as const
+gsap.registerPlugin(ScrollTrigger);
 
-const SOCIALS: { key: keyof ContactLinks; label: string; icon: string }[] = [
-  { key: 'email', label: 'Email', icon: iconEmailUrl },
-  { key: 'linkedin', label: 'LinkedIn', icon: iconLinkedinUrl },
-  { key: 'behance', label: 'Behance', icon: iconBehanceUrl },
-  { key: 'github', label: 'GitHub', icon: iconGithubUrl },
-]
+/** Reem's four disciplines (the Home intro roles), all described on the Services page. */
+const SERVICES = [
+  "UI/UX Design",
+  "Frontend Development",
+  "Creative Content",
+  "Digital Design",
+] as const;
+/** How many featured projects the Portfolio column lists. */
+const FOOTER_PROJECTS = 4;
+/** How far the footer content starts above its final place, as a share of its height (reference: weflash.studio, −25%). */
+const UNCOVER_SHIFT = -25;
+
+interface MarkerLinkProps {
+  label: string;
+  to?: string;
+  href?: string;
+  external?: boolean;
+}
+
+/** A footer link with the marker highlight; plain text while it has no destination. */
+function MarkerLink({ label, to, href, external = false }: MarkerLinkProps) {
+  const text = <span className="marker__label">{label}</span>;
+  if (to) {
+    return (
+      <Link className={`marker ${styles.link}`} to={to}>
+        {text}
+      </Link>
+    );
+  }
+  if (href) {
+    return (
+      <a
+        className={`marker ${styles.link}`}
+        href={href}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
+        {text}
+        {external && (
+          <span className="visually-hidden"> (opens in a new tab)</span>
+        )}
+      </a>
+    );
+  }
+  return <span className={`${styles.link} ${styles.pending}`}>{label}</span>;
+}
 
 /**
- * Site footer (Figma "Home S5", lower part): the R mark and a gold divider,
- * the footer navigation, the contact and social links, a faint rule and the
- * copyright line.
+ * Site footer (reference: weflash.studio): a large editorial footer shown on
+ * every page, uncovered beneath the section above it — its content starts a
+ * quarter of its height higher and settles as the page reaches the end, so
+ * it seems to lie underneath (scrubbed and reversible; static with reduced
+ * motion).
  *
- * Profile links come from Supabase (`social_links`, `site_profile`). Labels
- * render straight away (no layout shift) and become links once their URLs
- * load; while no email is set, Email leads to the Contact page.
- *
- * Every animatable part carries `data-footer`, so the page around it can
- * reveal it with its own scroll timeline.
+ * Link groups: Navigation, Services, Portfolio (featured projects from
+ * Supabase), Contact and Social. Contact and social links come from Supabase
+ * (`site_profile`, `social_links`): a label only becomes a link once its URL
+ * is set; until an email is set, the Contact column only links the Contact
+ * page. Below them: the oversized REEM wordmark and the copyright line.
  */
-export function SiteFooter({ className }: { className?: string }) {
-  const contact = useAsyncData(fetchContactLinks, 'contact-links')
-  const links = contact.status === 'ready' ? contact.data : null
-  const year = new Date().getFullYear()
+export function SiteFooter() {
+  const footerRef = useRef<HTMLElement>(null);
+  const { pathname } = useLocation();
+  const contact = useAsyncData(fetchContactLinks, "contact-links");
+  const projects = useAsyncData(fetchFeaturedProjects, "featured-projects");
+  const links = contact.status === "ready" ? contact.data : null;
+  const featured =
+    projects.status === "ready" ? projects.data.slice(0, FOOTER_PROJECTS) : [];
+  const year = new Date().getFullYear();
+
+  // The uncover parallax. Rebuilt per page (the page above decides where the footer starts).
+  useLayoutEffect(() => {
+    const footer = footerRef.current;
+    const inner = footer?.querySelector<HTMLElement>('[data-footer="inner"]');
+    if (!footer || !inner) return;
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(
+        inner,
+        { yPercent: UNCOVER_SHIFT },
+        {
+          yPercent: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: footer,
+            start: "top bottom",
+            end: "clamp(bottom bottom)",
+            scrub: true,
+            invalidateOnRefresh: true,
+            // Measured after every page section above it.
+            refreshPriority: -10,
+          },
+        },
+      );
+    });
+    // Let the new page lay out (pins, images), then re-measure everything.
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => {
+      cancelAnimationFrame(frame);
+      mm.revert();
+    };
+  }, [pathname]);
 
   return (
-    <footer className={[styles.footer, className].filter(Boolean).join(' ')}>
-      <div className={styles.main}>
-        <div className={styles.brand}>
-          <Link to={ROUTES.home} className={styles.mark} data-footer="logo" aria-label="Reem Samy, home">
-            <img src={rMarkUrl} alt="" width={360} height={305} loading="lazy" decoding="async" />
-          </Link>
-          <img
-            className={styles.markDivider}
-            src={dividerVerticalUrl}
-            alt=""
-            width={2}
-            height={87}
-            data-footer="divider"
-          />
-          <nav aria-label="Footer">
-            <ul className={styles.nav}>
-              {FOOTER_LINKS.map((item) => (
-                <li key={item.label} data-footer="link">
-                  <Link to={item.to} className={styles.navLink}>
-                    {item.label}
-                  </Link>
+    <footer ref={footerRef} className={styles.footer}>
+      <div className={styles.inner} data-footer="inner">
+        <div className={styles.groups}>
+          <nav className={styles.group} aria-labelledby="footer-navigation">
+            <h2 id="footer-navigation" className={styles.groupTitle}>
+              Navigation
+            </h2>
+            <ul className={styles.list}>
+              {NAV_ITEMS.map((item) => (
+                <li key={item.to}>
+                  <MarkerLink label={item.label} to={item.to} />
                 </li>
               ))}
             </ul>
           </nav>
+
+          <section className={styles.group} aria-labelledby="footer-services">
+            <h2 id="footer-services" className={styles.groupTitle}>
+              Services
+            </h2>
+            <ul className={styles.list}>
+              {SERVICES.map((service) => (
+                <li key={service}>
+                  <MarkerLink label={service} to={ROUTES.services} />
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className={styles.group} aria-labelledby="footer-portfolio">
+            <h2 id="footer-portfolio" className={styles.groupTitle}>
+              Portfolio
+            </h2>
+            <ul className={styles.list}>
+              <li>
+                <MarkerLink label="All projects" to={ROUTES.projects} />
+              </li>
+              {featured.map((project) => (
+                <li key={project.id}>
+                  <MarkerLink
+                    label={project.title}
+                    to={ROUTES.project(project.slug)}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className={styles.group} aria-labelledby="footer-contact">
+            <h2 id="footer-contact" className={styles.groupTitle}>
+              Contact
+            </h2>
+            <ul className={styles.list}>
+              {links?.email && (
+                <li>
+                  <MarkerLink label={links.email} href={`mailto:${links.email}`} />
+                </li>
+              )}
+              <li>
+                <MarkerLink label="Let’s talk ↗" to={ROUTES.contact} />
+              </li>
+            </ul>
+          </section>
+
+          <section className={styles.group} aria-labelledby="footer-social">
+            <h2 id="footer-social" className={styles.groupTitle}>
+              Social
+            </h2>
+            <ul className={styles.list}>
+              <li>
+                <MarkerLink
+                  label="LinkedIn"
+                  href={links?.linkedin ?? undefined}
+                  external
+                />
+              </li>
+              <li>
+                <MarkerLink
+                  label="Behance"
+                  href={links?.behance ?? undefined}
+                  external
+                />
+              </li>
+              <li>
+                <MarkerLink
+                  label="GitHub"
+                  href={links?.github ?? undefined}
+                  external
+                />
+              </li>
+            </ul>
+          </section>
         </div>
 
-        <ul className={styles.socials} aria-label="Contact and social profiles">
-          {SOCIALS.map((social) => {
-            const url = links?.[social.key] ?? null
-            const content = (
-              <>
-                <img className={styles.icon} src={social.icon} alt="" width={42} height={42} />
-                <span>{social.label}</span>
-              </>
-            )
-            return (
-              <li key={social.key} data-footer="social">
-                {social.key === 'email' ? (
-                  url ? (
-                    <a className={styles.social} href={`mailto:${url}`}>
-                      {content}
-                    </a>
-                  ) : (
-                    <Link className={styles.social} to={ROUTES.contact}>
-                      {content}
-                    </Link>
-                  )
-                ) : url ? (
-                  <a className={styles.social} href={url} target="_blank" rel="noopener noreferrer">
-                    {content}
-                    <span className="visually-hidden"> (opens in a new tab)</span>
-                  </a>
-                ) : (
-                  <span className={styles.social}>{content}</span>
-                )}
-              </li>
-            )
-          })}
-        </ul>
+        <Link
+          to={ROUTES.home}
+          className={styles.wordmark}
+          aria-label="Reem, home"
+        >
+          <BrandLogo className={styles.wordmarkLogo} decorative />
+        </Link>
+
+        <div className={styles.bottom}>
+          <p className={styles.copyright}>
+            © {year} Reem Mohamed Samy. All Rights Reserved
+          </p>
+          <button
+            type="button"
+            className={`marker ${styles.toTop}`}
+            onClick={scrollToTop}
+          >
+            <span className="marker__label">Back to top ↑</span>
+          </button>
+        </div>
       </div>
-
-      <img className={styles.rule} src={dividerLineUrl} alt="" width={1708} height={2} data-footer="rule" />
-
-      <p className={styles.copyright} data-footer="copyright">
-        © {year} Reem Mohamed Samy . All Rights Reserved
-      </p>
     </footer>
-  )
+  );
 }

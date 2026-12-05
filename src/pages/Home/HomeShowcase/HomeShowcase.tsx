@@ -1,11 +1,15 @@
-import { useEffect, useMemo, useState } from 'react'
-import { DriftWall, type DriftWallProps } from '../../../components/DriftWall/DriftWall'
+import { useEffect, useMemo, useState, type Ref } from 'react'
+import { DriftWall, type DriftWallHandle, type DriftWallProps } from '../../../components/DriftWall/DriftWall'
 import styles from './HomeShowcase.module.css'
 import { showcaseColumns } from './projects'
 
 interface HomeShowcaseProps {
   /** True once the preloader starts revealing the page: the wall starts drifting. */
   revealed: boolean
+  /** True while the wall is fully opened away (its drift pauses). */
+  parked?: boolean
+  /** Control of the wall's iris opening (driven by the scroll in `Home`). */
+  wallRef?: Ref<DriftWallHandle>
 }
 
 /** Every tile shares this proportion (16:10), so the wall reads as an even gallery grid. */
@@ -52,9 +56,10 @@ const useWallLayout = () => {
 /**
  * Home showcase: a full-screen React Bits Drift Wall of Reem's projects, the
  * first thing seen after the preloader. It starts drifting as the preloader
- * lifts; scrolling hands over to the Lanyard intro (see `Home`).
+ * lifts. Scrolling opens a circular iris through it to reveal the profile card
+ * intro behind it (see `Home`).
  */
-export function HomeShowcase({ revealed }: HomeShowcaseProps) {
+export function HomeShowcase({ revealed, parked = false, wallRef }: HomeShowcaseProps) {
   const { columnCount, ...layout } = useWallLayout()
   const columns = useMemo(() => showcaseColumns(columnCount), [columnCount])
 
@@ -63,7 +68,9 @@ export function HomeShowcase({ revealed }: HomeShowcaseProps) {
       <div className={styles.wall} data-showcase="wall">
         <DriftWall
           columns={columns}
-          active={revealed}
+          ref={wallRef}
+          active={revealed && !parked}
+          background="var(--color-bg)"
           {...layout}
           speed={36}
           fade={0.45}

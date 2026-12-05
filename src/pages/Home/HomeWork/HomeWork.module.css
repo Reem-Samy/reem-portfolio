@@ -1,7 +1,7 @@
 /*
  * Home "Selected Work" — one screen tall on desktop.
  * A flex column under the fixed site header: heading (64px in Figma, 10%
- * tracking) with glowing gold lines, subtitle (20px), the gallery (fills the
+ * tracking) with thin orange lines, subtitle (20px), the gallery (fills the
  * remaining height; items are sized from it), pagination, and the button.
  * `--s` scales Figma sizes with both the width and the height of the screen.
  * On short or narrow screens the section grows instead of squeezing content.
@@ -20,18 +20,19 @@
   overflow-x: clip;
   padding-top: calc(var(--site-header-h) + max(12px, calc(28 * var(--s))));
   padding-bottom: max(18px, calc(36 * var(--s)));
-  background: var(--gradient-section-work);
+  background:
+    var(--gradient-glow-top),
+    var(--color-bg);
 }
 
-/* Soft hand-over from the roles section: the Selected Work night tone fades in above the edge. */
+/* Hairline hand-over from the roles section. */
 .work::before {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-  height: clamp(64px, calc(120 * var(--s)), 140px);
-  background: linear-gradient(to bottom, rgb(10 8 32 / 0%), var(--color-night-800));
+  inset-inline: var(--layout-gutter);
+  top: 0;
+  height: 1px;
+  background: var(--color-hairline);
   pointer-events: none;
 }
 
@@ -57,16 +58,13 @@
   color: var(--color-text-heading);
 }
 
-/* Glowing gold lines (Figma "Vector 26/27": 93px, 1.5px #FADE85, #F89722 glow). */
+/* Thin orange lines either side of the heading (Figma "Vector 26/27" position and length). */
 .line {
   flex: none;
   width: max(16px, calc(93 * var(--s)));
   height: 1.5px;
-  background: var(--color-gold-200);
-  box-shadow:
-    0 0 17.7px var(--color-gold-700),
-    0 4px 16.2px var(--color-gold-700),
-    0 -4px 11.9px var(--color-gold-700);
+  background: var(--color-accent);
+  box-shadow: var(--glow-accent);
 }
 
 .lineStart {
@@ -82,7 +80,7 @@
 
   max-width: 100%;
   font-size: clamp(0.875rem, 0.6rem + 0.85vw, max(15px, calc(20 * var(--s))));
-  color: var(--color-text-body);
+  color: var(--color-text-muted);
 }
 
 /* The gallery takes the remaining height (with a readable minimum on short screens). */
@@ -111,19 +109,7 @@
   font-size: var(--font-size-body-md);
 }
 
-.retry {
-  composes: type-button from global;
-
-  padding: 10px 24px;
-  border: 1px solid #fff;
-  border-radius: var(--radius-button);
-  background: transparent;
-  box-shadow: var(--glow-violet-button);
-  color: var(--color-text-heading);
-  cursor: pointer;
-}
-
-/* Pagination (Figma "Frame 8"): 92px bars, 7px apart; active 6px violet, others 3px grey. */
+/* Pagination (Figma "Frame 8"): 92px bars, 7px apart; active bar thicker and orange, others grey. */
 .pagination {
   position: relative;
   z-index: 200;
@@ -150,9 +136,9 @@
   position: absolute;
   inset-inline: 0;
   top: 50%;
-  height: 3px;
-  border-radius: 29px;
-  background: var(--color-neutral-400);
+  height: 2px;
+  border-radius: 0;
+  background: var(--color-ink-600);
   transform: translateY(-50%);
   transition:
     height 0.3s ease,
@@ -160,12 +146,12 @@
 }
 
 .dot:hover::before {
-  background: var(--color-lilac-300);
+  background: var(--color-text-muted);
 }
 
 .dot[aria-current]::before {
-  height: 6px;
-  background: linear-gradient(90deg, var(--color-violet-600), var(--color-violet-450));
+  height: 4px;
+  background: var(--color-accent);
 }
 
 .cta {
@@ -178,7 +164,7 @@
 }
 
 .cta > a {
-  font-size: clamp(0.875rem, 0.6rem + 0.85vw, max(15px, calc(20 * var(--s))));
+  font-size: clamp(0.8125rem, 0.7rem + 0.3vw, max(13px, calc(15 * var(--s))));
 }
 
 @media (prefers-reduced-motion: reduce) {

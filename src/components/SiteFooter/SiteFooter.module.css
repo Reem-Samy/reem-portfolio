@@ -1,165 +1,142 @@
 /*
- * Site footer (Figma "Home S5", 1728px frame, nodes 251:2177–251:2229).
- * Desktop: R mark (90px wide, its own proportions) at the 88px margin, a 1.5px gold divider (87px,
- * #E0A84E 75%) 25px to its right, the links 44px further (16px Space Grotesk
- * Bold, gap 49); the contact links on the right (42px icons, 18px labels,
- * gap 55); a faint lilac rule; the copyright (16px Montserrat Medium).
- * `--f` scales Figma sizes with the screen width; text keeps a readable minimum.
- * Tablet / mobile (proposed — not in Figma): the rows wrap and stack.
+ * Site footer (reference: weflash.studio).
+ * A full-screen dark band (reference #0B0F10 with a soft radial light; here
+ * the palette's deepest ink with a faint orange glow) whose content is
+ * uncovered from beneath the section above. Group labels: 12px mono
+ * uppercase, 0.16em tracking, muted. Links: 15–16px, near white, marker
+ * hover. The REEM wordmark spans the content width at the bottom.
  */
 
 .footer {
-  --f: min(100vw / 1728, 1.15px);
-
-  padding-inline: var(--layout-gutter);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      70% 55% at 50% 110%,
+      rgb(255 100 28 / 14%),
+      transparent 70%
+    ),
+    radial-gradient(50% 40% at 15% 0%, rgb(174 179 194 / 5%), transparent 70%),
+    #0a0c10;
   color: var(--color-text-heading);
 }
 
-.main {
+.inner {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: max(24px, calc(48 * var(--f)));
-  padding-block: max(28px, calc(61 * var(--f))) max(24px, calc(44 * var(--f)));
+  flex-direction: column;
+  gap: clamp(40px, 6svh, 72px);
+  min-height: 100svh;
+  padding: calc(var(--site-header-h) + clamp(24px, 4svh, 48px))
+    var(--layout-gutter) clamp(20px, 3svh, 32px);
+  max-width: calc(var(--layout-content-max) + 2 * var(--layout-gutter));
+  margin-inline: auto;
 }
 
-.brand {
+/* ---------- Link groups ---------- */
+.groups {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 40px 32px;
+}
+
+.group {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 18px;
   min-width: 0;
 }
 
-.mark {
-  flex: none;
-  display: block;
-  width: max(52px, calc(90 * var(--f)));
-  border-radius: 12px;
-  transition: transform 0.3s ease;
+.groupTitle {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text-heading) 55%, transparent);
 }
 
-.mark img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.markDivider {
-  flex: none;
-  width: 1.5px;
-  height: max(52px, calc(87 * var(--f)));
-  margin-inline: max(14px, calc(25 * var(--f))) max(22px, calc(44 * var(--f)));
-}
-
-.nav,
-.socials {
+.list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px max(20px, calc(49 * var(--f)));
+.link {
+  max-width: 100%;
+  font-family: var(--font-body);
+  font-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.45;
+  color: rgb(253 253 253 / 92%);
+  overflow-wrap: anywhere;
 }
 
-.navLink {
-  font-family: var(--font-display);
-  font-size: max(14px, calc(16 * var(--f)));
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-  color: var(--color-text-heading);
-  text-decoration: none;
-  transition: color 0.25s ease;
+/* A label waiting for its URL (set in Supabase): shown, not interactive. */
+.pending {
+  color: var(--color-text-muted);
+  opacity: 0.6;
 }
 
-.socials {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px max(24px, calc(55 * var(--f)));
-}
-
-.social {
-  display: inline-flex;
-  align-items: center;
-  gap: max(12px, calc(22 * var(--f)));
-  font-family: var(--font-display);
-  font-size: max(15px, calc(18 * var(--f)));
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-  color: var(--color-text-heading);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.25s ease;
-}
-
-.icon {
-  flex: none;
-  width: max(30px, calc(42 * var(--f)));
-  height: max(30px, calc(42 * var(--f)));
-  transition: transform 0.3s ease;
-}
-
-/* The lilac rule runs almost edge to edge (20px from the screen sides in Figma). */
-.rule {
+/* ---------- Wordmark ---------- */
+.wordmark {
   display: block;
-  width: calc(100% + 2 * var(--layout-gutter) - 2 * max(10px, calc(20 * var(--f))));
-  max-width: none;
-  height: 1.5px;
-  margin-inline: calc(max(10px, calc(20 * var(--f))) - var(--layout-gutter));
+  margin-top: auto;
+}
+
+.wordmarkLogo {
+  width: 100%;
+}
+
+/* ---------- Bottom bar ---------- */
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-hairline);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
 .copyright {
-  padding-block: max(12px, calc(16 * var(--f))) max(20px, calc(27 * var(--f)));
-  padding-inline-start: calc(4 * var(--f));
-  font-family: var(--font-body);
-  font-size: max(13px, calc(16 * var(--f)));
-  font-weight: var(--font-weight-medium);
-  line-height: 1.64;
-  color: var(--color-text-body);
+  margin: 0;
 }
 
-/* Hover (proposed — not in the design): gold text, a slight lift on the icons and mark. */
-@media (hover: hover) {
-  .navLink:hover,
-  a.social:hover {
-    color: var(--color-gold-200);
-  }
-
-  a.social:hover .icon,
-  .mark:hover {
-    transform: translateY(-2px);
-  }
+.toTop {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 
-/* Tablet: the contact links move to their own row. */
-@media (width < 1100px) {
-  .main {
-    flex-direction: column;
-    align-items: flex-start;
+@media (max-width: 1023.98px) {
+  .groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* Mobile: two columns of contact links; the divider gives way to a tighter row. */
-@media (width < 640px) {
-  .markDivider {
-    margin-inline: 14px 18px;
+@media (max-width: 640px) {
+  .inner {
+    min-height: 0;
   }
 
-  .socials {
-    display: grid;
+  .groups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mark,
-  .navLink,
-  .social,
-  .icon {
-    transition: none;
+    gap: 36px 20px;
   }
 }

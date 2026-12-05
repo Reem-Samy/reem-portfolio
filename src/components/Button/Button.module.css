@@ -1,0 +1,134 @@
+/*
+ * Call-to-action button (reference: decocode.cz — square corners, uppercase
+ * 13px semibold labels, solid orange or light outline; torquestudio.es —
+ * the arrow swap and its easing). Lengths are in `em` of the label so a
+ * larger font scales the whole button.
+ */
+
+.button {
+  --button-bg: var(--color-accent);
+  --button-fg: var(--color-on-accent);
+  --button-border: var(--color-accent);
+  --button-bg-hover: var(--color-accent-hover);
+  --button-fg-hover: var(--color-on-accent);
+  --button-border-hover: var(--color-accent-hover);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9em;
+  min-height: var(--size-button-height);
+  padding: 0.95em 1.45em;
+  border: var(--border-thin) solid var(--button-border);
+  border-radius: var(--radius-control);
+  background: var(--button-bg);
+  color: var(--button-fg);
+  font-family: var(--font-display);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo),
+    color var(--duration-fast) var(--ease-out-expo);
+}
+
+.button[data-variant="outline"] {
+  --button-bg: transparent;
+  --button-fg: var(--color-text-heading);
+  --button-border: color-mix(
+    in srgb,
+    var(--color-text-heading) 55%,
+    transparent
+  );
+  --button-bg-hover: var(--color-text-heading);
+  --button-fg-hover: var(--color-on-accent);
+  --button-border-hover: var(--color-text-heading);
+}
+
+.button:hover,
+.button:focus-visible {
+  background: var(--button-bg-hover);
+  border-color: var(--button-border-hover);
+  color: var(--button-fg-hover);
+}
+
+.button:active {
+  translate: 0 1px;
+}
+
+.label {
+  display: block;
+}
+
+/* Icon window: two copies of the glyph, one leaving to the top right while the other arrives. */
+.icon {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  overflow: hidden;
+}
+
+.glyph {
+  position: absolute;
+  inset: 0;
+  transition: translate var(--duration-base) var(--ease-out-expo);
+}
+
+.glyph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.glyph:last-child {
+  translate: -105% 105%;
+}
+
+.button:hover .glyph:first-child,
+.button:focus-visible .glyph:first-child {
+  translate: 105% -105%;
+}
+
+.button:hover .glyph:last-child,
+.button:focus-visible .glyph:last-child {
+  translate: 0 0;
+}
+
+/* The download icon drops down instead of flying to the corner. */
+.button[data-icon="download"] .glyph:last-child {
+  translate: 0 -105%;
+}
+
+.button[data-icon="download"]:hover .glyph:first-child,
+.button[data-icon="download"]:focus-visible .glyph:first-child {
+  translate: 0 105%;
+}
+
+.button[data-icon="download"]:hover .glyph:last-child,
+.button[data-icon="download"]:focus-visible .glyph:last-child {
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph {
+    transition: none;
+  }
+
+  .button:hover .glyph:first-child,
+  .button:focus-visible .glyph:first-child {
+    translate: 0 0;
+  }
+
+  .button:hover .glyph:last-child,
+  .button:focus-visible .glyph:last-child {
+    translate: -105% 105%;
+  }
+}

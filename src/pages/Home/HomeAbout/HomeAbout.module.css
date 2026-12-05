@@ -1,339 +1,275 @@
 /*
- * Home "About Me" (Figma "Home S3", 1728 × 1117, node 251:2055).
+ * Home "About Me" — editorial, type-led layout (reference: moisez.com).
  *
- * Desktop (≥ 1200px): one screen tall under the fixed header; three columns
- * centred vertically — the 637px lead column at the 84px gutter, the glass
- * orb in the middle, the 501px aside on the right. `--s` scales Figma sizes
- * with both the width and the height of the screen (text sizes keep a
- * readable minimum).
+ *   ■ ABOUT ME                               introduction
+ *   (open space: the discs fall in here)
+ *   I DESIGNED THINGS
+ *   PEOPLE ACTUALLY
+ *   USE.
+ *   ───────────────────────────────────────── floor line
+ *   paragraph                 Passionate line        MORE ABOUT ME
  *
- * Tablet / mobile (proposed — not in Figma): one centred column in reveal
- * order — orb, label, heading, introduction, paragraph, card, button.
+ * A fine six-column grid runs behind everything. The heading is sized so its
+ * longest line spans the content width on desktop; on tablet and mobile
+ * (proposed) the lines break between words at a larger relative size.
+ *
+ * `--disc` is the discs' diameter; the open space above the heading is a
+ * little more than one disc tall, so they can land on top of the letters.
  */
 
 .about {
-  --s: min(100vw / 1728, 100svh / 1117, 1.15px);
+  --disc: clamp(50px, 5.9vw, 108px);
+  /* The content column's width (the same as `.container`). */
+  --content-w: min(100vw - 2 * var(--layout-gutter), var(--layout-content-max));
+  --grid-line: rgb(253 253 253 / 5%);
 
   position: relative;
-  /* Above Selected Work, so the orb can descend over the seam between the two sections. */
-  z-index: 3;
-  display: grid;
-  align-items: center;
-  min-height: 100svh;
-  padding: calc(var(--site-header-h) + max(12px, calc(20 * var(--s)))) var(--layout-gutter)
-    max(24px, calc(40 * var(--s)));
-  background: var(--gradient-section-about);
-  /* Side content slides in from the screen edge: clip sideways only (the orb enters from above). */
+  padding-top: calc(var(--site-header-h) + clamp(24px, 5vh, 64px));
+  padding-bottom: clamp(56px, 10vh, 120px);
+  background: var(--color-bg);
+  /* Nothing here may widen the page. */
   overflow-x: clip;
 }
 
-/* Soft hand-over from Selected Work: its plum lower edge fades into this section's gradient. */
+/* Hairline hand-over from Selected Work. */
 .about::before {
   content: '';
   position: absolute;
-  inset: 0 0 auto;
-  height: clamp(64px, calc(140 * var(--s)), 160px);
-  background: linear-gradient(to bottom, var(--color-plum-700), rgb(71 58 95 / 0%));
-  pointer-events: none;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: var(--color-hairline);
 }
 
-.layout {
+/* Six fine columns across the content width (plus its two outer edges). */
+.grid {
+  position: absolute;
+  inset: 0 max(var(--layout-gutter), calc((100% - var(--layout-content-max)) / 2));
+  pointer-events: none;
+  border-inline: 1px solid var(--grid-line);
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+}
+
+/* ---- Top: label and introduction ---------------------------------------- */
+
+.top {
   position: relative;
   display: grid;
-  grid-template-columns: max(440px, calc(637 * var(--s))) minmax(0, 1fr) max(360px, calc(501 * var(--s)));
-  align-items: center;
-  width: 100%;
-  max-width: var(--layout-content-max);
-  margin-inline: auto;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  align-items: start;
 }
 
-/* ---- Lead column: label, heading, introduction, button (gap 29) ---- */
+.label {
+  grid-column: 1 / span 4;
+  padding-top: 0.4em;
+}
 
-.lead {
+.intro {
+  grid-column: 7 / -1;
+  max-width: 44em;
+  font-size: var(--font-size-body-md);
+  line-height: 1.7;
+  color: var(--color-text-body);
+}
+
+/* ---- Stage: open space + heading (the physics world) -------------------- */
+
+.stage {
   position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: max(16px, calc(29 * var(--s)));
+  padding-top: calc(var(--disc) * 1.55);
+  margin-top: clamp(12px, 3vh, 40px);
+  /* A playground: pointer drags here move discs, so they never select the display type. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.labelWrap {
-  font-size: max(14px, calc(24 * var(--s)));
+.stage[data-grab] {
+  cursor: grab;
 }
 
-/* 64px Space Grotesk Bold, 10% tracking, line height 1.18; one line per span (Figma wraps at 670px). */
+.stage[data-grabbing] {
+  cursor: grabbing;
+  user-select: none;
+}
+
 .heading {
-  composes: type-heading from global;
-
-  font-size: max(30px, calc(64 * var(--s)));
+  margin: 0;
+  /*
+   * Desktop: the longest line ("I DESIGNED THINGS", about 8em with its spaces)
+   * spans ~84% of the content width, leaving an open column on the right where
+   * discs fall beside the shorter lines. Within a share of the screen height.
+   */
+  font-size: min(var(--content-w) / 9.5, 22svh);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
   color: var(--color-text-heading);
+}
+
+/* Each line rises out of its own mask (a little extra room at the bottom keeps the glyphs whole). */
+.lineMask {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
 }
 
 .line {
   display: block;
-  white-space: nowrap;
 }
 
-/* "ACTUALLY USE." shares one top-to-bottom gold gradient across its two lines. */
-.goldTop,
-.goldBottom {
-  background-size: 100% 200%;
+/* The discs: absolutely placed by the physics (translate + rotate), above the type. */
+.discs {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.goldTop {
-  background-position: 0 0;
+.disc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--disc);
+  height: var(--disc);
+  opacity: 0;
+  scale: 0.55;
+  transform-origin: 50% 50%;
+  transition:
+    opacity 0.3s ease,
+    scale 0.5s var(--ease-spring);
+  will-change: transform;
 }
 
-.goldBottom {
-  background-position: 0 100%;
+.disc[data-in] {
+  opacity: 1;
+  scale: 1;
 }
 
-/* 20px Montserrat Medium, line height 1.8, #DBD9E5; 554px wide. */
-.intro,
+/* The floor the discs land on, drawn as the section's horizontal rule. */
+.floor {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-rule);
+  transform-origin: 0 50%;
+}
+
+/* ---- Bottom: paragraph, statement, link --------------------------------- */
+
+.bottom {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  align-items: start;
+  padding-top: clamp(28px, 5vh, 56px);
+}
+
 .detail {
-  composes: type-body from global;
-
-  font-size: max(15px, calc(20 * var(--s)));
+  grid-column: 1 / span 6;
+  max-width: 44em;
+  font-size: var(--font-size-body-md);
+  line-height: 1.7;
   color: var(--color-text-body);
 }
 
-.intro {
-  max-width: max(400px, calc(554 * var(--s)));
-}
-
-.cta {
-  font-size: max(15px, calc(20 * var(--s)));
-}
-
-/* ---- Centre: the glass orb (≈ 415px in Figma; the canvas leaves room for its float) ---- */
-
-/* Centred on the page as in Figma (the side columns differ in width, so not on the middle column). */
-.orb {
-  --orb-size: min(calc(500 * var(--s)), 28vw);
-
-  position: absolute;
-  /* Centred with offsets, not a translate: GSAP owns this element's transform (it descends with the scroll). */
-  top: calc(50% - var(--orb-size) / 2 - 5 * var(--s));
-  left: calc(50% - var(--orb-size) / 2);
-  width: var(--orb-size);
-  aspect-ratio: 1;
-  pointer-events: none;
-}
-
-.lead {
-  grid-column: 1;
-}
-
-.aside {
-  grid-column: 3;
-}
-
-/* Without WebGL: a quiet glass circle with violet and gold rims. */
-.orbFallback {
-  width: 80%;
-  height: 80%;
-  margin: 10%;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 32% 28%, rgb(244 236 255 / 55%), transparent 9%),
-    radial-gradient(circle, transparent 62%, rgb(157 77 255 / 30%) 86%, rgb(251 179 60 / 45%) 100%);
-  box-shadow: inset 0 0 24px rgb(157 77 255 / 25%);
-}
-
-/* ---- Aside: paragraph and statement card (gap 67) ---- */
-
-.aside {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: max(28px, calc(67 * var(--s)));
-}
-
-/*
- * Statement card (Figma 251:2085): 501 × 287, #0A0820 at 21%, #E0A84E border
- * (3px top/left, 1px right/bottom), radius 23, gold glow. Text: 32px
- * Montserrat Black, line height 1.8, centred, 443px wide.
- *
- * The border carries a travelling gold reflection: a conic gradient whose
- * start angle turns clockwise once every 8s, masked to the border ring. A
- * bright head with a fading trail moves along the edges and corners while
- * the rest of the border stays softly lit; a blurred copy of the same light
- * glows just outside the edge. Only the border animates — the card and text
- * never move.
- */
-@property --about-card-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-.card {
-  --card-radius: max(16px, calc(23 * var(--s)));
-  --card-base: rgb(224 168 78 / 45%);
-
-  position: relative;
-  isolation: isolate;
-  padding: max(28px, calc(57 * var(--s))) max(20px, calc(29 * var(--s)));
-  border-radius: var(--card-radius);
-  background: var(--surface-night-tint);
-  box-shadow: 0 0 calc(17.6 * var(--s)) rgb(224 168 78 / 55%);
-}
-
-.card::before,
-.card::after {
-  content: '';
-  position: absolute;
-  border-radius: inherit;
-  pointer-events: none;
-  /* Keeps only the ring between the padding box and the border box. */
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  animation: about-card-reflection 8s linear infinite paused;
-}
-
-/*
- * The gradients are declared on the animated layers themselves: a custom
- * property defined on the card would resolve the angle there (never animated).
- */
-
-/* The border itself (thicker top/left, as in the design): softly lit, with a bright head and a fading trail. */
-.card::before {
-  inset: 0;
-  padding: 3px 1px 1px 3px;
-  background: conic-gradient(
-    from var(--about-card-angle),
-    var(--card-base) 0deg,
-    var(--card-base) 210deg,
-    rgb(251 216 129 / 70%) 300deg,
-    #fff3c9 350deg,
-    var(--color-gold-300) 356deg,
-    var(--card-base) 360deg
-  );
-}
-
-/* A soft glow travelling with the reflection, just outside the edge. */
-.card::after {
-  z-index: -1;
-  inset: -7px;
-  padding: 10px;
-  background: conic-gradient(
-    from var(--about-card-angle),
-    transparent 0deg,
-    transparent 240deg,
-    rgb(251 216 129 / 45%) 320deg,
-    var(--color-gold-300) 354deg,
-    transparent 360deg
-  );
-  filter: blur(6px);
-  opacity: 0.75;
-}
-
-.card[data-active]::before,
-.card[data-active]::after {
-  animation-play-state: running;
-}
-
-@keyframes about-card-reflection {
-  to {
-    --about-card-angle: 360deg;
-  }
-}
-
 .statement {
-  font-family: var(--font-body);
-  font-size: max(18px, calc(32 * var(--s)));
-  font-weight: 900;
-  line-height: 1.8;
-  text-align: center;
+  grid-column: 8 / span 3;
+  font-family: var(--font-display);
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: var(--color-text-heading);
 }
 
-/* ---- Tablet / mobile: one column, in reveal order ---- */
+.cta {
+  grid-column: 11 / span 2;
+  justify-self: end;
+}
 
-@media (width < 1200px) {
-  .about {
-    align-items: start;
-    min-height: 0;
-    padding-top: calc(var(--site-header-h) + 32px);
-    padding-bottom: 72px;
-  }
-
-  .layout {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 22px;
-    max-width: 680px;
-  }
-
-  .lead,
-  .aside {
-    display: contents;
-  }
-
-  .orb {
-    position: relative;
-    top: auto;
-    left: auto;
-    order: 0;
-    align-self: center;
-    width: min(76vw, 400px);
-    margin-bottom: -8px;
-  }
-
-  .labelWrap {
-    order: 1;
-    font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.125rem);
-  }
-
+/*
+ * Below 1024px (proposed) the lines break between words — I DESIGNED / THINGS /
+ * PEOPLE / ACTUALLY / USE. — and "I DESIGNED" (4.7em) spans ~80% of the width,
+ * again leaving an open column on the right for the discs.
+ */
+@media (max-width: 1023.98px) {
   .heading {
-    order: 2;
-    font-size: clamp(1.75rem, 1rem + 3.6vw, 3.25rem);
+    font-size: min(var(--content-w) / 5.9, 13svh);
+  }
+}
+
+/* ---- Tablet (proposed) --------------------------------------------------- */
+
+@media (max-width: 1199.98px) {
+  .about {
+    --disc: clamp(50px, 7.2vw, 84px);
   }
 
-  /* Narrow screens: let a long line wrap instead of overflowing. */
-  .line {
-    white-space: normal;
-  }
-
-  .intro,
-  .detail {
-    font-size: clamp(0.9375rem, 0.88rem + 0.3vw, 1.125rem);
-    max-width: none;
+  .label {
+    grid-column: 1 / -1;
+    margin-bottom: 20px;
   }
 
   .intro {
-    order: 3;
+    grid-column: 1 / span 10;
   }
 
   .detail {
-    order: 4;
-  }
-
-  .card {
-    order: 5;
-    margin-top: 10px;
+    grid-column: 1 / span 7;
   }
 
   .statement {
-    font-size: clamp(1.125rem, 0.95rem + 1vw, 1.75rem);
+    grid-column: 9 / -1;
   }
 
   .cta {
-    order: 6;
-    margin-top: 6px;
-    font-size: clamp(0.9375rem, 0.88rem + 0.3vw, 1.125rem);
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 32px;
+  }
+}
+
+/* ---- Mobile (proposed) --------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+  .about {
+    --disc: clamp(46px, 13vw, 60px);
+  }
+
+  .grid {
+    background-size: calc(100% / 4) 100%;
+  }
+
+  .intro,
+  .detail,
+  .statement,
+  .cta {
+    grid-column: 1 / -1;
+  }
+
+  .intro {
+    font-size: var(--font-size-body-sm);
+  }
+
+  .detail {
+    font-size: var(--font-size-body-sm);
+  }
+
+  .statement {
+    margin-top: 28px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* A still reflection: the bright highlight rests on the top-left corner. */
-  .card::before,
-  .card::after {
-    animation: none;
-    --about-card-angle: 300deg;
+  .disc {
+    transition: none;
   }
 }

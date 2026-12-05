@@ -7,8 +7,8 @@ interface SectionLabelProps {
 }
 
 /**
- * The design system's section label (for example "ABOUT ME"): a small
- * glowing gold bar followed by the tracked gold eyebrow text.
+ * Section label (for example "ABOUT ME"): a small brand-orange square
+ * followed by the mono eyebrow text (reference: decocode.cz labels).
  */
 export function SectionLabel({ children, className }: SectionLabelProps) {
   return (

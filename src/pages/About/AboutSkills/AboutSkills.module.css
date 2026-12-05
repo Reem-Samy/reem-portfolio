@@ -1,140 +1,96 @@
-/*
- * About "My Skills" (Figma "about" frame 251:48, group 251:94; 1728px wide).
- * Header: MY SKILLS label (x 79, y 2051) and the 64px heading "TOOLS & SKILLS
- * / I WORK WITH." (y 2113) on the left; the 20px paragraph (717 wide) at
- * x 932, y 2051. Below: the orbit (Figma image 212, 1512 × 851, centred,
- * y 2239). `--s` scales Figma sizes with the screen width.
- * Below 768px (proposed): the knot, then the cards in a grid.
- */
-
-.skills {
-  --s: min(100vw / 1728, 1.15px);
-
-  position: relative;
-  z-index: 1;
-  padding: max(56px, calc(150 * var(--s))) var(--layout-gutter) max(64px, calc(120 * var(--s)));
-  overflow-x: clip;
-  background: var(--gradient-page-about-hero);
-}
+/* My Skills: header row, then a 4-column ruled grid (2 on tablet, 1 on mobile — proposed). */
 
 .header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, calc(717 * var(--s)));
-  gap: calc(80 * var(--s));
-  align-items: start;
-  max-width: var(--layout-content-max);
-  margin-inline: auto;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(28px, 6vw, 120px);
+  margin-bottom: clamp(48px, 9svh, 110px);
 }
 
-.titleBlock {
+.lead {
   display: flex;
   flex-direction: column;
-  gap: max(18px, calc(34 * var(--s)));
-}
-
-.label {
-  font-size: max(14px, calc(24 * var(--s)));
-}
-
-.heading {
-  composes: type-heading from global;
-
-  font-size: max(30px, calc(64 * var(--s)));
-  color: var(--color-text-heading);
-}
-
-.line {
-  display: block;
-  white-space: nowrap;
+  gap: 24px;
 }
 
 .text {
-  composes: type-body from global;
-
-  font-size: max(15px, calc(20 * var(--s)));
-  color: var(--color-text-body);
+  max-width: 560px;
 }
 
-.stage {
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(36px, 6svh, 64px) clamp(20px, 2.4vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill {
   position: relative;
-  max-width: calc(1512 * var(--s) + 80px);
-  margin: max(24px, calc(30 * var(--s))) auto 0;
+  padding-top: 22px;
 }
 
-/* The knot in the centre of the orbit (the shared knot hands over to it on arrival). */
-.knot {
-  width: min(34%, 520px);
-  pointer-events: none;
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-rule);
 }
 
-.knot > * {
-  visibility: hidden;
-  will-change: transform;
+.skillBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.knot img {
-  display: block;
-  width: 100%;
-  height: auto;
+.number {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-accent);
 }
 
-/* Small glowing light points on the line. */
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #fff7e0;
-  box-shadow:
-    0 0 6px #ffd27a,
-    0 0 14px rgb(248 151 34 / 80%);
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-text-heading);
 }
 
-/* ---- Tablet / mobile ---- */
-
-@media (width < 1200px) {
-  .header {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    max-width: 760px;
-  }
-
-  .heading {
-    font-size: clamp(1.75rem, 1rem + 3.6vw, 3.25rem);
-  }
-
-  .line {
-    white-space: normal;
-  }
-
-  .text {
-    font-size: clamp(0.9375rem, 0.88rem + 0.3vw, 1.125rem);
-  }
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-body);
+  font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+  color: var(--color-text-muted);
 }
 
-@media (width < 768px) {
-  .stage {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    margin-top: 32px;
-  }
-
-  .knot {
-    width: min(80%, 360px);
-  }
-
+@media (max-width: 1199.98px) {
   .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
-    gap: 18px;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .gridItem {
-    aspect-ratio: 320 / 224;
+@media (max-width: 1023.98px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 559.98px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

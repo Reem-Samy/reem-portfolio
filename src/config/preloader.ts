@@ -1,4 +1,5 @@
-import { BADGE_ASSET_URLS } from '../pages/Home/HomeIntro/IdBadge/badgeArtwork'
+import portraitUrl from '../assets/images/brand/portrait-black.webp'
+import iconPatternUrl from '../assets/images/profile-card/iconpattern.png'
 import { SHOWCASE_IMAGE_URLS } from '../pages/Home/HomeShowcase/projects'
 
 /**
@@ -6,14 +7,15 @@ import { SHOWCASE_IMAGE_URLS } from '../pages/Home/HomeShowcase/projects'
  *
  * `CRITICAL_ASSETS` lists the image URLs the site needs before it is shown.
  * The preloader's logo fill reflects their real loading progress, together
- * with web fonts, the logo itself, and the window `load` event. Add entries
+ * with web fonts and the window `load` event. Add entries
  * here as pages are built.
  */
 export const CRITICAL_ASSETS: readonly string[] = [
   // Home showcase: the project images on the Drift Wall (seen first).
   ...SHOWCASE_IMAGE_URLS,
-  // Home intro: the ID badge render, portrait, and arrow button.
-  ...BADGE_ASSET_URLS,
+  // Home intro: the profile card's portrait and holographic pattern.
+  portraitUrl,
+  iconPatternUrl,
 ]
 
 export const PRELOADER_TIMING = {

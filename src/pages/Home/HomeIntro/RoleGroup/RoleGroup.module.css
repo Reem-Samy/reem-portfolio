@@ -20,12 +20,13 @@
 }
 
 .number {
-  composes: type-number from global;
-
   grid-column: 1 / -1;
   margin-bottom: 0.4em;
+  font-family: var(--font-mono);
   font-size: var(--part-size-text);
-  color: var(--color-gold-200);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-accent);
 }
 
 .heading {
@@ -45,16 +46,13 @@
   width: fit-content;
 }
 
-/* Glowing gold rule (Figma "Vector 22": 1.5px #FADE85 with three #F89722 glows). */
+/* Thin orange rule beside the skills (Figma "Vector 22" position), with a faint glow. */
 .rule {
   display: block;
   width: 1.5px;
   height: 100%;
-  background: var(--color-gold-200);
-  box-shadow:
-    0 0 17.7px var(--color-gold-700),
-    0 4px 16.2px var(--color-gold-700),
-    0 -4px 11.9px var(--color-gold-700);
+  background: var(--color-accent);
+  box-shadow: var(--glow-accent);
   transform-origin: 50% 0;
 }
 
@@ -101,7 +99,7 @@
   .number {
     left: calc(var(--number-x) * var(--u));
     top: calc(var(--number-y) * var(--u));
-    font-size: calc(20 * var(--u));
+    font-size: calc(18 * var(--u));
   }
 
   .heading {

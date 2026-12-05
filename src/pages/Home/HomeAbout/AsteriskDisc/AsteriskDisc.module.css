@@ -1,0 +1,48 @@
+/*
+ * Disc colour ways (reference: moisez.com), in the site palette:
+ * - orange: orange face, black ring and asterisk
+ * - ink: black face, orange ring and asterisk (a faint rim keeps its edge
+ *   visible on the dark page)
+ * - paper: white face, black ring and asterisk
+ */
+
+.disc {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.disc[data-variant='orange'] {
+  --disc-face: var(--color-accent);
+  --disc-mark: var(--color-ink-950);
+  --disc-rim: transparent;
+}
+
+.disc[data-variant='ink'] {
+  --disc-face: var(--color-ink-950);
+  --disc-mark: var(--color-accent);
+  --disc-rim: rgb(253 253 253 / 16%);
+}
+
+.disc[data-variant='paper'] {
+  --disc-face: var(--color-paper);
+  --disc-mark: var(--color-ink-950);
+  --disc-rim: transparent;
+}
+
+.face {
+  fill: var(--disc-face);
+  stroke: var(--disc-rim);
+  stroke-width: 1;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--disc-mark);
+  stroke-width: 1.7;
+}
+
+.mark {
+  fill: var(--disc-mark);
+}

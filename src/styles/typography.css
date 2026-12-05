@@ -4,7 +4,7 @@
  * Titles: Space Grotesk. Body copy: Montserrat. Apply these global classes
  * directly (`className="type-heading"`) or compose them from a CSS Module
  * (`composes: type-heading from global;`). Colours are separate from the
- * text styles so the same style works in white, gold, or gradient text.
+ * text styles so the same style works in white, muted or accent text.
  */
 
 /* ---------- Display & headings (Space Grotesk Bold, uppercase in design) ---------- */
@@ -36,13 +36,13 @@
   letter-spacing: var(--tracking-display);
 }
 
-/* 24px gold, wide-tracked label above headings ("ABOUT ME", "MY SKILLS") */
+/* Mono label above headings ("ABOUT ME", "SELECTED WORK"): 12px, open tracking, uppercase. */
 .type-eyebrow {
-  font-family: var(--font-display);
-  font-size: var(--font-size-title-md);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-  letter-spacing: var(--tracking-eyebrow);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -95,7 +95,7 @@
   line-height: var(--line-height-tight);
 }
 
-/* 20px gold numbers ("01"–"04") */
+/* 20px numbers ("01"–"04") */
 .type-number {
   font-family: var(--font-display);
   font-size: var(--font-size-body-lg);

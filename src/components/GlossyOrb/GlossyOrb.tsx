@@ -48,10 +48,10 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 
 /**
  * Interactive glass orb rendered with Three.js: a smooth sphere
  * (`geometry.ts`) drawn as a thin, clear glass bubble whose physically based
- * reflections come from a purple-and-gold studio environment (`material.ts`).
+ * reflections come from an orange-and-slate studio environment (`material.ts`).
  *
  * A perfect sphere looks the same from every angle, so the studio turns with
- * the orb: dragging and the automatic spin carry the violet and gold
+ * the orb: dragging and the automatic spin carry the orange and slate
  * reflections around the surface, which is what makes the rotation visible.
  * The canvas is transparent: place it over any background. Rendering pauses
  * while the component is off screen or the tab is hidden; reduced-motion
@@ -63,7 +63,7 @@ export function GlossyOrb({
   float = true,
   interactive = true,
   decorative = false,
-  label = 'Clear glass orb with purple and gold reflections',
+  label = 'Clear glass orb with orange and silver reflections',
   className,
   onUnavailable,
   ref,

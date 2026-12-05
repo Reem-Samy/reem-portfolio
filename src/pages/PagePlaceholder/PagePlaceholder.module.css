@@ -2,7 +2,9 @@
   min-height: 100svh;
   /* Clear the fixed site header. */
   padding-top: var(--site-header-h);
-  background: var(--gradient-section-work);
+  background:
+    var(--gradient-glow-top),
+    var(--color-bg);
 }
 
 .main {
@@ -24,5 +26,5 @@
 .note {
   composes: type-body from global;
 
-  color: var(--color-text-body);
+  color: var(--color-text-muted);
 }

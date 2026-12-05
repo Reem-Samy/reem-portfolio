@@ -1,28 +1,28 @@
 /*
- * Home intro (Figma "Home S1" → "Home S2").
+ * Home intro: the profile card and the four role groups.
  *
  * Desktop (≥ 1200px): one viewport tall and pinned while the sequence plays.
- * The section is a size container, so `cqw`/`cqh` match the 3D canvas, and
- * the content sits on the 1728 × 1117 artboard scaled to fit (`--u`).
+ * The section is a size container, and the role groups sit on the Figma
+ * 1728 × 1117 artboard scaled to fit (`--u`). The card is placed by
+ * HomeIntro (see introLayout.ts) in the centre of the composition.
  *
- * Tablet / mobile (proposed — no Figma frames): the badge stage is one
- * viewport tall and pinned while the badge shrinks; the role groups follow in
- * normal flow below it (2 columns on tablet, 1 on mobile). Their top edge is
- * placed just under the badge's final size, using the same maths as the 3D
- * badge (`badgeScale` in introLayout.ts).
+ * Tablet / mobile (proposed — no Figma frames): the card stage is one
+ * viewport tall and pinned while the card shrinks towards the top; the role
+ * groups follow in normal flow (2 columns on tablet, 1 on mobile), starting
+ * just under the settled card (`--card-end-bottom`, set by HomeIntro).
  */
 
 .intro {
   position: relative;
-  /* Slides over the pinned showcase wall during the hand-off. */
+  /* Behind the showcase wall, which opens over it (see Home). */
   z-index: 1;
 }
 
-/* Final gradient (S2) behind the whole section. */
+/* Base tone with a faint warm light from below. */
 .backdrop {
   position: absolute;
   inset: 0;
-  background: var(--gradient-section-roles);
+  background: var(--gradient-glow-bottom), var(--color-bg);
 }
 
 .stage {
@@ -31,69 +31,52 @@
   overflow: hidden;
 }
 
-.stageInner {
+/* A soft orange halo behind the opening card; fades as the card settles. */
+.glow {
   position: absolute;
   inset: 0;
-  transform-origin: 50% 30%;
+  background: radial-gradient(
+    32% 44% at 50% calc(50% + var(--site-header-h) / 2),
+    rgb(255 100 28 / 16%),
+    rgb(255 100 28 / 4%) 55%,
+    transparent 75%
+  );
+  pointer-events: none;
 }
 
-/* Intro gradient (S1), faded out as the badge transforms. */
-.introBackground {
+/* The card at its natural 340 × 480 size, scaled and moved by HomeIntro. */
+.card {
   position: absolute;
-  inset: 0;
-  background: var(--gradient-section-hero);
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  width: 340px;
+  height: 480px;
+  margin-left: -170px;
+  transform-origin: 50% 50%;
 }
 
-/* Logo + LET'S TALK. Lets pointer events reach the 3D card around them. */
 .artboard {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-.header {
-  position: absolute;
-  top: clamp(16px, 4.5vw, 28px);
-  inset-inline: var(--layout-gutter);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.header > * {
-  pointer-events: auto;
-}
-
-.logo {
-  width: clamp(84px, 22vw, 112px);
-}
-
-.cta {
-  font-size: clamp(0.8125rem, 0.7rem + 0.5vw, 1rem);
-}
-
-/* ---------- Tablet / mobile: roles flow below the pinned badge stage ---------- */
+/* ---------- Tablet / mobile: roles flow below the pinned card stage ---------- */
 @media (max-width: 1199.98px) {
   .intro {
     container-type: inline-size;
     padding-bottom: clamp(56px, 12svh, 112px);
-
-    /*
-     * Final badge scale (CSS px per design px), mirroring badgeScale():
-     * 85% of the size that fits 62% of the width / 74% of the height,
-     * capped so the holder ends at 40% of the screen height.
-     */
-    --badge-end: min(calc(0.85 * min(62cqw / 527, 74svh / 1075)), calc(40svh / 1075));
-    /* Lowest point of the badge, including its orbit ribbons (≈ 1120 design px). */
-    --badge-bottom: calc(1120 * var(--badge-end));
   }
 
   .roles {
     position: relative;
     inset: auto;
-    /* Pull the grid up so it ends its slide just under the badge's final position. */
-    margin-top: calc(var(--badge-bottom) + clamp(24px, 4svh, 40px) - 100svh);
+    z-index: 2;
+    /* Pull the grid up so it ends its slide just under the settled card. */
+    margin-top: calc(
+      var(--card-end-bottom, 60svh) + clamp(28px, 5svh, 48px) - 100svh
+    );
     padding-inline: var(--layout-gutter);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -128,33 +111,13 @@
   .artboard {
     --u: min(100cqw / 1728, 100cqh / 1117);
 
+    z-index: 2;
     left: 50%;
     right: auto;
     bottom: auto;
     width: calc(1728 * var(--u));
     height: calc(1117 * var(--u));
     transform: translateX(-50%);
-  }
-
-  /* Logo: 124.9 × 28 at (92.9, 48.7); button: right edge at 1644, top 39, 20px label. */
-  .header {
-    top: 0;
-    inset-inline: 0;
-    display: block;
-  }
-
-  .logo {
-    position: absolute;
-    left: calc(92.5 * var(--u));
-    top: calc(48.5 * var(--u));
-    width: calc(125.85 * var(--u));
-  }
-
-  .cta {
-    position: absolute;
-    right: calc(84 * var(--u));
-    top: calc(39 * var(--u));
-    font-size: max(14px, calc(20 * var(--u)));
   }
 
   /* Each group covers the artboard; only its text parts take pointer events. */

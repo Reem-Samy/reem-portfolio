@@ -1,8 +1,8 @@
 /*
  * Endless "LOADING" row.
- * Type follows the design system's eyebrow label (Space Grotesk, uppercase,
- * 24% tracking) at a smaller, proposed size: 12px on phones up to 16px on
- * desktop. Body text colour #DBD9E5.
+ * Type follows the site's mono label (Space Mono, uppercase, open tracking)
+ * at a proposed size of 12px on phones up to 15px on desktop, in the muted
+ * text colour, with a small brand-orange square between the words.
  */
 
 .marquee {
@@ -21,13 +21,24 @@
 .word {
   flex: none;
   /* Spacing lives inside each word so both halves of the track are identical. */
-  padding-inline: 3.5em;
-  font-family: var(--font-display);
-  font-size: clamp(0.75rem, 0.62rem + 0.45vw, 1rem);
-  font-weight: var(--font-weight-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5em;
+  padding-inline-end: 3.5em;
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 0.66rem + 0.3vw, 0.9375rem);
+  font-weight: var(--font-weight-regular);
   line-height: 1;
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--color-text-body);
+  color: var(--color-text-muted);
+}
+
+/* Square separator before each word (part of the word, so both halves of the track match). */
+.word::before {
+  content: '';
+  width: 0.42em;
+  height: 0.42em;
+  background: var(--color-accent);
 }

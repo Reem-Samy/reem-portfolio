@@ -1,7 +1,7 @@
 /*
  * Gallery item (React Bits Circular Gallery style): portrait cover with
  * radius ≈ 5% of its width, project name (Space Grotesk Bold, white) and type
- * (Montserrat Medium, light purple) beneath. Items away from the centre are
+ * (Space Mono, uppercase, muted) beneath. Items away from the centre are
  * shaded so the centre image stays the focus.
  */
 
@@ -38,7 +38,7 @@
   height: var(--item-h);
   overflow: hidden;
   border-radius: max(10px, calc(var(--item-w) * 0.05));
-  background: var(--color-night-750);
+  background: var(--color-surface);
 }
 
 .image {
@@ -53,7 +53,7 @@
 .shade {
   position: absolute;
   inset: 0;
-  background: var(--color-night-800);
+  background: var(--color-bg);
   opacity: calc((1 - var(--focus-value)) * 0.45);
   pointer-events: none;
 }
@@ -83,10 +83,13 @@
 }
 
 .label {
-  font-family: var(--font-body);
-  font-size: var(--item-label, 1rem);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-lilac-200);
+  margin-top: 0.2em;
+  font-family: var(--font-mono);
+  font-size: calc(var(--item-label, 1rem) * 0.78);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
 @media (hover: hover) {

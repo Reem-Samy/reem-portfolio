@@ -1,0 +1,51 @@
+/*
+ * Shared About page type (reference: aerukart.com — large headings whose
+ * second line is set apart; here the accent colour). Lines rise out of masks.
+ */
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 1.2rem + 4.6vw, 6rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.95;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+  color: var(--color-text-heading);
+}
+
+.headingMd {
+  font-size: clamp(2.1rem, 1.2rem + 3.4vw, 4.75rem);
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.05em;
+}
+
+.line {
+  display: block;
+}
+
+.body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.94rem + 0.28vw, 1.25rem);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.section {
+  position: relative;
+  padding: clamp(96px, 14svh, 180px) var(--layout-gutter);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--layout-content-max);
+  margin-inline: auto;
+}

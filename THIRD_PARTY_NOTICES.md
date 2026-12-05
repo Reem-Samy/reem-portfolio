@@ -2,16 +2,14 @@
 
 This project includes code adapted from the following third-party work.
 
-## React Bits — Lanyard, Drift Wall, Circular Gallery, Staggered Menu, Orbit Images and Holo Card
+## React Bits — Drift Wall, Circular Gallery, Profile Card and Holo Mosaic
 
-- Source: https://reactbits.dev/components/lanyard, https://reactbits.dev/components/drift-wall, https://reactbits.dev/components/circular-gallery, https://reactbits.dev/components/staggered-menu, https://reactbits.dev/animations/orbit-images and https://reactbits.dev/components/holo-card (https://github.com/DavidHDev/react-bits)
+- Source: https://reactbits.dev/components/drift-wall, https://reactbits.dev/components/circular-gallery, https://reactbits.dev/components/profile-card and https://reactbits.dev/backgrounds/holo-mosaic (https://github.com/DavidHDev/react-bits)
 - Used in:
-  - `src/components/Lanyard/` (physics, strap rendering, dragging, and render loop, adapted for the Home intro ID badge)
-  - `src/components/DriftWall/` (perspective wall, column drift, hover lift, and parallax, adapted for the Home project showcase)
+  - `src/components/DriftWall/` (perspective wall, column drift, hover lift, and parallax, adapted for the Home project showcase and its circular iris reveal)
   - `src/components/CircularGallery/` and `src/pages/Home/HomeWork/workLayout.ts` (arc geometry, eased follow, drag inertia, snapping and edge fade, re-implemented with DOM elements for the Home Selected Work gallery)
-  - `src/components/StaggeredMenu/` (pre-layer and panel sweep, staggered item reveal, numbering and socials timelines, adapted for the mobile navigation)
-  - `src/components/OrbitCards/` (orbit sampling, depth layering, two-layer orbit line and intro, adapted from Orbit Images by Dominik Koch for the About skill cards)
-  - `src/components/HoloCard/` (spring-driven tilt, light, lift, idle drift and shadow engine; the WebGL foil replaced with gold CSS light layers for the About journey cards)
+  - `src/components/ProfileCard/` and `src/assets/images/profile-card/iconpattern.png` (the official Profile Card and its demo icon pattern, used for the Home intro card; minimal adaptations listed in the file header)
+  - `src/components/HoloMosaic/` (the official Holo Mosaic WebGL background, used behind the closing call to action; minimal adaptations listed in the file header)
 - License (applies to all of them; reproduced in full):
 
 > MIT + Commons Clause License Condition v1.0

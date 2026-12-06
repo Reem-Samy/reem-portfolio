@@ -1,0 +1,362 @@
+/*
+ * My Workflow (reference: miscstudio.nl, "How it works"; proportions from
+ * the reference at 1440 × 900). Without `.isDial` (reduced motion) the
+ * steps are a plain list with their icons; with it, the section is five
+ * screens tall and its stage holds on screen (sticky) while the script
+ * moves the steps, the dial and the dots.
+ */
+
+.section {
+  position: relative;
+  background: var(--color-bg);
+}
+
+.stage {
+  position: relative;
+  padding-block: clamp(96px, 14svh, 180px);
+}
+
+/* ---- Top row: label · heading · counter ---- */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 24px;
+  margin-bottom: clamp(40px, 6svh, 72px);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-text-muted);
+}
+
+.counter {
+  display: none;
+  margin: 0 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.counter b {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-heading);
+}
+
+/* ---- Steps ---- */
+
+.steps {
+  display: grid;
+  gap: clamp(48px, 8svh, 96px);
+  width: min(100% - 2 * var(--layout-gutter), var(--layout-content-max));
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: clamp(72px, 9vw, 128px) minmax(0, 38rem);
+  gap: clamp(20px, 3vw, 56px);
+  align-items: start;
+}
+
+.icon {
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.body {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.4rem + 3.6vw, 5.5rem);
+  font-weight: var(--font-weight-medium);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: var(--color-text-heading);
+}
+
+.text {
+  margin: 0;
+  max-width: 32rem;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid rgb(253 253 253 / 22%);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* The dial and the dots exist only in the animated version. */
+.dial,
+.particles {
+  display: none;
+}
+
+/* ================================================================
+ * Animated: the held stage
+ * ================================================================ */
+
+.isDial {
+  height: 520svh;
+}
+
+.isDial .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding: 0;
+  overflow: clip;
+}
+
+.isDial .top {
+  position: absolute;
+  top: calc(var(--site-header-h) + 16px);
+  right: 0;
+  left: 0;
+  z-index: 3;
+  margin: 0 auto;
+}
+
+.isDial .counter {
+  display: inline;
+}
+
+.isDial .steps {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: auto;
+  margin: 0;
+  pointer-events: none;
+}
+
+.isDial .step {
+  position: absolute;
+  top: 50%;
+  left: var(--steps-left, 27%);
+  display: block;
+  width: var(--steps-width, min(31rem, 30vw));
+  will-change: transform, filter, opacity;
+}
+
+.isDial .icon {
+  display: none;
+}
+
+.isDial .tag {
+  pointer-events: auto;
+}
+
+/* The dots: the right 56% of the stage. */
+.isDial .particles {
+  --dot-colour: var(--color-accent);
+
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: block;
+  width: 56%;
+  height: 100%;
+}
+
+/* The dial: a ring mostly off the left edge, the numbers on its rim. */
+.isDial .dial {
+  --r: clamp(15rem, 26vw, 27rem);
+  --cx: calc(var(--r) * -0.42);
+  --step-angle: 28deg;
+  --dial-dir: 1;
+
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--cx) - var(--r));
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  margin-top: calc(var(--r) * -1);
+  border: 1px solid rgb(253 253 253 / 16%);
+  border-radius: 50%;
+}
+
+.wheel {
+  position: absolute;
+  top: 50%;
+  left: var(--cx);
+  width: 0;
+  height: 0;
+}
+
+.number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  transform: rotate(calc(var(--i) * var(--step-angle))) translateX(var(--r));
+}
+
+.number > span {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  transform: translate(-0.3125rem, -50%);
+  font-family: var(--font-display);
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: rgb(253 253 253 / 30%);
+  transition: color 0.4s var(--ease-out-expo);
+}
+
+.number i {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--color-bg);
+  box-shadow: inset 0 0 0 1px rgb(253 253 253 / 22%);
+  transition:
+    background-color 0.4s var(--ease-out-expo),
+    box-shadow 0.4s var(--ease-out-expo),
+    scale 0.4s var(--ease-spring);
+}
+
+.number[data-active] > span {
+  color: var(--color-text-heading);
+}
+
+.number[data-active] i {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 30%, transparent);
+  scale: 1.2;
+}
+
+/* ---- Below 1024px (proposed, after the reference's phone layout): the dial
+ * is an arc across the top, the dots below it and the steps underneath. ---- */
+
+@media (max-width: 1023.98px) {
+  .isDial .stage {
+    --arc-y: calc(var(--site-header-h) + 3.5rem);
+  }
+
+  .isDial .top {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .isDial .dial {
+    --r: 120vw;
+    --step-angle: 17deg;
+    --dial-dir: -1;
+  }
+
+  .isDial .ring {
+    top: calc(var(--arc-y) - var(--r) * 2);
+    left: calc(50% - var(--r));
+    margin-top: 0;
+  }
+
+  .isDial .wheel {
+    top: calc(var(--arc-y) - var(--r));
+    left: 50%;
+  }
+
+  .isDial .number {
+    transform: rotate(calc(90deg - var(--i) * var(--step-angle))) translateX(var(--r));
+  }
+
+  .isDial .number > span {
+    flex-direction: column;
+    gap: 0.5rem;
+    transform-origin: 0 0;
+    transform: rotate(-90deg) translate(-50%, -0.3125rem);
+    font-size: var(--font-size-title-md);
+  }
+
+  .isDial .particles {
+    top: calc(var(--arc-y) + 3.5rem);
+    width: 100%;
+    height: 39%;
+  }
+
+  .isDial .step {
+    --steps-left: var(--layout-gutter);
+    --steps-width: calc(100% - var(--layout-gutter) * 2);
+
+    top: 79%;
+  }
+
+  .isDial .title {
+    font-size: clamp(2.25rem, 1.5rem + 5vw, 3.5rem);
+  }
+}
+
+/* Plain list on small screens without animation: the icon above the text. */
+@media (max-width: 599.98px) {
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .icon {
+    width: 64px;
+  }
+}

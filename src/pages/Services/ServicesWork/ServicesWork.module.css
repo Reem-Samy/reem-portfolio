@@ -1,0 +1,124 @@
+/*
+ * Selected work (reference: duo-studio.co/services): three columns — the
+ * heading (sticky) and two columns of images, the first starting lower.
+ * Images 5:4, square corners; tags frosted dark glass in small mono type.
+ * One column below 768px (proposed).
+ */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(16px, 1.6vw, 28px);
+}
+
+.lead {
+  position: sticky;
+  top: calc(var(--site-header-h) + 32px);
+}
+
+.column {
+  display: grid;
+  gap: clamp(16px, 1.6vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.column[data-column='a'] {
+  margin-top: clamp(160px, 28svh, 320px);
+}
+
+.card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: var(--color-ink-900);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 6px;
+}
+
+.media {
+  display: block;
+  aspect-ratio: 5 / 4;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.2s var(--ease-out-expo);
+}
+
+.tag {
+  position: absolute;
+  left: 14px;
+  padding: 0.45rem 0.7rem;
+  background: rgb(14 16 21 / 55%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-heading);
+}
+
+.category {
+  top: 14px;
+  color: var(--color-accent);
+}
+
+.name {
+  bottom: 14px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:hover .image {
+    scale: 1.05;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 40px;
+  }
+
+  .lead {
+    position: static;
+    grid-column: 1 / -1;
+  }
+
+  .column[data-column='a'] {
+    margin-top: 80px;
+  }
+}
+
+/* One column: the columns dissolve so the projects keep their order (`--order`). */
+@media (max-width: 767.98px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
+
+  .lead {
+    order: -1;
+    margin-bottom: 16px;
+  }
+
+  .column {
+    display: contents;
+  }
+
+  .column > li {
+    order: var(--order);
+  }
+}

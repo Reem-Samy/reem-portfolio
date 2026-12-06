@@ -5,6 +5,7 @@ import { AboutPage } from '../pages/About/About'
 import { HomePage } from '../pages/Home/Home'
 import { PagePlaceholder } from '../pages/PagePlaceholder/PagePlaceholder'
 import { ProjectDetailsPage } from '../pages/ProjectDetails/ProjectDetailsPage'
+import { ServicesPage } from '../pages/Services/Services'
 import { WorkPage } from '../pages/Work/Work'
 
 /** A route whose page design hasn't been delivered yet. */
@@ -26,7 +27,7 @@ export const router = createBrowserRouter([
       { path: 'projects', Component: WorkPage },
       { path: 'projects/:slug', Component: ProjectDetailsPage },
       { path: 'about', Component: AboutPage },
-      { path: 'services', Component: placeholder('Services') },
+      { path: 'services', Component: ServicesPage },
       { path: 'contact', Component: placeholder('Contact') },
     ],
   },

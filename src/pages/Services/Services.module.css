@@ -1,0 +1,20 @@
+/* Services page: the base tone; sections bring their own spacing. */
+.page {
+  position: relative;
+  overflow-x: clip;
+  background: var(--color-bg);
+}
+
+/* Loading and error states in place of the service rows. */
+.status {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+  margin: 0;
+  font-size: var(--font-size-body-md);
+  color: var(--color-text-body);
+}
+
+.status p {
+  margin: 0;
+}

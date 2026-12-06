@@ -1,0 +1,173 @@
+/*
+ * Services hero (reference: laboiteaslides.fr/la-methode-labas). The stage
+ * holds on screen (sticky) for the hold's height of scrolling, then the
+ * panel with the curved top slides up over it. The stage's background is a
+ * shade lighter than the page with a soft orange light from below, so the
+ * panel (page background) reads as it rises; the glass scene paints the
+ * same background (`--hero-bg`, `--hero-glow`).
+ */
+
+.root {
+  position: relative;
+}
+
+.hero {
+  position: relative;
+}
+
+.stage {
+  --hero-bg: #12151b;
+  --hero-glow: rgb(255 100 28 / 14%);
+
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  background:
+    radial-gradient(60% 60% at 50% 92%, var(--hero-glow), transparent 100%),
+    var(--hero-bg);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.stage[data-ready] .canvas {
+  opacity: 1;
+}
+
+.stage[data-fallback] .canvas {
+  display: none;
+}
+
+/* ---- The label, centred under the header ---- */
+
+.top {
+  position: absolute;
+  top: calc(var(--site-header-h) + clamp(16px, 3svh, 32px));
+  right: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---- The heading: centred, its last line running into the glass ---- */
+
+.titleLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.heading {
+  position: absolute;
+  right: 0;
+  left: 0;
+  /* The last line straddles the glass's top edge (68% down), about a third below it. */
+  bottom: calc(32% - 0.36em);
+  margin: 0;
+  padding-inline: var(--layout-gutter);
+  font-family: var(--font-display);
+  font-size: min(clamp(2.75rem, 9.2vw + 0.5rem, 11rem), 17svh);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-text-heading);
+}
+
+.mask {
+  display: block;
+  overflow: clip;
+  /* Room for the descenders' shadow line without letting the line below show. */
+  padding-bottom: 0.04em;
+  margin-bottom: -0.04em;
+}
+
+.lineOut,
+.line {
+  display: block;
+}
+
+/* ---- The panel that rises over the hero ---- */
+
+.hold {
+  height: 65svh;
+}
+
+.panel {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(40px, 8svh, 96px) clamp(72px, 12svh, 144px);
+  background: var(--color-bg);
+}
+
+/* The curved top edge: the upper part of a wide ellipse in the page colour, with a faint rim of light. */
+.curve {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: clamp(72px, 16svh, 200px);
+  overflow: hidden;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.curve::before {
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 160%;
+  height: 200%;
+  border-top: 1px solid rgb(253 253 253 / 14%);
+  border-radius: 50%;
+  background: var(--color-bg);
+  content: '';
+}
+
+.description {
+  margin-block: 0;
+  max-width: min(100% - 2 * var(--layout-gutter), 62rem);
+  margin-inline: auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 0.95rem + 2.6vw, 3.5rem);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--color-text-heading);
+  text-wrap: pretty;
+}
+
+/* Reduced motion: no hold (the panel follows straight on). */
+@media (prefers-reduced-motion: reduce) {
+  .hold {
+    height: 0;
+  }
+
+  .stage {
+    position: relative;
+  }
+}
+
+/* ---- Narrow screens (proposed) ---- */
+
+@media (max-width: 767.98px) {
+  .heading {
+    font-size: min(15vw, 17svh);
+    letter-spacing: -0.04em;
+  }
+
+  .description {
+    text-wrap: balance;
+  }
+}

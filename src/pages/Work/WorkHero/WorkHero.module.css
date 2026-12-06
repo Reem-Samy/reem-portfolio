@@ -1,0 +1,142 @@
+/*
+ * Work hero (reference: weflash.studio/projekte): one full screen, held in
+ * place (pinned by WorkHero) while the project grid slides up over it. The helix stage
+ * fills it; the heading block sits at its centre (placed in 3D by
+ * tornado.ts). `--tornado-w` (set by tornado.ts) is a landscape screen's
+ * width; portrait screens are half as wide.
+ */
+
+.holder {
+  position: relative;
+  z-index: 0;
+}
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 520px;
+  overflow: clip;
+  background:
+    radial-gradient(60% 50% at 50% 50%, rgb(255 100 28 / 7%), transparent 70%),
+    var(--color-bg);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.list {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  /* Fallback until tornado.ts measures the hero. */
+  perspective: 1300px;
+}
+
+/* ---- Screens ------------------------------------------------------------ */
+
+.screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--tornado-w, 360px);
+  /* Hidden until the helix is placed (tornado.ts sets each screen's opacity). */
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.screen[data-shape='portrait'] {
+  width: calc(var(--tornado-w, 360px) * 0.5);
+}
+
+/* Darkens a screen as it turns away (opacity set by tornado.ts). */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+}
+
+/* ---- Heading ------------------------------------------------------------ */
+
+/* The flat layer above the stage, for the label and the text (see TitleBlock). */
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Keeps its space in one layer while the other layer shows it. */
+.placeholder {
+  visibility: hidden;
+}
+
+.title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(92vw, 1100px);
+  /* Fallback until tornado.ts places it on the helix's axis. */
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.label {
+  margin-bottom: clamp(18px, 2.6vh, 32px);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8.4vw, 9.5rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--color-text-heading);
+  /* Keeps the type legible where a bright screen passes behind it. */
+  text-shadow: 0 6px 40px rgb(0 0 0 / 45%);
+}
+
+/* Each line rises out of its own mask; the padding keeps the glyphs whole. */
+.lineMask {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.line {
+  display: block;
+}
+
+.text {
+  max-width: 34em;
+  margin: clamp(20px, 3vh, 34px) 0 0;
+  font-size: var(--font-size-body-md);
+  line-height: 1.6;
+  color: var(--color-text-body);
+  text-shadow: 0 2px 18px rgb(0 0 0 / 70%);
+}
+
+/* ---- Mobile (proposed) --------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+  .heading {
+    font-size: clamp(2.6rem, 14vw, 4.5rem);
+  }
+
+  .text {
+    max-width: 26em;
+    font-size: var(--font-size-body-sm);
+  }
+}

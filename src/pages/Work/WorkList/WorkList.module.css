@@ -1,0 +1,331 @@
+/*
+ * More projects (reference: weflash.studio/projekte `.section_more.is-paper`):
+ * a light panel that rises over the held grid, with ruled rows on a
+ * 12-column grid, 28px of padding above and below each — a 40px bold name
+ * (columns 1–6), the description (6–10) and the tags with an arrow (10–12),
+ * 14px. In the site palette: the paper white warmed slightly, ink text, the
+ * brand orange for accents.
+ */
+
+/* Above the held grid; holds the pinned panel and its spacer. */
+.holder {
+  position: relative;
+  z-index: 2;
+}
+
+.section {
+  --paper: color-mix(in srgb, var(--color-paper), var(--color-ink-950) 5%);
+  --ink: var(--color-ink-950);
+  --ink-soft: rgb(14 16 21 / 62%);
+  --line: rgb(14 16 21 / 14%);
+
+  position: relative;
+  padding-block: clamp(72px, 9vw, 160px) clamp(96px, 11vw, 200px);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 -40px 90px -30px rgb(0 0 0 / 70%);
+  transform-origin: 0 0;
+}
+
+/*
+ * Torn top edge (reference: the paper panel's ragged edge): a strip of the
+ * paper above the panel, cut into uneven steps rising slightly to the right.
+ */
+.section::before {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: clamp(18px, 2.6vw, 44px);
+  background: var(--paper);
+  clip-path: polygon(
+    0% 74%,
+    8.5% 66%,
+    8.9% 50%,
+    21% 42%,
+    25.5% 47%,
+    26% 31%,
+    39% 25%,
+    47.5% 29%,
+    48% 14%,
+    61% 9%,
+    70% 15%,
+    70.4% 3%,
+    84% 0%,
+    92% 7%,
+    92.5% 21%,
+    100% 17%,
+    100% 100%,
+    0% 100%
+  );
+  content: '';
+}
+
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 2rem;
+  align-items: end;
+  margin-bottom: clamp(40px, 5vw, 80px);
+}
+
+.titles {
+  grid-column: 1 / span 6;
+}
+
+.label {
+  margin-bottom: clamp(16px, 2vw, 28px);
+  color: var(--ink-soft);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.lineMask {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: bottom;
+}
+
+.line {
+  display: inline-block;
+}
+
+.intro {
+  grid-column: 8 / -1;
+  max-width: 30em;
+  margin: 0;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ---- Rows --------------------------------------------------------------- */
+
+.listArea {
+  position: relative;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.item {
+  position: relative;
+}
+
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--line);
+  transform-origin: 0 50%;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 2rem;
+  align-items: baseline;
+  padding: 1.75rem 0;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.35s ease;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.name {
+  grid-column: 1 / 6;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.5rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  transition: translate 0.5s var(--ease-out-expo);
+}
+
+.description {
+  grid-column: 6 / 10;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.meta {
+  display: flex;
+  grid-column: 10 / -1;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-medium);
+  text-align: right;
+}
+
+.arrow {
+  display: inline-grid;
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  color: var(--color-accent);
+  transition: translate 0.4s var(--ease-out-expo);
+}
+
+.arrow svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .list:has(.row:hover) .row:not(:hover) {
+    opacity: 0.35;
+  }
+
+  .row:hover .name {
+    color: var(--color-accent-strong);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .row:hover .name {
+    translate: 0.75rem 0;
+  }
+
+  .row:hover .arrow {
+    translate: 0.2rem -0.2rem;
+  }
+}
+
+/* ---- Hover preview (fine pointers) -------------------------------------- */
+
+/*
+ * The hovered project's cover as a screen, over the middle of the list
+ * (reference: 47–69% across); it follows the pointer up and down (`y`, set
+ * by script) and scales in when a row with an image is hovered.
+ */
+.preview {
+  position: absolute;
+  top: 0;
+  left: 47%;
+  z-index: 1;
+  display: none;
+  width: clamp(220px, 21vw, 360px);
+  margin-top: calc(clamp(220px, 21vw, 360px) * -0.3125);
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 0.35s ease,
+    scale 0.5s var(--ease-out-expo);
+}
+
+.preview[data-visible] {
+  opacity: 1;
+  scale: 1;
+}
+
+.previewItem {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.previewItem:first-child {
+  position: relative;
+}
+
+.previewItem[data-active] {
+  opacity: 1;
+}
+
+.previewItem [data-screen='panel'] {
+  background: var(--color-ink-950);
+  box-shadow:
+    0 30px 70px -20px rgb(14 16 21 / 55%),
+    0 0 120px -10px color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .preview {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview {
+    transition: opacity 0.2s ease;
+    scale: 1;
+  }
+}
+
+/* ---- Tablet (proposed) --------------------------------------------------- */
+
+@media (max-width: 1179.98px) {
+  .titles {
+    grid-column: 1 / span 7;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.4rem;
+  }
+
+  .name {
+    grid-column: 1;
+  }
+
+  .description {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .meta {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* ---- Mobile (proposed) --------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+
+  .titles,
+  .intro {
+    grid-column: 1;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.5rem;
+    padding: 1.4rem 0;
+  }
+
+  .meta {
+    grid-column: 1;
+    grid-row: 3;
+    justify-content: flex-start;
+    text-align: left;
+  }
+}

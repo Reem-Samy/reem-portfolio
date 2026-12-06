@@ -1,0 +1,52 @@
+/*
+ * Category filter: 12px mono uppercase labels (the site's eyebrow style)
+ * with a small project count; rectangular, like the project tags. Muted by
+ * default, white on hover, orange text and frame when selected.
+ */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.45em;
+  padding: 0.75em 1em;
+  border: 1px solid rgb(253 253 253 / 12%);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  line-height: 1;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.filter:hover {
+  border-color: rgb(253 253 253 / 34%);
+  color: var(--color-text-heading);
+}
+
+.filter:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.filter[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  background: rgb(255 100 28 / 8%);
+  color: var(--color-accent);
+}
+
+.count {
+  font-size: 0.75em;
+  opacity: 0.7;
+}

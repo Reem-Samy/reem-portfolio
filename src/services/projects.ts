@@ -80,6 +80,8 @@ export interface ProjectCategory {
 
 /** A project on the Work page: card content plus its category and tags. */
 export interface ProjectListing extends ProjectSummary {
+  /** Marked as featured (`projects.is_featured`); featured projects come first. */
+  featured: boolean
   /** One-line description (`projects.short_description`), if written. */
   description: string | null
   category: ProjectCategory | null
@@ -88,11 +90,13 @@ export interface ProjectListing extends ProjectSummary {
 }
 
 interface ListingRow extends Omit<ProjectRow, 'categories'> {
+  is_featured: boolean | null
   short_description: string | null
   categories: ProjectCategory | null
 }
 
-const LISTING_COLUMNS = 'id, slug, title, project_type, thumbnail_url, image, short_description, categories(name, slug)'
+const LISTING_COLUMNS =
+  'id, slug, title, project_type, thumbnail_url, image, is_featured, short_description, categories(name, slug)'
 
 /**
  * Tag labels for a project. `project_type` may hold several types joined by
@@ -117,6 +121,7 @@ const toListing = (row: ListingRow): ProjectListing | null => {
   if (!summary) return null
   return {
     ...summary,
+    featured: row.is_featured === true,
     description: row.short_description?.trim() || null,
     category: row.categories,
     tags: toTags(row.categories?.name ?? null, row.project_type),

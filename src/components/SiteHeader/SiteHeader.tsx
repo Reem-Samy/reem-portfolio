@@ -7,6 +7,7 @@ import {
   type CSSProperties,
   type PointerEvent,
 } from "react";
+import { gsap } from "gsap";
 import { Link, NavLink, useLocation } from "react-router";
 import { NAV_ITEMS, ROUTES } from "../../config/navigation";
 import { useAsyncData } from "../../hooks/useAsyncData";
@@ -46,6 +47,49 @@ function Arrow() {
 }
 
 /**
+ * Hand-drawn marker stroke shown before a hovered menu link (reference:
+ * moisez.com menu): two rough passes of the brush, each drawn along its
+ * length (`pathLength` 1, animated by the dash offset).
+ */
+function MenuStroke() {
+  return (
+    <svg
+      className={styles.panelStroke}
+      viewBox="0 0 100 16"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path pathLength={1} d="M1 9.2C14 8.1 27 8.9 41 8.2S69 7.6 84 8.3 95 7.9 99 7.4" />
+      <path pathLength={1} d="M6 10.6C24 9.6 43 10.4 61 9.7S86 9.4 97 9.9" />
+    </svg>
+  );
+}
+
+/** Draws the stroke in from the left (hover / focus) or wipes it out to the right. */
+function animateStroke(link: HTMLElement, show: boolean) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const paths = link.querySelectorAll("path");
+  gsap.killTweensOf(paths);
+  if (show) {
+    gsap.fromTo(
+      paths,
+      { strokeDashoffset: 1 },
+      { strokeDashoffset: 0, duration: 0.55, ease: "power3.out", stagger: 0.08 },
+    );
+  } else {
+    // Nothing to wipe while the stroke is hidden (a tween from 1 to −1 would flash it).
+    const offset = Number(gsap.getProperty(paths[0], "strokeDashoffset"));
+    if (!paths.length || offset >= 0.999) return;
+    gsap.to(paths, {
+      strokeDashoffset: -1,
+      duration: 0.45,
+      ease: "power2.in",
+      stagger: 0.05,
+    });
+  }
+}
+
+/**
  * The site's single fixed header (reference: torquestudio.es).
  *
  * Desktop: REEM logo on the left, the page links in the centre, LET'S TALK on
@@ -56,7 +100,10 @@ function Arrow() {
  *
  * ≤ 880px: the links fold into a burger that morphs into a cross and drops a
  * full-screen panel with large numbered links, the CTA and (when set in
- * Supabase) the contact and social links. Escape, a link, a route change or
+ * Supabase) the contact and social links. Hovering a panel link (reference:
+ * moisez.com) slides its word right behind an orange marker stroke that draws
+ * in from the left, and fades the other links; leaving wipes the stroke out
+ * to the right. Escape, a link, a route change or
  * growing to desktop closes it; page scrolling is locked while it is open.
  *
  * The height is exposed as `--site-header-h` so sections keep clear of it.
@@ -268,11 +315,28 @@ export function SiteHeader({ revealed }: SiteHeaderProps) {
                   end={item.to === ROUTES.home}
                   className={styles.panelLink}
                   onClick={() => close(false)}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === "mouse")
+                      animateStroke(event.currentTarget, true);
+                  }}
+                  onPointerLeave={(event) => {
+                    if (event.pointerType === "mouse")
+                      animateStroke(event.currentTarget, false);
+                  }}
+                  onFocus={(event) => {
+                    // Keyboard focus only (opening the menu focuses the first link too).
+                    if (event.currentTarget.matches(":focus-visible"))
+                      animateStroke(event.currentTarget, true);
+                  }}
+                  onBlur={(event) => animateStroke(event.currentTarget, false)}
                 >
                   <span className={styles.panelIndex} aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className={styles.panelLabel}>{item.label}</span>
+                  <span className={styles.panelLabel}>
+                    <MenuStroke />
+                    <span className={styles.panelWord}>{item.label}</span>
+                  </span>
                 </NavLink>
               </li>
             ))}

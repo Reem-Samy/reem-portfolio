@@ -428,6 +428,8 @@
 }
 
 .panelLabel {
+  position: relative;
+  display: inline-block;
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 9vw, 2.6rem);
   font-weight: var(--font-weight-medium);
@@ -436,10 +438,58 @@
   text-transform: uppercase;
 }
 
-.panelLink:hover,
-.panelLink:focus-visible,
 .panelLink[aria-current="page"] {
   color: var(--color-accent);
+}
+
+/*
+ * Hover / focus (reference: moisez.com menu): the word slides right by the
+ * stroke's length while the marker stroke draws in before it (dash offset,
+ * animated by script: 1 hidden, 0 drawn, −1 wiped out to the right); the
+ * other links fade back.
+ */
+.panelWord {
+  display: inline-block;
+  transition:
+    translate 0.6s var(--ease-out-expo),
+    color 0.35s ease;
+}
+
+.panelStroke {
+  position: absolute;
+  top: 50%;
+  left: -0.05em;
+  width: 1.5em;
+  height: 0.42em;
+  overflow: visible;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.panelStroke path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 4px;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.panelStroke path + path {
+  stroke-width: 2.5px;
+  opacity: 0.85;
+}
+
+.panelLink:hover .panelWord,
+.panelLink:focus-visible .panelWord {
+  translate: 1.7em 0;
+  color: var(--color-text-heading);
+}
+
+.panelLinks:has(.panelLink:hover, .panelLink:focus-visible)
+  .panelLink:not(:hover, :focus-visible) {
+  color: var(--color-text-muted);
 }
 
 .panelFooter {
@@ -478,9 +528,16 @@
   .burger span,
   .panel,
   .panelLink,
+  .panelWord,
   .panelFooter {
     transition-duration: 0.01s !important;
     transition-delay: 0s !important;
+  }
+
+  /* No slide or stroke: hover only brightens the word. */
+  .panelLink:hover .panelWord,
+  .panelLink:focus-visible .panelWord {
+    translate: none;
   }
 
   .item {

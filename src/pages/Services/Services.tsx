@@ -13,9 +13,6 @@ import { ServicesList } from './ServicesList/ServicesList'
 import { ServicesWork } from './ServicesWork/ServicesWork'
 import { ServicesWorkflow } from './ServicesWorkflow/ServicesWorkflow'
 
-/** Projects shown in Selected work (two per column). */
-const WORK_COUNT = 4
-
 /**
  * Services page (`/services`; layout and motion reference:
  * duo-studio.co/services), with Reem's content from Supabase:
@@ -24,7 +21,8 @@ const WORK_COUNT = 4
  * 3. What's included — every deliverable of the services.
  * 4. My workflow — the five stages, held on screen while a field of dots
  *    draws each stage's icon (ServicesWorkflow).
- * 5. Selected work — published projects with images, featured first.
+ * 5. Selected work — the featured projects with a landscape image, round a
+ *    ring of curved screens (ServicesWork).
  * 6. The shared closing call to action; the footer follows from the layout.
  *
  * Elements marked `data-reveal` reveal with the scroll (useScrollReveal),
@@ -40,7 +38,7 @@ export function ServicesPage() {
   const deliverables = useMemo(() => allDeliverables(services), [services])
   const projects = useMemo(() => {
     const all = projectsResult.status === 'ready' ? projectsResult.data : (cachedProjects ?? [])
-    return all.filter((project) => project.previewUrl).slice(0, WORK_COUNT)
+    return all.filter((project) => project.featured && project.previewUrl)
   }, [projectsResult.status, projectsResult.data, cachedProjects])
 
   const contentKey = `${content.status}|${projects.map((project) => project.id).join(',')}`

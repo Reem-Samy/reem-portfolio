@@ -1,41 +1,325 @@
 /*
- * Selected work (reference: duo-studio.co/services): three columns — the
- * heading (sticky) and two columns of images, the first starting lower.
- * Images 5:4, square corners; tags frosted dark glass in small mono type.
- * One column below 768px (proposed).
+ * Selected work (reference: miscstudio.nl, "Selected work"; proportions from
+ * the reference at 1440 × 900). The section is as tall as the ring's turn
+ * (`--orbit-travel`, set by the script from the number of projects) plus a
+ * screen; its stage holds on screen (sticky) while the ring turns. The
+ * canvas lies over the heading; the top row and the caption over the canvas.
  */
+
+.section {
+  position: relative;
+  height: calc(var(--orbit-travel, 400svh) + 100svh);
+  background: var(--color-bg);
+}
+
+.stage {
+  --orbit-dot: var(--color-accent);
+
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  overflow: clip;
+  outline: none;
+  /* A soft light behind the heading and a faint lift from below, on the page background. */
+  background:
+    radial-gradient(60% 50% at 50% 48%, rgb(255 100 28 / 6%), transparent 70%),
+    radial-gradient(120% 70% at 50% 115%, var(--color-surface) 0%, transparent 60%),
+    var(--color-bg);
+}
+
+.stage:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -8px;
+}
+
+/* ---- Top row: label · counter ---- */
+
+.top {
+  position: absolute;
+  top: calc(var(--site-header-h) + 16px);
+  right: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
+}
+
+.counter {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  transition: opacity 0.45s var(--ease-out-expo);
+}
+
+.counter b {
+  display: inline-block;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-heading);
+  animation: caption-in 0.5s var(--ease-out-expo) both;
+}
+
+/*
+ * ---- The heading: centred in the stage, under the ring ----
+ * Proportions after the reference (117px at 1440, 0.9 line height, −0.05em
+ * tracking, sentence case), set bold in Space Grotesk.
+ */
+
+.heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding-inline: var(--layout-gutter);
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 1rem + 7vw, 9rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-align: center;
+  color: var(--color-text-heading);
+}
+
+.mask {
+  display: block;
+  overflow: clip;
+  /* Room for descenders without letting the line show below its mask. */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Vertical swipes scroll the page; horizontal ones turn the ring. */
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.stage[data-pointing] .canvas {
+  cursor: pointer;
+}
+
+.stage[data-dragging] .canvas {
+  cursor: grabbing;
+}
+
+/* ---- Caption: the screen at the front, and the controls ---- */
+
+.caption {
+  position: absolute;
+  right: 0;
+  bottom: clamp(20px, 4svh, 40px);
+  left: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-inline: auto;
+  pointer-events: none;
+  transition:
+    opacity 0.45s var(--ease-out-expo),
+    translate 0.45s var(--ease-out-expo);
+}
+
+.caption > * {
+  pointer-events: auto;
+}
+
+/* No screen at the front (before the first, after the last): the caption and counter step aside. */
+.section[data-empty] .caption {
+  opacity: 0;
+  translate: 0 0.75rem;
+}
+
+.section[data-empty] .caption > * {
+  pointer-events: none;
+}
+
+.section[data-empty] .counter {
+  opacity: 0;
+}
+
+.now {
+  display: grid;
+  gap: 0.35rem;
+  max-width: min(34rem, 100%);
+}
+
+.now > * {
+  margin: 0;
+  animation: caption-in 0.6s var(--ease-out-expo) both;
+}
+
+.now > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.now > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--color-text-heading);
+}
+
+.tagLine {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.description {
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px rgb(253 253 253 / 16%);
+  color: var(--color-text-heading);
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-out-expo),
+    color 0.2s var(--ease-out-expo),
+    opacity 0.2s var(--ease-out-expo),
+    scale 0.14s var(--ease-out-expo);
+}
+
+.arrow svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arrow:hover:not(:disabled) {
+  background: var(--color-text-heading);
+  color: var(--color-bg);
+}
+
+.arrow:active:not(:disabled) {
+  scale: 0.92;
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.arrow:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.open {
+  margin-left: 0.5rem;
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+/* ---- Phones (proposed): the caption stacks, the controls run across the bottom ---- */
+
+@media (max-width: 767.98px) {
+  .caption {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav {
+    justify-content: space-between;
+  }
+
+  .open {
+    margin-left: auto;
+  }
+
+  .description {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}
+
+/* ================================================================
+ * Without the ring (reduced motion or no WebGL): the heading and a grid
+ * ================================================================ */
+
+.plain {
+  padding-block: clamp(96px, 14svh, 180px);
+}
+
+.plainHead {
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px, 2vw, 28px);
+  margin-bottom: clamp(48px, 7vw, 112px);
+}
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  column-gap: clamp(16px, 1.6vw, 28px);
-}
-
-.lead {
-  position: sticky;
-  top: calc(var(--site-header-h) + 32px);
-}
-
-.column {
-  display: grid;
-  gap: clamp(16px, 1.6vw, 28px);
-  margin: 0;
-  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  gap: clamp(32px, 4vw, 56px) clamp(16px, 2vw, 32px);
+  margin-block: 0;
+  padding-block: 0;
   list-style: none;
 }
 
-.column[data-column='a'] {
-  margin-top: clamp(160px, 28svh, 320px);
-}
-
 .card {
-  position: relative;
-  display: block;
-  overflow: hidden;
+  display: grid;
+  gap: 0.5rem;
   color: inherit;
   text-decoration: none;
-  background: var(--color-ink-900);
 }
 
 .card:focus-visible {
@@ -45,80 +329,31 @@
 
 .media {
   display: block;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--color-surface);
 }
 
-.image {
+.media img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: scale 1.2s var(--ease-out-expo);
 }
 
-.tag {
-  position: absolute;
-  left: 14px;
-  padding: 0.45rem 0.7rem;
-  background: rgb(14 16 21 / 55%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1.2;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-medium);
   color: var(--color-text-heading);
 }
 
-.category {
-  top: 14px;
+.tags {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   color: var(--color-accent);
-}
-
-.name {
-  bottom: 14px;
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .card:hover .image {
-    scale: 1.05;
-  }
-}
-
-@media (max-width: 1023.98px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    row-gap: 40px;
-  }
-
-  .lead {
-    position: static;
-    grid-column: 1 / -1;
-  }
-
-  .column[data-column='a'] {
-    margin-top: 80px;
-  }
-}
-
-/* One column: the columns dissolve so the projects keep their order (`--order`). */
-@media (max-width: 767.98px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 16px;
-  }
-
-  .lead {
-    order: -1;
-    margin-bottom: 16px;
-  }
-
-  .column {
-    display: contents;
-  }
-
-  .column > li {
-    order: var(--order);
-  }
 }

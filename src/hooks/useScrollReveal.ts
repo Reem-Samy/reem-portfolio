@@ -16,8 +16,11 @@ gsap.registerPlugin(ScrollTrigger)
  * Each element reveals as it crosses the lower part of the screen and
  * reverses when scrolling back. Nothing is pinned. With reduced motion every
  * element is simply shown.
+ *
+ * `contentKey`: pass a value that changes when content loaded later (from
+ * Supabase, say) is rendered, so its elements are set up too.
  */
-export function useScrollReveal(ref: RefObject<HTMLElement | null>) {
+export function useScrollReveal(ref: RefObject<HTMLElement | null>, contentKey?: string) {
   useLayoutEffect(() => {
     const root = ref.current
     if (!root) return
@@ -53,5 +56,5 @@ export function useScrollReveal(ref: RefObject<HTMLElement | null>) {
       })
     })
     return () => mm.revert()
-  }, [ref])
+  }, [ref, contentKey])
 }

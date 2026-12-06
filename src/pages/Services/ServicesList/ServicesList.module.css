@@ -1,0 +1,145 @@
+/*
+ * Service rows (reference: duo-studio.co/services): full-width rows of
+ * oversized uppercase titles set right, the bracketed numeral on the left;
+ * here the description sits in the space between. Hover: an accent band
+ * grows from the left edge across the row (0.6s, expo out) and the row's
+ * type turns ink on it.
+ */
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  isolation: isolate;
+}
+
+.band {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-accent);
+  transform-origin: 0 50%;
+  scale: 0 1;
+  transition: scale 0.6s var(--ease-out-expo);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 17rem) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(20px, 2.4vw, 48px);
+  padding-block: clamp(6px, 0.7vw, 12px);
+}
+
+/* Wide enough for the longest numeral ([III]), so every row's description lines up. */
+.marker {
+  min-width: 5.6ch;
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 0.7rem + 0.6vw, 1.25rem);
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+  transition: color 0.35s ease;
+}
+
+.description {
+  margin: 0;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  transition: color 0.35s ease;
+}
+
+.title {
+  grid-column: 3;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 0.9rem + 4.3vw, 5.75rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-align: right;
+  text-transform: uppercase;
+  color: var(--color-text-heading);
+  transition: color 0.35s ease;
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.titleLine {
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row:hover .band {
+    scale: 1 1;
+  }
+
+  .row:hover .marker,
+  .row:hover .description,
+  .row:hover .title {
+    color: var(--color-ink-950);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band {
+    transition-duration: 0.01s;
+  }
+}
+
+/* ---- Tablet and mobile (proposed): the description under the title ---- */
+
+@media (max-width: 1023.98px) {
+  .inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 8px;
+    padding-block: 14px;
+  }
+
+  .title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .description {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    max-width: 28rem;
+    text-align: right;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .marker {
+    min-width: 0;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .title,
+  .description {
+    grid-column: 1;
+  }
+
+  .title {
+    grid-row: 2;
+  }
+
+  .description {
+    grid-row: 3;
+  }
+}

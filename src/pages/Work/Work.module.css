@@ -1,0 +1,20 @@
+/* Work page: the base tone; each section brings its own background. */
+.page {
+  position: relative;
+  overflow-x: clip;
+  background: var(--color-bg);
+}
+
+/* Loading, error and empty states in place of the grid. */
+.status {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+  margin: 0;
+  font-size: var(--font-size-body-md);
+  color: var(--color-text-body);
+}
+
+.status p {
+  margin: 0;
+}

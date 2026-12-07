@@ -58,3 +58,53 @@ export async function fetchResumeUrl(signal?: AbortSignal): Promise<string | nul
   if (error) throw new Error(`Could not load the resume link: ${error.message}`)
   return data?.[0]?.cv_url?.trim() || null
 }
+
+/** A social profile (`public.social_links`), in the order set in Supabase. */
+export interface SocialProfile {
+  platform: string
+  url: string
+}
+
+/** Everything the Contact page shows about reaching Reem; each field is null (or empty) until it's set in Supabase. */
+export interface ContactDetails {
+  email: string | null
+  phone: string | null
+  location: string | null
+  socials: SocialProfile[]
+}
+
+export async function fetchContactDetails(signal?: AbortSignal): Promise<ContactDetails> {
+  const supabase = await getSupabaseClient()
+  let linksQuery = supabase
+    .from('social_links')
+    .select('platform, url')
+    .order('sort_order', { ascending: true })
+  let profileQuery = supabase
+    .from('site_profile')
+    .select('email, phone, location')
+    .order('id', { ascending: true })
+    .limit(1)
+  if (signal) {
+    linksQuery = linksQuery.abortSignal(signal)
+    profileQuery = profileQuery.abortSignal(signal)
+  }
+
+  const [links, profile] = await Promise.all([
+    linksQuery.returns<SocialLinkRow[]>(),
+    profileQuery.returns<{ email: string | null; phone: string | null; location: string | null }[]>(),
+  ])
+  if (links.error) throw new Error(`Could not load the social links: ${links.error.message}`)
+  if (profile.error) throw new Error(`Could not load the profile: ${profile.error.message}`)
+
+  const row = profile.data?.[0]
+  return {
+    email: row?.email?.trim() || null,
+    phone: row?.phone?.trim() || null,
+    location: row?.location?.trim() || null,
+    socials: (links.data ?? []).flatMap((link) => {
+      const platform = link.platform?.trim()
+      const url = link.url?.trim()
+      return platform && url ? [{ platform, url }] : []
+    }),
+  }
+}

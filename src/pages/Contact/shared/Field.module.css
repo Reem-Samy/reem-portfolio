@@ -1,0 +1,153 @@
+/*
+ * Contact form fields (reference: laboiteaslides.fr/contact): a small label
+ * above a soft, frosted control with rounded corners; no box around the
+ * form itself. On the dark page the control is a faint light film; hover
+ * lifts it a touch, focus rings it in orange and lights the label, a filled
+ * field keeps a white label, and an invalid one rings in the error red with
+ * its message below.
+ */
+
+.field {
+  --field-error: #ff6b61; /* validation red (proposed; the design system has no error colour) */
+
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  line-height: 1.25;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  transition: color 0.3s var(--ease-out-expo);
+}
+
+.required {
+  color: var(--color-accent);
+}
+
+.optional {
+  font-size: 0.85em;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: rgb(174 179 194 / 60%);
+}
+
+.field[data-filled] .label {
+  color: var(--color-text-heading);
+}
+
+.field:focus-within .label {
+  color: var(--color-accent);
+}
+
+.field[data-invalid] .label {
+  color: var(--field-error);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  margin: 0;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: rgb(253 253 253 / 5%);
+  box-shadow: inset 0 0 0 1px rgb(253 253 253 / 7%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  color: var(--color-text-heading);
+  outline: none;
+  transition:
+    background-color 0.3s var(--ease-out-expo),
+    box-shadow 0.3s var(--ease-out-expo);
+}
+
+.control::placeholder {
+  color: rgb(253 253 253 / 34%);
+  opacity: 1;
+}
+
+.control:hover {
+  background: rgb(253 253 253 / 7.5%);
+}
+
+.control:focus,
+.control:focus-within,
+.control[aria-expanded='true'] {
+  background: rgb(253 253 253 / 8%);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.field[data-invalid] .control {
+  box-shadow: inset 0 0 0 1px var(--field-error);
+}
+
+textarea.control {
+  display: block;
+  min-height: 15rem;
+  padding-block: 1.25rem;
+  resize: vertical;
+}
+
+/* Below the control: a hint on the left, the error (or a counter) under it. */
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.meta:empty {
+  display: none;
+}
+
+.error {
+  margin: 0;
+  color: var(--field-error);
+  animation: message-in 0.35s var(--ease-out-expo) both;
+}
+
+.hint {
+  margin: 0;
+}
+
+.counter {
+  margin: 0 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@keyframes message-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.35rem;
+  }
+}
+
+/* Phones: 16px text, so iOS doesn't zoom into a focused field. */
+@media (max-width: 767.98px) {
+  .control {
+    min-height: 56px;
+    font-size: 16px;
+  }
+}

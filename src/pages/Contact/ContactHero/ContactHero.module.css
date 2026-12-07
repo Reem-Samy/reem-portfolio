@@ -1,0 +1,48 @@
+/*
+ * Contact hero (reference: laboiteaslides.fr/contact, 144px heading at
+ * 1440): the label under the site header, the heading left-aligned in bold
+ * uppercase Space Grotesk, and a short line of text below.
+ */
+
+.hero {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: clamp(20px, 2.4vw, 36px);
+  padding-top: calc(var(--site-header-h) + clamp(40px, 7svh, 96px));
+  padding-bottom: clamp(48px, 6vw, 104px);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 0.9rem + 7vw, 9rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--color-text-heading);
+}
+
+.mask {
+  display: block;
+  overflow: clip;
+  /* Room for descenders and the apostrophe, without the line showing below its mask. */
+  padding-block: 0.06em 0.04em;
+  margin-block: -0.06em -0.04em;
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.text {
+  max-width: 32rem;
+  margin: 0;
+  font-size: var(--font-size-body-lg);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}

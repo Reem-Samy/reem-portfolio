@@ -1,0 +1,113 @@
+/*
+ * SEND MESSAGE: an arrow block and the label in one square-cut orange
+ * button (the site's button: Space Grotesk, bold, uppercase, open
+ * tracking). The white fill is an oversized rounded shape behind the
+ * content, so its leading edge is curved as it pours in (positioned by
+ * the script).
+ */
+
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 60px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.3s var(--ease-out-expo);
+}
+
+.fill {
+  position: absolute;
+  top: -60%;
+  left: -15%;
+  z-index: -1;
+  width: 130%;
+  height: 220%;
+  border-radius: 50%;
+  background: var(--color-text-heading);
+  transform: translateY(100%);
+  pointer-events: none;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  border-right: 1px solid rgb(14 16 21 / 22%);
+}
+
+.icon svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: square;
+  transition: translate 0.45s var(--ease-out-expo);
+}
+
+.button:hover:not(:disabled) .icon svg {
+  translate: 0.2rem 0;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  padding-inline: 1.6rem 1.8rem;
+  white-space: nowrap;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.button:active:not(:disabled) {
+  translate: 0 1px;
+}
+
+.button:disabled {
+  cursor: default;
+}
+
+.button[data-state='submitting'] {
+  cursor: progress;
+}
+
+.button[data-state='success'] {
+  background: var(--color-text-heading);
+}
+
+/* Sending: a dot running round a faint ring. */
+.spinner {
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid rgb(14 16 21 / 25%);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

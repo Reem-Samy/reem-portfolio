@@ -1,0 +1,61 @@
+/*
+ * Contact page (reference: laboiteaslides.fr/contact). The page is
+ * transparent over the silk backdrop (fixed, inside the page's stacking
+ * context, so the footer still covers it). The form takes 8 of 12 columns,
+ * the card the last 4 and stays in view while the form scrolls by. One
+ * column below 1024px (proposed), the card after the form.
+ */
+
+.page {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+  background: var(--color-bg);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(40px, 4vw, 64px) clamp(16px, 2vw, 32px);
+  align-items: start;
+}
+
+.formColumn {
+  grid-column: 1 / span 8;
+  min-width: 0;
+}
+
+.aside {
+  position: sticky;
+  top: calc(var(--site-header-h) + 24px);
+  grid-column: 9 / -1;
+  min-width: 0;
+}
+
+/*
+ * The scroll wipe: a mask twice the element's height (plus the soft edge),
+ * clear in its lower half and solid in its upper half, slid from the bottom
+ * (hidden) to the top (shown) as `--wipe` goes from 100% to 0%.
+ */
+.page [data-wiping]:not(:focus-within) {
+  mask-image: linear-gradient(0deg, transparent calc(50% - 100px), #000 calc(50% + 100px));
+  mask-size: 100% calc(200% + 200px);
+  mask-repeat: no-repeat;
+  mask-position: 0 var(--wipe, 0%);
+}
+
+@media (max-width: 1023.98px) {
+  .formColumn,
+  .aside {
+    grid-column: 1 / -1;
+  }
+
+  .aside {
+    position: static;
+  }
+}

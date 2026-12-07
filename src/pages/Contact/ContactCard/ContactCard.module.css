@@ -1,0 +1,174 @@
+/*
+ * The card beside the form (reference: laboiteaslides.fr/contact, its info
+ * card, there in the agency's purple): brand orange with ink text, rounded
+ * corners, the profiles as rows with an arrow that turns and lifts on hover.
+ */
+
+.card {
+  display: grid;
+  gap: clamp(28px, 2.6vw, 40px);
+  padding: clamp(24px, 2.4vw, 40px);
+  border-radius: var(--radius-card);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.head {
+  display: grid;
+  gap: 14px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.text {
+  margin: 0;
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.55;
+}
+
+/* ---- Email, phone, location (each only when set) ---- */
+
+.direct {
+  display: grid;
+  margin: 0;
+}
+
+.directRow {
+  display: grid;
+  gap: 4px;
+  padding-block: 14px;
+  border-top: 1px solid rgb(14 16 21 / 22%);
+}
+
+.directRow dt {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.directRow dd {
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.directRow a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+/* ---- Profiles ---- */
+
+.socials {
+  display: grid;
+  gap: 10px;
+}
+
+.loading {
+  margin: 0;
+  font-size: var(--font-size-body-sm);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+  border-top: 1px solid rgb(14 16 21 / 22%);
+  font-family: var(--font-display);
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-medium);
+  color: inherit;
+  text-decoration: none;
+}
+
+.list li:last-child .link {
+  border-bottom: 1px solid rgb(14 16 21 / 22%);
+}
+
+.linkText {
+  transition: translate 0.45s var(--ease-out-expo);
+}
+
+.linkIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(14 16 21 / 35%);
+  transition:
+    background-color 0.35s var(--ease-out-expo),
+    color 0.35s var(--ease-out-expo),
+    rotate 0.45s var(--ease-out-expo);
+}
+
+.linkIcon svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: square;
+}
+
+.link:hover .linkText,
+.link:focus-visible .linkText {
+  translate: 0.5rem 0;
+}
+
+.link:hover .linkIcon,
+.link:focus-visible .linkIcon {
+  background: var(--color-bg);
+  color: var(--color-text-heading);
+  rotate: 45deg;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-bg);
+  outline-offset: 4px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linkText,
+  .linkIcon {
+    transition: none;
+  }
+}

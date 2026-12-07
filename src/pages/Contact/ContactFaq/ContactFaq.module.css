@@ -1,0 +1,220 @@
+/*
+ * Contact FAQ (reference: laboiteaslides.fr/contact): the label and a large
+ * centred heading, then the questions as full-width rows divided by
+ * hairlines, each with a plus that turns into a minus as its answer opens.
+ */
+
+.faq {
+  display: grid;
+  gap: clamp(40px, 5vw, 80px);
+  padding-block: clamp(96px, 12vw, 200px);
+}
+
+.head {
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px, 2vw, 28px);
+  text-align: center;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--color-text-heading);
+}
+
+.mask {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.word {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+/* ---- The questions ---- */
+
+.list {
+  width: min(100%, 72rem);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  border-top: 1px solid var(--color-hairline);
+}
+
+.item:last-child {
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.question {
+  margin: 0;
+}
+
+.toggle {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(14px, 2vw, 32px);
+  width: 100%;
+  padding: clamp(22px, 2.4vw, 34px) 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--color-text-heading);
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-text-muted);
+  transition: color 0.35s var(--ease-out-expo);
+}
+
+.questionText {
+  font-family: var(--font-display);
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  transition:
+    color 0.35s var(--ease-out-expo),
+    translate 0.5s var(--ease-out-expo);
+}
+
+/* A plus drawn with two bars; the upright one folds flat as the answer opens. */
+.icon {
+  position: relative;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(253 253 253 / 18%);
+  transition:
+    background-color 0.35s var(--ease-out-expo),
+    box-shadow 0.35s var(--ease-out-expo),
+    rotate 0.5s var(--ease-out-expo);
+}
+
+.icon::before,
+.icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.875rem;
+  height: 1.5px;
+  margin: -0.75px 0 0 -0.4375rem;
+  background: currentColor;
+  transition: rotate 0.5s var(--ease-out-expo);
+}
+
+.icon::after {
+  rotate: 90deg;
+}
+
+.toggle:hover .questionText {
+  translate: 0.5rem 0;
+}
+
+.toggle:hover .number,
+.item[data-open] .number {
+  color: var(--color-accent);
+}
+
+.toggle:hover .icon {
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.item[data-open] .icon {
+  background: var(--color-accent);
+  box-shadow: none;
+  color: var(--color-on-accent);
+  rotate: 180deg;
+}
+
+.item[data-open] .icon::after {
+  rotate: 0deg;
+}
+
+/* ---- The answer: its row opens from nothing to its height ---- */
+
+.answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease-out-expo);
+}
+
+.item[data-open] .answer {
+  grid-template-rows: 1fr;
+}
+
+.answerInner {
+  display: grid;
+  gap: 0.9em;
+  min-height: 0;
+  overflow: hidden;
+  /* Lines up with the question, after the number. */
+  padding-left: calc(var(--font-size-label) * 2.4 + clamp(14px, 2vw, 32px));
+  padding-right: calc(2.75rem + clamp(14px, 2vw, 32px));
+  opacity: 0;
+  translate: 0 -0.5rem;
+  transition:
+    opacity 0.4s var(--ease-out-expo),
+    translate 0.6s var(--ease-out-expo);
+}
+
+.item[data-open] .answerInner {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0.08s;
+}
+
+.answerInner p {
+  max-width: 48rem;
+  margin: 0;
+  font-size: var(--font-size-body-md);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.answerInner p:last-child {
+  padding-bottom: clamp(22px, 2.4vw, 34px);
+}
+
+/* Phones (proposed): the answer runs the full width. */
+@media (max-width: 767.98px) {
+  .answerInner {
+    padding-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer,
+  .answerInner,
+  .icon,
+  .icon::before,
+  .icon::after,
+  .questionText {
+    transition: none;
+  }
+}

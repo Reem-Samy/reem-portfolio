@@ -1,0 +1,20 @@
+/* Fixed behind the page; fades in once the first frame is drawn. */
+.canvas {
+  --silk-base: #0e1015; /* --color-bg */
+  --silk-sheen: #2a2e38; /* between --color-ink-850 and --color-ink-800 */
+  --silk-glow: #ff641c; /* --color-accent */
+
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+.canvas[data-ready] {
+  opacity: 1;
+}

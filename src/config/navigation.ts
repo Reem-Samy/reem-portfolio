@@ -6,6 +6,7 @@ export const ROUTES = {
   about: '/about',
   services: '/services',
   contact: '/contact',
+  notFound: '/404',
 } as const
 
 /** Main navigation items (Figma "Home S4" navigation bar), in order. */

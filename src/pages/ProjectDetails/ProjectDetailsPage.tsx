@@ -1,16 +1,17 @@
 import { useCallback } from 'react'
 import { useParams } from 'react-router'
 import { Button } from '../../components/Button/Button'
-import { ROUTES } from '../../config/navigation'
 import { useAsyncData } from '../../hooks/useAsyncData'
 import { fetchProjectBySlug } from '../../services/projects'
+import { NotFoundPage } from '../NotFound/NotFound'
 import { PagePlaceholder } from '../PagePlaceholder/PagePlaceholder'
 import styles from './ProjectDetailsPage.module.css'
 
 /**
  * Project details route (`/projects/:slug`): one template for every project.
  * Looks the project up in Supabase by its slug and handles loading, error,
- * and not-found states. The page's visual design arrives later; for now it
+ * and not-found states (a slug that doesn't exist shows the 404 page; a
+ * failed lookup offers to try again). The page's visual design arrives later; for now it
  * shows the project's name and type from the database.
  */
 export function ProjectDetailsPage() {
@@ -39,15 +40,8 @@ export function ProjectDetailsPage() {
     )
   }
 
-  if (!project.data) {
-    return (
-      <PagePlaceholder title="Project not found">
-        <Button to={ROUTES.projects} variant="outline">
-          See all projects
-        </Button>
-      </PagePlaceholder>
-    )
-  }
+  // Supabase answered and there's no such project: the 404 page.
+  if (!project.data) return <NotFoundPage />
 
   return (
     <PagePlaceholder title={project.data.title}>

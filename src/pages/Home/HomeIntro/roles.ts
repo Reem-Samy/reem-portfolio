@@ -1,4 +1,3 @@
-/** A point in the 1728 × 1117 Figma frame ("Home S2"). */
 type DesignPoint = readonly [x: number, y: number];
 
 export interface RoleGroupData {
@@ -6,7 +5,6 @@ export interface RoleGroupData {
   title: string;
   accent: string;
   skills: readonly string[];
-  /** Desktop placement of each part, from the Figma frame. */
   layout: {
     number: DesignPoint;
     heading: DesignPoint;
@@ -15,7 +13,6 @@ export interface RoleGroupData {
   };
 }
 
-/** The four professional role groups, in reveal order. */
 export const ROLE_GROUPS: readonly RoleGroupData[] = [
   {
     number: "01",

@@ -1,19 +1,11 @@
-/**
- * Contact FAQ content, written from Reem's real services (`public.services`)
- * and her workflow (see ServicesWorkflow/workflowSteps.ts). It deliberately
- * makes no promises the workflow doesn't: no fixed prices, guaranteed
- * timelines, revision limits or support terms.
- */
 export interface FaqItem {
   question: string
   answer: string[]
 }
 
-/** "A, B, C and D" */
 const listOf = (items: string[]) =>
   items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : (items[0] ?? '')
 
-/** The questions; the first answer names the services once they've loaded. */
 export function faqItems(services: string[]): FaqItem[] {
   return [
     {

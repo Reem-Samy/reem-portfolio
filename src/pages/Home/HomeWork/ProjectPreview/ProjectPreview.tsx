@@ -6,7 +6,6 @@ import type { ProjectSummary } from '../../../../services/projects'
 import styles from './ProjectPreview.module.css'
 
 export interface PreviewOrigin {
-  /** The clicked cover's box, relative to the preview area. */
   left: number
   top: number
   width: number
@@ -16,25 +15,13 @@ export interface PreviewOrigin {
 interface ProjectPreviewProps {
   project: ProjectSummary
   origin: PreviewOrigin
-  /** Called after the close animation; returns where the cover is now (to animate back to). */
   onClose: () => void
   getReturnOrigin: () => PreviewOrigin | null
 }
 
-/** Space reserved under the image for the name and type. */
 const CAPTION_SPACE = 76
 const MARGIN = 12
 
-/**
- * First step of opening a project (React Bits Circular Gallery "open"
- * interaction): the clicked portrait cover expands into the project's
- * landscape preview, centred in the gallery, with its name and type beneath.
- * The image keeps its own proportions; during the expansion it is cropped
- * like the portrait card and widens into the full landscape frame.
- *
- * Second step: clicking the preview opens the project page. Escape, a click
- * outside, or the close button collapse it back into the gallery.
- */
 export function ProjectPreview({ project, origin, onClose, getReturnOrigin }: ProjectPreviewProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const frameRef = useRef<HTMLAnchorElement>(null)
@@ -43,7 +30,6 @@ export function ProjectPreview({ project, origin, onClose, getReturnOrigin }: Pr
   const [aspect, setAspect] = useState<number | null>(null)
   const imageUrl = project.previewUrl ?? project.coverUrl
 
-  // Know the image's real proportions before expanding.
   useEffect(() => {
     if (!imageUrl) return
     let alive = true
@@ -56,7 +42,6 @@ export function ProjectPreview({ project, origin, onClose, getReturnOrigin }: Pr
     }
   }, [imageUrl])
 
-  // Expand from the clicked cover to the centred landscape frame.
   useLayoutEffect(() => {
     const root = rootRef.current
     const frame = frameRef.current
@@ -95,7 +80,6 @@ export function ProjectPreview({ project, origin, onClose, getReturnOrigin }: Pr
     gsap.to(frame, { ...back, duration: reduce ? 0 : 0.55, ease: 'power3.inOut', onComplete: onClose })
   }
 
-  // Escape closes the preview.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
@@ -114,7 +98,6 @@ export function ProjectPreview({ project, origin, onClose, getReturnOrigin }: Pr
       aria-modal="false"
       aria-label={`${project.title} preview`}
     >
-      {/* A click anywhere outside the image closes the preview. */}
       <button type="button" className={styles.backdrop} tabIndex={-1} aria-hidden="true" onClick={close} />
 
       <Link

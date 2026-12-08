@@ -1,11 +1,3 @@
-/*
- * Holo Mosaic — React Bits (https://reactbits.dev/backgrounds/holo-mosaic),
- * MIT + Commons Clause, see THIRD_PARTY_NOTICES.md.
- *
- * The official component. Adaptations, kept minimal: CSS Module class names
- * and the settings ref synced in an effect.
- */
-
 import { useEffect, useRef, useState, type HTMLAttributes } from 'react';
 
 import styles from './HoloMosaic.module.css';
@@ -514,7 +506,6 @@ const HoloMosaic = ({
   };
   const settingsRef = useRef(settings);
 
-  // Adaptation: keep the latest settings in an effect (refs must not be written during render), then wake.
   useEffect(() => {
     settingsRef.current = settings;
     wakeRef.current?.();

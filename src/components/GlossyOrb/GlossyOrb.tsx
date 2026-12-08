@@ -5,58 +5,32 @@ import styles from './GlossyOrb.module.css'
 import { buildOrbEnvironment, createOrbShellMaterials } from './material'
 
 export interface GlossyOrbHandle {
-  /** Smoothly returns the orb to its starting orientation and zoom. */
   resetView: () => void
-  /**
-   * Hands the orb's rotation to the caller (for example a scroll timeline): the
-   * orb faces `radians` around its vertical axis, and its reflections turn with it.
-   */
   setSpin: (radians: number) => void
 }
 
 export interface GlossyOrbProps {
-  /** Slow spin around the vertical axis (paused while dragging). Default true. */
   autoRotate?: boolean
-  /** Spin speed in radians per second. Default 0.32. */
   rotationSpeed?: number
-  /** Gentle floating bob and sway. Default true. */
   float?: boolean
-  /** Drag (or arrow keys) to rotate and wheel, pinch or +/- to zoom. Default true. */
   interactive?: boolean
-  /** Purely decorative: hidden from assistive technology. */
   decorative?: boolean
-  /** Accessible description of the object. */
   label?: string
   className?: string
-  /** Called if WebGL isn't available, so the parent can show a fallback. */
   onUnavailable?: () => void
   ref?: Ref<GlossyOrbHandle>
 }
 
 const FOV = 30
-/** Camera distance at zoom 1 (the orb's radius is 1). */
 const BASE_DISTANCE = 4.6
 const ZOOM_RANGE: [number, number] = [0.55, 1.9]
 const DRAG_SPEED = 0.0065
-/** Inertia decay per second after a drag is released. */
 const INERTIA_DECAY = 3.2
 const KEY_STEP = 0.18
 const RESET_SECONDS = 0.9
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
 
-/**
- * Interactive glass orb rendered with Three.js: a smooth sphere
- * (`geometry.ts`) drawn as a thin, clear glass bubble whose physically based
- * reflections come from an orange-and-slate studio environment (`material.ts`).
- *
- * A perfect sphere looks the same from every angle, so the studio turns with
- * the orb: dragging and the automatic spin carry the orange and slate
- * reflections around the surface, which is what makes the rotation visible.
- * The canvas is transparent: place it over any background. Rendering pauses
- * while the component is off screen or the tab is hidden; reduced-motion
- * users get no automatic spin or float.
- */
 export function GlossyOrb({
   autoRotate = true,
   rotationSpeed = 0.32,
@@ -71,7 +45,6 @@ export function GlossyOrb({
   const containerRef = useRef<HTMLDivElement>(null)
   const optionsRef = useRef({ autoRotate, rotationSpeed, float })
   const resetRef = useRef<() => void>(() => {})
-  /** Spin set by the caller through `setSpin` (null until the caller takes over). */
   const externalSpinRef = useRef<number | null>(null)
   const onUnavailableRef = useRef(onUnavailable)
 
@@ -118,7 +91,6 @@ export function GlossyOrb({
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    // ---- Scene ----
     const scene = new THREE.Scene()
     const environment = buildOrbEnvironment(renderer)
     scene.environment = environment.texture
@@ -126,24 +98,21 @@ export function GlossyOrb({
     camera.position.set(0, 0, BASE_DISTANCE)
 
     const geometry = createOrbGeometry()
-    // The bubble's two walls: the far one is drawn first and reflects through the near one.
     const materials = createOrbShellMaterials()
     const farWall = new THREE.Mesh(geometry, materials.back)
     const nearWall = new THREE.Mesh(geometry, materials.front)
     farWall.renderOrder = 0
     nearWall.renderOrder = 1
     nearWall.name = 'GlossyOrb'
-    // Turntable (user + auto rotation) inside a floating holder.
     const turntable = new THREE.Group()
     const holder = new THREE.Group()
     turntable.add(farWall, nearWall)
     holder.add(turntable)
     scene.add(holder)
 
-    // ---- Interaction state ----
     let zoom = 1
     let targetZoom = 1
-    const velocity = { x: 0, y: 0 } // radians per second, around the screen axes
+    const velocity = { x: 0, y: 0 }
     const pointers = new Map<number, { x: number; y: number }>()
     let pinchDistance = 0
     let dragging = false
@@ -152,7 +121,6 @@ export function GlossyOrb({
     const yAxis = new THREE.Vector3(0, 1, 0)
     const xAxis = new THREE.Vector3(1, 0, 0)
     const turn = new THREE.Quaternion()
-    /** Rotates the orb around the screen's axes (a trackball: every angle is reachable). */
     const rotateBy = (aroundY: number, aroundX: number) => {
       turn.setFromAxisAngle(yAxis, aroundY)
       turntable.quaternion.premultiply(turn)
@@ -200,7 +168,6 @@ export function GlossyOrb({
       const now = performance.now()
       const dt = Math.max(0.008, (now - lastMove) / 1000)
       lastMove = now
-      // Smoothed release velocity for inertia.
       velocity.x = THREE.MathUtils.lerp(velocity.x, dx / dt, 0.5)
       velocity.y = THREE.MathUtils.lerp(velocity.y, dy / dt, 0.5)
     }
@@ -209,7 +176,6 @@ export function GlossyOrb({
       if (pointers.size < 2) pinchDistance = 0
       if (pointers.size === 0) {
         dragging = false
-        // A pause before release means no fling.
         if (performance.now() - lastMove > 90) {
           velocity.x = 0
           velocity.y = 0
@@ -247,14 +213,12 @@ export function GlossyOrb({
       container.addEventListener('keydown', onKeyDown)
     }
 
-    // ---- Size ----
     const resize = () => {
       const width = Math.max(1, container.clientWidth)
       const height = Math.max(1, container.clientHeight)
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
       renderer.setSize(width, height, false)
       camera.aspect = width / height
-      // Keep the whole object in frame on narrow (portrait) containers too.
       camera.userData.fit = Math.max(1, 1 / camera.aspect)
       camera.updateProjectionMatrix()
     }
@@ -262,7 +226,6 @@ export function GlossyOrb({
     resizeObserver.observe(container)
     resize()
 
-    // ---- Loop (runs only while visible) ----
     let frame = 0
     let last = performance.now()
     let elapsed = 0
@@ -276,7 +239,6 @@ export function GlossyOrb({
 
       const externalSpin = externalSpinRef.current
       if (externalSpin !== null) {
-        // The caller (a scroll timeline) drives the rotation directly.
         turntable.quaternion.setFromAxisAngle(yAxis, externalSpin)
       } else if (reset) {
         const t = Math.min(1, (now - reset.start) / (RESET_SECONDS * 1000))
@@ -285,7 +247,6 @@ export function GlossyOrb({
         targetZoom = 1
         if (t >= 1) reset = null
       } else if (!dragging) {
-        // Inertia from the last drag, then the slow automatic spin.
         const decay = Math.exp(-INERTIA_DECAY * dt)
         velocity.x *= decay
         velocity.y *= decay
@@ -304,7 +265,6 @@ export function GlossyOrb({
         holder.position.y = THREE.MathUtils.damp(holder.position.y, 0, 4, dt)
       }
 
-      // Turn the studio with the orb (Three samples reflections through the inverse of this rotation).
       scene.environmentRotation.setFromQuaternion(turntable.quaternion)
 
       renderer.render(scene, camera)

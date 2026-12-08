@@ -1,13 +1,3 @@
-/*
- * More projects (reference: weflash.studio/projekte `.section_more.is-paper`):
- * a light panel that rises over the held grid, with ruled rows on a
- * 12-column grid, 28px of padding above and below each — a 40px bold name
- * (columns 1–6), the description (6–10) and the tags with an arrow (10–12),
- * 14px. In the site palette: the paper white warmed slightly, ink text, the
- * brand orange for accents.
- */
-
-/* Above the held grid; holds the pinned panel and its spacer. */
 .holder {
   position: relative;
   z-index: 2;
@@ -27,10 +17,6 @@
   transform-origin: 0 0;
 }
 
-/*
- * Torn top edge (reference: the paper panel's ragged edge): a strip of the
- * paper above the panel, cut into uneven steps rising slightly to the right.
- */
 .section::before {
   position: absolute;
   bottom: calc(100% - 1px);
@@ -108,8 +94,6 @@
   line-height: 1.6;
   color: var(--ink-soft);
 }
-
-/* ---- Rows --------------------------------------------------------------- */
 
 .listArea {
   position: relative;
@@ -212,13 +196,6 @@
   }
 }
 
-/* ---- Hover preview (fine pointers) -------------------------------------- */
-
-/*
- * The hovered project's cover as a screen, over the middle of the list
- * (reference: 47–69% across); it follows the pointer up and down (`y`, set
- * by script) and scales in when a row with an image is hovered.
- */
 .preview {
   position: absolute;
   top: 0;
@@ -276,8 +253,6 @@
   }
 }
 
-/* ---- Tablet (proposed) --------------------------------------------------- */
-
 @media (max-width: 1179.98px) {
   .titles {
     grid-column: 1 / span 7;
@@ -302,8 +277,6 @@
     grid-row: 1;
   }
 }
-
-/* ---- Mobile (proposed) --------------------------------------------------- */
 
 @media (max-width: 767.98px) {
   .head {

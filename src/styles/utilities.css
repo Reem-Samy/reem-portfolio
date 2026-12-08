@@ -1,20 +1,12 @@
-/*
- * Shared utilities for patterns that repeat across the site.
- * Component-specific styling belongs in each component's CSS Module.
- */
-
-/* Centred content column: 1560px max width with the design's 84px side margins. */
 .container {
   width: min(100% - 2 * var(--layout-gutter), var(--layout-content-max));
   margin-inline: auto;
 }
 
-/* Accent words in headings ("WORK", "TOGETHER."): flat brand orange, as in the reference. */
 .text-accent {
   color: var(--color-accent);
 }
 
-/* Solid text colours */
 .text-heading {
   color: var(--color-text-heading);
 }
@@ -27,16 +19,6 @@
   color: var(--color-text-muted);
 }
 
-/*
- * Marker highlight (reference: weflash.studio footer and project links).
- * On hover or keyboard focus a slightly tilted, rough-cornered block of
- * "ink" sweeps in behind the label from the left, and the label's colour
- * flips to the ink's contrast colour in the same sweep (a two-colour
- * background-clip: text gradient sliding with the block). The ink is the
- * brand orange; the label turns the page's dark ink.
- *
- * Use: `<a class="marker"><span class="marker__label">Text</span></a>`.
- */
 .marker {
   --marker-ink: var(--color-accent);
   --marker-on: var(--color-on-accent);
@@ -54,7 +36,6 @@
   inset: -0.28em -0.42em;
   z-index: -1;
   background: var(--marker-ink);
-  /* Rough, hand-cut corners. */
   clip-path: polygon(0% 6%, 0% 6%, 0% 97%, 0% 97%);
   rotate: -1.6deg;
   transition: clip-path 0.42s var(--ease-out-expo);
@@ -63,7 +44,6 @@
 
 .marker__label {
   position: relative;
-  /* The glyphs show the background; `color` stays inherited so currentcolor is the link's own colour. */
   -webkit-text-fill-color: transparent;
   background-image: linear-gradient(90deg, var(--marker-on) 50%, currentcolor 50%);
   background-size: 200% 100%;
@@ -85,12 +65,10 @@
   background-position: 0 0;
 }
 
-/* The highlight itself is the focus indicator; the outline is kept as a fallback ring. */
 .marker:focus-visible {
   outline-offset: 0.45em;
 }
 
-/* Mono label above headings ("SELECTED WORK", "ABOUT ME"). */
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--font-size-label);
@@ -101,7 +79,6 @@
   color: var(--color-text-muted);
 }
 
-/* Visually hidden but available to screen readers. */
 .visually-hidden {
   position: absolute;
   width: 1px;

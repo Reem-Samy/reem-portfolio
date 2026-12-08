@@ -1,8 +1,3 @@
-/*
- * Section label: the mono eyebrow (12px Space Mono, uppercase, open
- * tracking) in the muted text colour, after a small orange square.
- * Lengths are in `em`, so a larger font scales the square with it.
- */
 .label {
   composes: type-eyebrow from global;
 

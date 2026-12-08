@@ -3,12 +3,9 @@ import { useEffect, useRef } from 'react'
 import styles from './ContactBackdrop.module.css'
 import { SILK_FRAGMENT, SILK_VERTEX } from './silkShader'
 
-/** Drawing size as a share of the screen (the folds are soft, so a smaller buffer looks the same). */
 const RESOLUTION = 0.5
-/** Speed of the drift (shader time units per second). */
 const SPEED = 0.06
 
-/** `#rrggbb` → [r, g, b] in 0–1. */
 const rgb = (hex: string): [number, number, number] => {
   const value = parseInt(hex.replace('#', ''), 16)
   return [((value >> 16) & 255) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255]
@@ -23,12 +20,6 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string) {
   return shader
 }
 
-/**
- * The Contact page's fixed backdrop: slowly drifting folds of dark silk
- * (see silkShader.ts) behind the whole page. It draws only while the tab
- * is visible; with reduced motion it draws one still frame. Without WebGL 2
- * the page keeps its plain background.
- */
 export function ContactBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -49,7 +40,6 @@ export function ContactBackdrop() {
       return
     }
     gl.useProgram(program)
-    // One triangle covering the screen.
     const buffer = gl.createBuffer()
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)

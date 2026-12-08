@@ -5,7 +5,6 @@ import { ServicesHeading } from '../shared/ServicesHeading'
 import typeStyles from '../shared/Type.module.css'
 import styles from './ServicesList.module.css'
 
-/** Roman numerals for the row markers (the reference numbers its services [I]–[IV]). */
 const toRoman = (value: number) => {
   const numerals: [number, string][] = [
     [10, 'X'],
@@ -27,17 +26,9 @@ const toRoman = (value: number) => {
 
 interface ServicesListProps {
   services: Service[]
-  /** Shown in place of the rows while they load or if they fail. */
   status?: ReactNode
 }
 
-/**
- * What I offer (reference: duo-studio.co/services service index): the
- * services as oversized right-aligned rows, each marked [I]–[IV], with its
- * description beside the marker. Hover (fine pointers): a band of the accent
- * colour sweeps in from the left behind the row and the row's type turns
- * dark on it. The rows rise in with the scroll (useScrollReveal).
- */
 export function ServicesList({ services, status }: ServicesListProps) {
   return (
     <section className={typeStyles.section} aria-labelledby="services-offer-title">

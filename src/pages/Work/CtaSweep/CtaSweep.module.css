@@ -1,20 +1,8 @@
-/*
- * Work page outro: holds the closing section above the sections before it
- * (z-index) and, with motion allowed, pulls it up by one screen so it can
- * sweep in sideways over the held section (see CtaSweep.tsx).
- */
-
 .holder {
   position: relative;
   z-index: 3;
 }
 
-/*
- * Pulled up, the holder overlaps the end of the section before it: only the
- * panel itself takes the pointer (the holder, the pin and the spacer GSAP
- * adds around it inherit none), so that section's links stay usable while
- * the panel waits off screen. The panel turns about its left edge as it lands.
- */
 .holder,
 .pin {
   pointer-events: none;

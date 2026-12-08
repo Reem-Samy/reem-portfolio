@@ -1,11 +1,9 @@
-/* Work page: the base tone; each section brings its own background. */
 .page {
   position: relative;
   overflow-x: clip;
   background: var(--color-bg);
 }
 
-/* Loading, error and empty states in place of the grid. */
 .status {
   display: grid;
   justify-items: start;

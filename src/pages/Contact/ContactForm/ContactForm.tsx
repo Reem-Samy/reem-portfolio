@@ -8,9 +8,7 @@ import { SubmitButton, type SubmitState } from '../SubmitButton/SubmitButton'
 import { UploadField } from '../UploadField/UploadField'
 import styles from './ContactForm.module.css'
 
-/** The visitor's own timeline (their wish, not a commitment). */
 const TIMELINES = ['As soon as possible', 'Within a month', '1–3 months', '3–6 months', 'Flexible / not sure yet']
-/** Offered after Reem's services, for anything that doesn't fit them. */
 const OTHER_SERVICE = 'Something else'
 const MESSAGE_MIN = 20
 
@@ -19,13 +17,11 @@ type FieldName = TextFieldName | 'service' | 'timeline'
 type Values = Record<FieldName, string>
 
 const EMPTY: Values = { name: '', email: '', company: '', phone: '', service: '', budget: '', timeline: '', message: '' }
-/** Field order, for moving focus to the first problem. */
 const ORDER: FieldName[] = ['name', 'email', 'company', 'phone', 'service', 'budget', 'timeline', 'message']
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const PHONE = /^\+?[\d\s().-]{6,20}$/
 
-/** The problem with a field's value, or null. */
 function validate(name: FieldName, raw: string): string | null {
   const value = raw.trim()
   switch (name) {
@@ -57,25 +53,9 @@ function validate(name: FieldName, raw: string): string | null {
 }
 
 interface ContactFormProps {
-  /** Reem's services (from Supabase); null while they load, empty if they couldn't be loaded. */
   services: string[] | null
 }
 
-/**
- * The Contact form (reference: laboiteaslides.fr/contact): fields in two
- * columns, the select, the message and the attachment full width, then the
- * send button. Messages are stored in Supabase (`sendContactMessage`).
- *
- * Validation: a field is checked when it's left and again on every change
- * after that; sending checks everything, says how many fields need
- * attention and moves focus to the first. While a message is sending the
- * form can't be sent again. Only once Supabase has stored the message does
- * the form give way to the confirmation (it can be reset to send another);
- * if sending fails, everything stays as typed with an error and a retry.
- *
- * A hidden "website" field catches form-filling bots: if it's filled, the
- * message is quietly dropped.
- */
 export function ContactForm({ services }: ContactFormProps) {
   const formRef = useRef<HTMLFormElement>(null)
   const doneRef = useRef<HTMLDivElement>(null)
@@ -100,7 +80,6 @@ export function ContactForm({ services }: ContactFormProps) {
   const onText = (name: TextFieldName) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     set(name, event.target.value)
 
-  // The confirmation rises in once the message is stored.
   useEffect(() => {
     const done = doneRef.current
     if (!sentTo || !done) return
@@ -350,7 +329,6 @@ export function ContactForm({ services }: ContactFormProps) {
           />
         </div>
 
-        {/* Bots fill every field; people never see this one. */}
         <div className={styles.trap} aria-hidden="true">
           <label htmlFor="contact-website">Website</label>
           <input

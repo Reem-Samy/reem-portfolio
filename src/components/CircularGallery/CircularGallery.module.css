@@ -1,4 +1,3 @@
-/* Circular Gallery (React Bits CircularGallery.css, adapted for DOM cards). */
 .gallery {
   position: relative;
   width: 100%;
@@ -9,7 +8,6 @@
   position: relative;
   width: 100%;
   height: 100%;
-  /* Vertical swipes scroll the page; horizontal ones drive the gallery. */
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -27,7 +25,6 @@
   pointer-events: none;
 }
 
-/* Each card is centred on the stage, then moved along the curve by the engine. */
 .slot {
   position: absolute;
   top: 50%;
@@ -40,7 +37,6 @@
   -webkit-user-drag: none;
 }
 
-/* While a card is opened, the gallery recedes (React Bits "open" state). */
 .slot > * {
   transition:
     opacity 0.5s ease,

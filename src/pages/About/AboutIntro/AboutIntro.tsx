@@ -9,12 +9,6 @@ import { RevealHeading } from "../shared/RevealHeading";
 import { useResumeUrl } from "../shared/useResumeUrl";
 import styles from "./AboutIntro.module.css";
 
-/**
- * About intro (reference: aerukart.com/about — a label and a very large
- * heading on the left, a short introduction and the CV button on the right).
- * Plays once as the page appears (after the preloader on a first visit):
- * label → heading lines → text → buttons. Reduced motion: shown in place.
- */
 export function AboutIntro() {
   const sectionRef = useRef<HTMLElement>(null);
   const { isRevealed } = useRootOutletContext();

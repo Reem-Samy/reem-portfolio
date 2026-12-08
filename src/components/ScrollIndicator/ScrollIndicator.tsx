@@ -2,21 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { scrollToPosition } from '../../hooks/useSmoothScroll'
 import styles from './ScrollIndicator.module.css'
 
-/** Scrollable distance of the page in px (0 when it fits the screen). */
 const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
 
-/**
- * Site-wide scroll indicator (reference: moisez.com). It replaces the native
- * scrollbar, which is hidden in global.css: a short hairline track in the
- * lower-right corner with a narrow solid thumb that travels down it as the
- * page scrolls.
- *
- * With a mouse it still works as a scrollbar: drag the thumb to scroll, or
- * click the track to glide to that point. On touch screens it only shows the
- * position, so it never catches a swipe. Keyboard, wheel and touch scrolling
- * are untouched. It hides itself when the page doesn't scroll, and it is
- * decorative for assistive technology (the page scrolls natively).
- */
 export function ScrollIndicator() {
   const trackRef = useRef<HTMLDivElement>(null)
   const thumbRef = useRef<HTMLSpanElement>(null)
@@ -29,7 +16,6 @@ export function ScrollIndicator() {
     if (!track || !thumb) return
 
     let frame = 0
-    /** Distance the thumb travels: the track minus the thumb itself. */
     const travel = () => Math.max(0, track.clientHeight - thumb.offsetHeight)
     const update = () => {
       frame = 0
@@ -42,7 +28,6 @@ export function ScrollIndicator() {
       if (!frame) frame = requestAnimationFrame(update)
     }
 
-    // Dragging: the page follows the pointer, keeping the point where the thumb was grabbed.
     let grabOffset = 0
     const scrollFor = (clientY: number) => {
       const room = travel()
@@ -60,7 +45,6 @@ export function ScrollIndicator() {
         track.setPointerCapture(event.pointerId)
         setDragging(true)
       } else {
-        // A click on the track glides there, centring the thumb on the pointer.
         grabOffset = thumb.offsetHeight / 2
         scrollToPosition(scrollFor(event.clientY))
       }
@@ -73,7 +57,6 @@ export function ScrollIndicator() {
       setDragging(false)
     }
 
-    // The page grows and shrinks as images load and routes change: watch its height too.
     const resizeObserver = new ResizeObserver(schedule)
     resizeObserver.observe(document.body)
     window.addEventListener('scroll', schedule, { passive: true })

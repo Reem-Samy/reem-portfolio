@@ -1,29 +1,7 @@
-/**
- * The My Workflow particle field (reference: miscstudio.nl, "How it works"):
- * each step's line icon is drawn as a field of small square dots, and the
- * dots travel from one icon to the next as the visitor scrolls.
- *
- * - Each icon is stroked into an offscreen canvas and sampled on a fine
- *   grid: every grid point on the stroke becomes a dot. The points are
- *   shuffled, so a dot's place in the next icon is somewhere else entirely
- *   and the change reads as a swirl rather than a slide.
- * - Between two icons the dots burst outwards (strongest half-way) and
- *   gather again. Where a dot sits is decided by the scroll alone, so the
- *   change is fully reversible and never lags behind the page.
- * - The pointer shoves nearby dots away. Only that shove has physics: an
- *   offset per dot that springs back to zero, so the icon reforms.
- *
- * Plain 2D canvas: a few thousand rectangles a frame need no WebGL.
- */
-
-/** Grid spacing (px) of the sampled points, and the size (px) of each dot. */
 const GAP = 4
 const DOT = 2
-/** Stroke width of the icons, in their 24-unit grid. */
 const STROKE = 0.9
-/** How far the dots burst between two icons, as a share of the field size. */
 const BURST = 0.32
-/** Pointer shove: reach (px), strength, spring back and friction (per 60fps frame). */
 const REACH = 175
 const PUSH = 6500
 const SPRING = 0.05
@@ -32,9 +10,7 @@ const FRICTION = 0.9
 export type FieldLayout = 'corner' | 'centre'
 
 export interface ParticleField {
-  /** Re-measures the canvas and re-samples the icons (after a resize or layout change). */
   build: (layout: FieldLayout) => void
-  /** Draws the field at `progress` (0 = first icon … icons − 1 = last icon). */
   draw: (progress: number, deltaMs: number) => void
   setPointer: (x: number, y: number) => void
   clearPointer: () => void
@@ -42,7 +18,6 @@ export interface ParticleField {
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
-/** Every GAP grid point on the stroke of one 24 × 24 icon drawn `size` px wide, shuffled. */
 function sampleIcon(path: string, size: number): number[][] {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = size
@@ -79,18 +54,14 @@ export function createParticleField(
   let height = 0
   let fieldSize = 0
   let count = 0
-  /** Per icon: [x0, y0, x1, y1, …], one pair per dot. */
   let targets: Float32Array[] = []
-  /** Each dot's fixed burst direction (unit-ish vector). */
   let burst = new Float32Array(0)
-  /** Each dot's pointer offset and its velocity. */
   let offsetX = burst
   let offsetY = burst
   let velocityX = burst
   let velocityY = burst
   let colour = '#ff641c'
   const pointer = { x: -1e4, y: -1e4 }
-  /** Last drawn state, to skip frames where nothing would change. */
   let lastProgress = Number.NaN
   let moving = false
 
@@ -105,9 +76,6 @@ export function createParticleField(
     canvas.height = Math.round(height * ratio)
     context.setTransform(ratio, 0, 0, ratio, 0, 0)
 
-    // Wide screens: a large icon tucked into the lower-right corner, clear
-    // of the step text (the icons keep ~15% of empty grid on each side, so
-    // the box may run past the edge). Narrow screens: centred in the band.
     const corner = layout === 'corner'
     fieldSize = Math.round(corner ? Math.min(width * 0.98, height * 0.93) : Math.min(width * 0.98, height * 0.96))
     const originX = corner ? width - fieldSize * 0.92 : (width - fieldSize) / 2
@@ -115,7 +83,6 @@ export function createParticleField(
 
     const sampled = icons.map((icon) => sampleIcon(icon, fieldSize))
     count = Math.max(1, ...sampled.map((points) => points.length))
-    // Icons with fewer points stack their spare dots on their own points, where they don't show.
     targets = sampled.map((points) => {
       const out = new Float32Array(count * 2)
       const n = points.length || 1
@@ -146,7 +113,6 @@ export function createParticleField(
     if (!context || !targets.length) return
     const pointerNear =
       pointer.x > -REACH && pointer.x < width + REACH && pointer.y > -REACH && pointer.y < height + REACH
-    // Nothing moved and no dot is still springing back: keep the last frame.
     if (progress === lastProgress && !moving && !pointerNear) return
     lastProgress = progress
 
@@ -157,7 +123,6 @@ export function createParticleField(
     const a = targets[from]
     const b = targets[to]
     const spread = Math.sin(Math.PI * t) * fieldSize * BURST
-    // Physics constants are tuned per 60fps frame; scale them to the real frame time.
     const steps = clamp(deltaMs / (1000 / 60), 0.25, 3)
     const friction = FRICTION ** steps
     let stillMoving = false

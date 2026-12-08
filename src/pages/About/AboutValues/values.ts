@@ -1,4 +1,3 @@
-/** Reem's four values (About "My Values"), in reading order. */
 export interface Value {
   key: string;
   title: string;

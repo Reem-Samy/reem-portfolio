@@ -1,12 +1,3 @@
-/*
- * Custom cursor: Reem's eight-pointed star (36px, solid brand orange, no
- * glow), and the weflash.studio tilted marker label over project images
- * (44px tall, 0 18px padding, 11px uppercase, 0.14em tracking). The element
- * is translated to the pointer by CustomCursor; everything inside is centred
- * on that point, so the star's centre is the hotspot.
- */
-
-/* Hide the system cursor while the custom one is active, except in text fields. */
 :global(html.has-custom-cursor),
 :global(html.has-custom-cursor *) {
   cursor: none !important;
@@ -36,14 +27,12 @@
   opacity: 0;
 }
 
-/* The star. Hover: a subtle scale-up; click: a quick dip, then back. */
 .star {
   position: absolute;
   top: -18px;
   left: -18px;
   width: 36px;
   height: 36px;
-  /* The global reset caps media at 100% of their parent, and the cursor's own box is 0 × 0. */
   max-width: none;
   overflow: visible;
   fill: var(--color-accent);
@@ -65,13 +54,11 @@
   scale: 1.1;
 }
 
-/* Over a project the star shrinks away as the EXPLORE label wipes in. */
 .cursor[data-mode="label"] .star {
   opacity: 0;
   scale: 0.4;
 }
 
-/* Marker label: a rough, tilted orange block that wipes in from the left. */
 .label {
   position: absolute;
   top: 0;
@@ -99,7 +86,6 @@
   z-index: -1;
   background: var(--color-accent);
   box-shadow: 0 14px 30px -14px rgb(0 0 0 / 60%);
-  /* Collapsed to zero width on the left edge, so nothing of it shows beside the star until it wipes in. */
   clip-path: polygon(0% 8%, 0% 8%, 0% 94%, 0% 94%);
   transition: clip-path 0.42s var(--ease-out-expo);
 }

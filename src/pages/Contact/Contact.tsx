@@ -13,24 +13,6 @@ import { ContactHero } from './ContactHero/ContactHero'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/**
- * Contact page (`/contact`; layout and motion reference:
- * laboiteaslides.fr/contact), with Reem's content from Supabase:
- * 1. Hero — GET IN TOUCH, LET'S CREATE SOMETHING TOGETHER. and a line of text.
- * 2. The form (stored in `public.contact_messages`) and, beside it, a card
- *    with Reem's details and profiles, which stays in view (sticky).
- * 3. FAQ — answers drawn from the services and the workflow.
- * The footer follows from the layout. There's no closing call to action:
- * it would only lead back to this page.
- *
- * Behind everything, a slowly drifting dark silk (ContactBackdrop).
- *
- * Scroll wipe (from the reference): the form, the card and the FAQ list are
- * uncovered from the top down as they come up the screen, through a mask
- * with a soft 200px edge that follows the scroll (and reverses). A field
- * being used is never masked, and the mask is dropped once an element is
- * fully uncovered. With reduced motion nothing is masked.
- */
 export function ContactPage() {
   const pageRef = useRef<HTMLElement>(null)
   const servicesResult = useAsyncData(fetchServicesContent, 'services-content')
@@ -40,7 +22,6 @@ export function ContactPage() {
     () => servicesResult.data?.services.map((service) => service.title) ?? [],
     [servicesResult.data],
   )
-  // The form waits for the services (null), and offers "Something else" alone if they can't be loaded.
   const formServices = servicesResult.status === 'loading' ? null : serviceTitles
 
   useLayoutEffect(() => {
@@ -78,7 +59,6 @@ export function ContactPage() {
     return () => mm.revert()
   }, [])
 
-  // Loaded content changes the page's length: re-measure every scroll trigger.
   const contentKey = `${servicesResult.status}|${detailsResult.status}`
   useEffect(() => {
     ScrollTrigger.refresh()

@@ -13,21 +13,6 @@ import { ServicesList } from './ServicesList/ServicesList'
 import { ServicesWork } from './ServicesWork/ServicesWork'
 import { ServicesWorkflow } from './ServicesWorkflow/ServicesWorkflow'
 
-/**
- * Services page (`/services`; layout and motion reference:
- * duo-studio.co/services), with Reem's content from Supabase:
- * 1. Hero — WHAT I CAN CREATE FOR YOU. with the label and a line of text.
- * 2. What I offer — the services as oversized hover rows (`public.services`).
- * 3. What's included — every deliverable of the services.
- * 4. My workflow — the five stages, held on screen while a field of dots
- *    draws each stage's icon (ServicesWorkflow).
- * 5. Selected work — the featured projects with a landscape image, round a
- *    ring of curved screens (ServicesWork).
- * 6. The shared closing call to action; the footer follows from the layout.
- *
- * Elements marked `data-reveal` reveal with the scroll (useScrollReveal),
- * set up again once the content has loaded.
- */
 export function ServicesPage() {
   const pageRef = useRef<HTMLElement>(null)
   const content = useAsyncData(fetchServicesContent, 'services-content')
@@ -44,7 +29,6 @@ export function ServicesPage() {
   const contentKey = `${content.status}|${projects.map((project) => project.id).join(',')}`
   useScrollReveal(pageRef, contentKey)
 
-  // Loaded content changes the page's length: re-measure every scroll trigger.
   useEffect(() => {
     ScrollTrigger.refresh()
   }, [contentKey])

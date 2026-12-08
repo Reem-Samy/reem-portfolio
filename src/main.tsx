@@ -1,6 +1,3 @@
-// Application entry point: loads global styles and mounts the router.
-// Global styles are imported first so component CSS Modules (loaded with the
-// router's pages) come later in the cascade and can refine them.
 import './styles/tokens.css'
 import './styles/global.css'
 import './styles/typography.css'

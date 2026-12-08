@@ -1,11 +1,3 @@
-/*
- * Selected work (reference: miscstudio.nl, "Selected work"; proportions from
- * the reference at 1440 × 900). The section is as tall as the ring's turn
- * (`--orbit-travel`, set by the script from the number of projects) plus a
- * screen; its stage holds on screen (sticky) while the ring turns. The
- * canvas lies over the heading; the top row and the caption over the canvas.
- */
-
 .section {
   position: relative;
   height: calc(var(--orbit-travel, 400svh) + 100svh);
@@ -22,7 +14,6 @@
   height: 100svh;
   overflow: clip;
   outline: none;
-  /* A soft light behind the heading and a faint lift from below, on the page background. */
   background:
     radial-gradient(60% 50% at 50% 48%, rgb(255 100 28 / 6%), transparent 70%),
     radial-gradient(120% 70% at 50% 115%, var(--color-surface) 0%, transparent 60%),
@@ -33,8 +24,6 @@
   outline: 2px solid var(--color-focus-ring);
   outline-offset: -8px;
 }
-
-/* ---- Top row: label · counter ---- */
 
 .top {
   position: absolute;
@@ -65,12 +54,6 @@
   animation: caption-in 0.5s var(--ease-out-expo) both;
 }
 
-/*
- * ---- The heading: centred in the stage, under the ring ----
- * Proportions after the reference (117px at 1440, 0.9 line height, −0.05em
- * tracking, sentence case), set bold in Space Grotesk.
- */
-
 .heading {
   position: relative;
   z-index: 1;
@@ -91,7 +74,6 @@
 .mask {
   display: block;
   overflow: clip;
-  /* Room for descenders without letting the line show below its mask. */
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
 }
@@ -108,7 +90,6 @@
   display: block;
   width: 100%;
   height: 100%;
-  /* Vertical swipes scroll the page; horizontal ones turn the ring. */
   touch-action: pan-y;
   cursor: grab;
 }
@@ -120,8 +101,6 @@
 .stage[data-dragging] .canvas {
   cursor: grabbing;
 }
-
-/* ---- Caption: the screen at the front, and the controls ---- */
 
 .caption {
   position: absolute;
@@ -145,7 +124,6 @@
   pointer-events: auto;
 }
 
-/* No screen at the front (before the first, after the last): the caption and counter step aside. */
 .section[data-empty] .caption {
   opacity: 0;
   translate: 0 0.75rem;
@@ -266,8 +244,6 @@
   }
 }
 
-/* ---- Phones (proposed): the caption stacks, the controls run across the bottom ---- */
-
 @media (max-width: 767.98px) {
   .caption {
     flex-direction: column;
@@ -290,10 +266,6 @@
     line-clamp: 2;
   }
 }
-
-/* ================================================================
- * Without the ring (reduced motion or no WebGL): the heading and a grid
- * ================================================================ */
 
 .plain {
   padding-block: clamp(96px, 14svh, 180px);

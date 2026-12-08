@@ -1,5 +1,3 @@
-/* My Skills: header row, then a 4-column ruled grid (2 on tablet, 1 on mobile — proposed). */
-
 .header {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);

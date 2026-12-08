@@ -17,10 +17,8 @@ import { workLayout } from './workLayout'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/** Entrance progress at which the gallery becomes interactive. */
 const INTERACTIVE_AT = 0.98
 
-/** Tracks an element's content box size. */
 const useElementSize = (ref: React.RefObject<HTMLElement | null>) => {
   const [size, setSize] = useState(() => ({ width: window.innerWidth, height: window.innerHeight * 0.5 }))
   useLayoutEffect(() => {
@@ -35,7 +33,6 @@ const useElementSize = (ref: React.RefObject<HTMLElement | null>) => {
   return size
 }
 
-/** An element's box relative to another element. */
 const relativeBox = (element: Element, container: Element): PreviewOrigin => {
   const a = element.getBoundingClientRect()
   const b = container.getBoundingClientRect()
@@ -47,19 +44,6 @@ interface OpenProject {
   origin: PreviewOrigin
 }
 
-/**
- * Home "Selected Work": the SELECTED WORK heading with thin orange lines, a
- * subtitle, the circular project gallery (featured projects from Supabase),
- * pagination, and VIEW ALL PROJECTS — all within one screen on desktop.
- *
- * Opening a project is two steps: clicking a portrait image expands its
- * landscape preview; clicking the preview opens the project page.
- *
- * Entrance (scroll-scrubbed, reversible, no pinning): heading → lines →
- * subtitle → images rising from below (centre first, neighbours outward) →
- * pagination → button; the gallery becomes interactive once settled.
- * Reduced motion shows everything in place.
- */
 export function HomeWork() {
   const sectionRef = useRef<HTMLElement>(null)
   const areaRef = useRef<HTMLDivElement>(null)
@@ -76,13 +60,11 @@ export function HomeWork() {
   const [entered, setEntered] = useState(true)
   const [opened, setOpened] = useState<OpenProject | null>(null)
 
-  // The gallery may mount after the entrance has started (data arrives later): hand it the progress.
   const attachGallery = useCallback((handle: CircularGalleryHandle | null) => {
     galleryRef.current = handle
     handle?.setEntrance(entranceRef.current)
   }, [])
 
-  // Scroll-driven entrance.
   useLayoutEffect(() => {
     const section = sectionRef.current
     if (!section) return
@@ -121,17 +103,14 @@ export function HomeWork() {
               onRefresh: () => setEntrance(state.entrance),
             },
           })
-          // Stage 1: heading, glowing lines, subtitle.
           .to(q('title'), { autoAlpha: 1, y: 0, duration: 0.2 }, 0)
           .to(q('line'), { autoAlpha: 1, scaleX: 1, duration: 0.18, ease: 'power2.inOut' }, 0.1)
           .to(q('subtitle'), { autoAlpha: 1, y: 0, duration: 0.18 }, 0.16)
-          // Stage 2: the images rise into the arc (centre first, neighbours outward).
           .to(
             state,
             { entrance: 1, duration: 0.55, ease: 'none', onUpdate: () => setEntrance(state.entrance) },
             0.26,
           )
-          // Stage 3: pagination and the button.
           .to(q('pagination'), { autoAlpha: 1, y: 0, duration: 0.12 }, 0.8)
           .to(q('cta'), { autoAlpha: 1, y: 0, duration: 0.12 }, 0.88)
       },
@@ -140,12 +119,10 @@ export function HomeWork() {
     return () => mm.revert()
   }, [])
 
-  // Recalculate trigger positions once the gallery has its real height.
   useEffect(() => {
     ScrollTrigger.refresh()
   }, [projects.status])
 
-  // First click: centre the project and expand its landscape preview from the clicked image.
   const openProject = useCallback(
     (project: ProjectSummary, image: HTMLElement) => {
       const areaElement = areaRef.current
@@ -156,7 +133,6 @@ export function HomeWork() {
     [items],
   )
 
-  // Where the opened project's image now sits (the preview collapses back into it).
   const returnOrigin = useCallback(() => {
     const areaElement = areaRef.current
     const cover = areaElement?.querySelector('[data-active-card] [data-cover]')
@@ -165,7 +141,6 @@ export function HomeWork() {
 
   const closePreview = useCallback(() => {
     setOpened(null)
-    // Return keyboard focus to the centred item.
     requestAnimationFrame(() =>
       areaRef.current
         ?.querySelector<HTMLElement>('[data-active-card] button')

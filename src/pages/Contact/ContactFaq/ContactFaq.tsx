@@ -8,25 +8,12 @@ import { faqItems } from './faqItems'
 gsap.registerPlugin(ScrollTrigger)
 
 const HEADING = ['Before', 'we', 'start']
-/** Words from this index on stay in the accent colour. */
 const ACCENT_FROM = 1
 
 interface ContactFaqProps {
-  /** Reem's service titles, for the first answer (empty until they load). */
   services: string[]
 }
 
-/**
- * Frequently asked questions (reference: laboiteaslides.fr/contact, its FAQ).
- *
- * - The label comes into focus from a heavy blur, scrubbed with the scroll.
- * - The heading's words rise out of their masks one after another, landing
- *   from a slightly larger size; once, when the heading reaches the lower
- *   part of the screen.
- * - Questions are buttons that open their answers (any number at a time);
- *   the answer's height opens smoothly and the plus turns into a minus.
- * - The list wipes in with the scroll (Contact page `data-wipe`).
- */
 export function ContactFaq({ services }: ContactFaqProps) {
   const rootRef = useRef<HTMLElement>(null)
   const items = useMemo(() => faqItems(services), [services])

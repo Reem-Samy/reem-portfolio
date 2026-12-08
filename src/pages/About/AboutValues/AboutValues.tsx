@@ -4,10 +4,6 @@ import { RevealHeading } from "../shared/RevealHeading";
 import styles from "./AboutValues.module.css";
 import { VALUES } from "./values";
 
-/**
- * My Values: four large editorial rows — number, value and a sentence —
- * separated by drawn hairlines. Revealed by the page's scroll reveals.
- */
 export function AboutValues() {
   return (
     <section className={shared.section} aria-labelledby="about-values-title">

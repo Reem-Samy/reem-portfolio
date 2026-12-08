@@ -1,9 +1,3 @@
-/*
- * Preloader layout: a full-screen layer in the site's base colour with the
- * "LOADING" rows pinned to the top and bottom edges and the logo centred.
- * Edge spacing for the rows is proposed (12px on phones up to 24px on desktop).
- */
-
 .root {
   position: fixed;
   inset: 0;
@@ -14,11 +8,6 @@
   background-color: var(--color-bg);
 }
 
-/*
- * Film grain: a tiled SVG noise texture (rendered once by the browser) on an
- * oversized layer that jumps between offsets, which reads as living grain.
- * Only `transform` changes, so the animation stays on the compositor.
- */
 .grain {
   position: absolute;
   inset: -50%;
@@ -53,7 +42,6 @@
   bottom: clamp(12px, 1.4vw, 24px);
 }
 
-/* Sits above the grain; GSAP scales it from the centre on exit. */
 .logoStage {
   position: relative;
   display: grid;

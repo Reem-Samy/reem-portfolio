@@ -1,9 +1,6 @@
-/** Reem's education and experience, in order (About "Education & Experience"). */
 export interface JourneyStep {
   key: string;
-  /** Shown in full on the item, e.g. "2022 - Present". */
   period: string;
-  /** The large marker in the sticky column while this item is current. */
   marker: string;
   title: string;
   text: string;

@@ -12,10 +12,8 @@ import { WorkGrid } from './WorkGrid/WorkGrid'
 import { WorkHero } from './WorkHero/WorkHero'
 import { WorkList } from './WorkList/WorkList'
 
-/** URL search parameter holding the selected category's slug. */
 const CATEGORY_PARAM = 'category'
 
-/** Categories with published projects, in the order they first appear, with their counts. */
 function toFilters(projects: ProjectListing[]): FilterOption[] {
   const filters = new Map<string, FilterOption>()
   for (const { category } of projects) {
@@ -27,23 +25,6 @@ function toFilters(projects: ProjectListing[]): FilterOption[] {
   return [...filters.values()]
 }
 
-/**
- * Work page (`/projects`; structure and motion reference:
- * weflash.studio/projekte), with every published project from Supabase:
- * 1. Hero — SELECTED WORK. inside a turning helix of project screens; it
- *    holds while the grid slides over it.
- * 2. Grid — the category filter and the projects with images, in two
- *    staggered columns; it holds while the next section rises over it.
- * 3. More projects — published projects without images yet, as text rows
- *    on a light panel (only when there are any).
- * 4. The shared closing call to action, sweeping in from the right over the
- *    held section before it; the footer follows from the layout.
- *
- * The selected category lives in the URL (`?category=…`), so it survives
- * going to a project and back. Projects are kept from the last load, so a
- * return visit renders straight away and the browser can restore the
- * scroll position; they are refreshed in the background.
- */
 export function WorkPage() {
   const { isRevealed } = useRootOutletContext()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -56,7 +37,6 @@ export function WorkPage() {
 
   const filters = useMemo(() => toFilters(projects), [projects])
   const requested = searchParams.get(CATEGORY_PARAM)
-  // An unknown category (an old link, say) falls back to all projects.
   const active = filters.some((filter) => filter.slug === requested) ? requested : null
   const visible = active ? projects.filter((project) => project.category?.slug === active) : projects
   const withImages = visible.filter((project) => project.previewUrl)

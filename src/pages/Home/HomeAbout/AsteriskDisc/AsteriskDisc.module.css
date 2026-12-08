@@ -1,11 +1,3 @@
-/*
- * Disc colour ways (reference: moisez.com), in the site palette:
- * - orange: orange face, black ring and asterisk
- * - ink: black face, orange ring and asterisk (a faint rim keeps its edge
- *   visible on the dark page)
- * - paper: white face, black ring and asterisk
- */
-
 .disc {
   display: block;
   width: 100%;

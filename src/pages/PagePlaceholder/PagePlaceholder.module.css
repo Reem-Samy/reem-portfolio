@@ -1,6 +1,5 @@
 .page {
   min-height: 100svh;
-  /* Clear the fixed site header. */
   padding-top: var(--site-header-h);
   background:
     var(--gradient-glow-top),

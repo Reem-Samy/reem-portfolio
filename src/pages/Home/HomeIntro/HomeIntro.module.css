@@ -1,24 +1,8 @@
-/*
- * Home intro: the profile card and the four role groups.
- *
- * Desktop (≥ 1200px): one viewport tall and pinned while the sequence plays.
- * The section is a size container, and the role groups sit on the Figma
- * 1728 × 1117 artboard scaled to fit (`--u`). The card is placed by
- * HomeIntro (see introLayout.ts) in the centre of the composition.
- *
- * Tablet / mobile (proposed — no Figma frames): the card stage is one
- * viewport tall and pinned while the card shrinks towards the top; the role
- * groups follow in normal flow (2 columns on tablet, 1 on mobile), starting
- * just under the settled card (`--card-end-bottom`, set by HomeIntro).
- */
-
 .intro {
   position: relative;
-  /* Behind the showcase wall, which opens over it (see Home). */
   z-index: 1;
 }
 
-/* Base tone with a faint warm light from below. */
 .backdrop {
   position: absolute;
   inset: 0;
@@ -31,7 +15,6 @@
   overflow: hidden;
 }
 
-/* A soft orange halo behind the opening card; fades as the card settles. */
 .glow {
   position: absolute;
   inset: 0;
@@ -44,7 +27,6 @@
   pointer-events: none;
 }
 
-/* The card at its natural 340 × 480 size, scaled and moved by HomeIntro. */
 .card {
   position: absolute;
   top: 0;
@@ -62,7 +44,6 @@
   pointer-events: none;
 }
 
-/* ---------- Tablet / mobile: roles flow below the pinned card stage ---------- */
 @media (max-width: 1199.98px) {
   .intro {
     container-type: inline-size;
@@ -73,7 +54,6 @@
     position: relative;
     inset: auto;
     z-index: 2;
-    /* Pull the grid up so it ends its slide just under the settled card. */
     margin-top: calc(
       var(--card-end-bottom, 60svh) + clamp(28px, 5svh, 48px) - 100svh
     );
@@ -94,7 +74,6 @@
   }
 }
 
-/* ---------- Desktop: the scaled Figma artboard ---------- */
 @media (min-width: 1200px) {
   .intro {
     height: 100svh;
@@ -120,7 +99,6 @@
     transform: translateX(-50%);
   }
 
-  /* Each group covers the artboard; only its text parts take pointer events. */
   .roles > * {
     pointer-events: none;
   }

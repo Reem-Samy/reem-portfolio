@@ -1,11 +1,3 @@
-// Exports the glass orb as a GLB (geometry + PBR material) and its editable
-// settings (geometry, material, studio lighting) as JSON.
-//
-//   npm run export:orb
-//
-// The geometry and material come from the same modules the React component
-// uses, so the files always match the preview. Node loads the TypeScript
-// modules directly (built-in type stripping, Node ≥ 22.18).
 import { mkdir, writeFile } from 'node:fs/promises'
 import * as THREE from 'three'
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
@@ -14,7 +6,6 @@ import { createOrbMaterial, ORB_MATERIAL, ORB_STUDIO } from '../src/components/G
 
 const OUT_DIR = new URL('../src/assets/models/', import.meta.url)
 
-// GLTFExporter reads its output through the browser's FileReader; Node only has Blob.
 globalThis.FileReader ??= class {
   readAsArrayBuffer(blob) {
     void blob.arrayBuffer().then((buffer) => {

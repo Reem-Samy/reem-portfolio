@@ -3,26 +3,16 @@ import type { ProjectCategory } from '../../../services/projects'
 import styles from './WorkFilters.module.css'
 
 export interface FilterOption extends ProjectCategory {
-  /** Published projects in the category. */
   count: number
 }
 
 interface WorkFiltersProps {
-  /** Categories that have published projects (from Supabase). */
   options: FilterOption[]
-  /** Every published project, for ALL PROJECTS. */
   total: number
-  /** The selected category's slug, or null for all projects. */
   active: string | null
   onChange: (slug: string | null) => void
 }
 
-/**
- * Category filter: ALL PROJECTS and each category with published work, as a
- * quiet row of mono labels with their project counts. The selected one is
- * orange inside a thin orange frame. Buttons with `aria-pressed`; the arrow
- * keys (and Home / End) move between them.
- */
 export function WorkFilters({ options, total, active, onChange }: WorkFiltersProps) {
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End']

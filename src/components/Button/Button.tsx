@@ -8,27 +8,21 @@ type ButtonIcon = "arrow" | "download" | "none";
 type ButtonProps = {
   children: ReactNode;
   className?: string;
-  /** `primary`: solid brand orange with dark text. `outline`: light hairline frame that fills white on hover. */
   variant?: ButtonVariant;
-  /** Trailing icon. Links default to the up-right arrow. */
   icon?: ButtonIcon;
-  /** Mark an `href` as a file download (and show the download icon). */
   download?: boolean;
-  /** Tooltip / extra hint. */
   title?: string;
-  /** Cursor state for the custom cursor (see CustomCursor). */
   cursor?: string;
 } & (
-  | { /** In-app route. */ to: string; href?: never }
-  | { /** File or external URL. */ href: string; to?: never }
+  | { to: string; href?: never }
+  | { href: string; to?: never }
   | {
-      /** No destination: rendered as a plain button. */ to?: never;
+      to?: never;
       href?: never;
       onClick?: () => void;
     }
 );
 
-/** Up-right arrow, drawn on a 24px grid with a 1.6px stroke. */
 function ArrowIcon() {
   return (
     <svg
@@ -43,7 +37,6 @@ function ArrowIcon() {
   );
 }
 
-/** Download arrow onto a tray. */
 function DownloadIcon() {
   return (
     <svg
@@ -58,13 +51,6 @@ function DownloadIcon() {
   );
 }
 
-/**
- * The site's call-to-action button (reference: decocode.cz buttons with the
- * torquestudio.es arrow swap). Square-cut, uppercase label, and an icon that
- * slides out to the top right while its copy slides in from the bottom left
- * on hover or keyboard focus. Lengths are in `em`, so the button scales with
- * its font size.
- */
 export function Button(props: ButtonProps) {
   const {
     children,

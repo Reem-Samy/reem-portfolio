@@ -1,9 +1,3 @@
-/*
- * Category filter: 12px mono uppercase labels (the site's eyebrow style)
- * with a small project count; rectangular, like the project tags. Muted by
- * default, white on hover, orange text and frame when selected.
- */
-
 .filters {
   display: flex;
   flex-wrap: wrap;

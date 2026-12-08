@@ -1,16 +1,6 @@
-/*
- * Screen panel (reference: weflash.studio `.screen_component` /
- * `.screen_window`): a 16:10 (or 10:16) panel a step lighter than the page,
- * lit by a soft radial glow; the image window is centred in it at up to 84%
- * of its width and height, with a glow shadow and a 1px light edge.
- *
- * `--glow` is the light's colour (the brand orange, kept faint).
- * `--ratio` is the image's width / height, set when it loads.
- */
-
 .panel {
   --glow: var(--color-accent);
-  --panel-h: 0.625; /* panel height / width */
+  --panel-h: 0.625;
 
   position: relative;
   display: block;
@@ -42,7 +32,6 @@
   top: 50%;
   left: 50%;
   display: block;
-  /* As wide as possible within 84% of the panel's width and height. */
   width: min(84cqw, 84cqw * var(--panel-h) * var(--ratio));
   aspect-ratio: var(--ratio);
   overflow: hidden;

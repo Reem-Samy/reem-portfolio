@@ -5,11 +5,6 @@ import { RevealHeading } from "../shared/RevealHeading";
 import { useResumeUrl } from "../shared/useResumeUrl";
 import styles from "./AboutStory.module.css";
 
-/**
- * My Story (reference: aerukart.com/about — label, a two-line heading with the
- * second line set apart, the story in two paragraphs and a button). Revealed
- * by the page's scroll reveals (see About).
- */
 export function AboutStory() {
   const resumeUrl = useResumeUrl();
 

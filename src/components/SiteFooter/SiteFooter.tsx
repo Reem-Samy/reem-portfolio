@@ -12,16 +12,13 @@ import styles from "./SiteFooter.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Reem's four disciplines (the Home intro roles), all described on the Services page. */
 const SERVICES = [
   "UI/UX Design",
   "Frontend Development",
   "Creative Content",
   "Digital Design",
 ] as const;
-/** How many featured projects the Portfolio column lists. */
 const FOOTER_PROJECTS = 4;
-/** How far the footer content starts above its final place, as a share of its height (reference: weflash.studio, −25%). */
 const UNCOVER_SHIFT = -25;
 
 interface MarkerLinkProps {
@@ -31,7 +28,6 @@ interface MarkerLinkProps {
   external?: boolean;
 }
 
-/** A footer link with the marker highlight; plain text while it has no destination. */
 function MarkerLink({ label, to, href, external = false }: MarkerLinkProps) {
   const text = <span className="marker__label">{label}</span>;
   if (to) {
@@ -58,19 +54,6 @@ function MarkerLink({ label, to, href, external = false }: MarkerLinkProps) {
   return <span className={`${styles.link} ${styles.pending}`}>{label}</span>;
 }
 
-/**
- * Site footer (reference: weflash.studio): a large editorial footer shown on
- * every page, uncovered beneath the section above it — its content starts a
- * quarter of its height higher and settles as the page reaches the end, so
- * it seems to lie underneath (scrubbed and reversible; static with reduced
- * motion).
- *
- * Link groups: Navigation, Services, Portfolio (featured projects from
- * Supabase), Contact and Social. Contact and social links come from Supabase
- * (`site_profile`, `social_links`): a label only becomes a link once its URL
- * is set; until an email is set, the Contact column only links the Contact
- * page. Below them: the oversized REEM wordmark and the copyright line.
- */
 export function SiteFooter() {
   const footerRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
@@ -81,7 +64,6 @@ export function SiteFooter() {
     projects.status === "ready" ? projects.data.slice(0, FOOTER_PROJECTS) : [];
   const year = new Date().getFullYear();
 
-  // The uncover parallax. Rebuilt per page (the page above decides where the footer starts).
   useLayoutEffect(() => {
     const footer = footerRef.current;
     const inner = footer?.querySelector<HTMLElement>('[data-footer="inner"]');
@@ -100,13 +82,11 @@ export function SiteFooter() {
             end: "clamp(bottom bottom)",
             scrub: true,
             invalidateOnRefresh: true,
-            // Measured after every page section above it.
             refreshPriority: -10,
           },
         },
       );
     });
-    // Let the new page lay out (pins, images), then re-measure everything.
     const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => {
       cancelAnimationFrame(frame);

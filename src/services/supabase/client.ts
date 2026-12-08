@@ -3,15 +3,6 @@ import { env } from '../../config/env'
 
 let client: Promise<SupabaseClient> | undefined
 
-/**
- * Returns the shared Supabase client, creating it on first use.
- *
- * Created lazily so the app still renders when Supabase isn't configured yet;
- * the error only surfaces when a feature actually needs the backend. The SDK
- * is loaded on demand too, keeping it out of the initial bundle (it isn't
- * needed until the first data request, after the preloader has started).
- * Uses the public publishable key only — access is governed by Row Level Security.
- */
 export function getSupabaseClient(): Promise<SupabaseClient> {
   if (client) {
     return client

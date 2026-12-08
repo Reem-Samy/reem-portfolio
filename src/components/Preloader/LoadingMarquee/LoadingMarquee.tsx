@@ -3,31 +3,13 @@ import { useLayoutEffect, useRef } from 'react'
 import styles from './LoadingMarquee.module.css'
 
 interface LoadingMarqueeProps {
-  /** Direction the words travel in. */
   direction: 'left' | 'right'
-  /** Word repeated along the row. */
   word?: string
-  /** Travel speed in CSS pixels per second. */
   speed?: number
 }
 
-/**
- * Words per half of the track. Each half must be at least as wide as the
- * widest supported viewport (one word is ~215px at the largest size, so 20
- * covers 4K screens).
- */
 const WORDS_PER_HALF = 20
 
-/**
- * A single row of a repeated word that scrolls endlessly.
- *
- * The track holds two identical halves. Moving it by exactly half its width
- * (-50% ↔ 0%) and repeating lands on a frame identical to the start, so the
- * loop has no visible jump. Spacing is padding inside each word (not `gap`),
- * which keeps both halves exactly equal.
- *
- * With `prefers-reduced-motion` the row stays still.
- */
 export function LoadingMarquee({ direction, word = 'Loading', speed = 60 }: LoadingMarqueeProps) {
   const trackRef = useRef<HTMLDivElement>(null)
 

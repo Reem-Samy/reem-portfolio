@@ -6,10 +6,6 @@ interface SectionLabelProps {
   className?: string
 }
 
-/**
- * Section label (for example "ABOUT ME"): a small brand-orange square
- * followed by the mono eyebrow text (reference: decocode.cz labels).
- */
 export function SectionLabel({ children, className }: SectionLabelProps) {
   return (
     <p className={[styles.label, className].filter(Boolean).join(' ')}>

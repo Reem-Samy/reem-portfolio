@@ -1,14 +1,5 @@
-/*
- * Contact form fields (reference: laboiteaslides.fr/contact): a small label
- * above a soft, frosted control with rounded corners; no box around the
- * form itself. On the dark page the control is a faint light film; hover
- * lifts it a touch, focus rings it in orange and lights the label, a filled
- * field keeps a white label, and an invalid one rings in the error red with
- * its message below.
- */
-
 .field {
-  --field-error: #ff6b61; /* validation red (proposed; the design system has no error colour) */
+  --field-error: #ff6b61;
 
   display: grid;
   align-content: start;
@@ -103,7 +94,6 @@ textarea.control {
   resize: vertical;
 }
 
-/* Below the control: a hint on the left, the error (or a counter) under it. */
 .meta {
   display: flex;
   justify-content: space-between;
@@ -144,7 +134,6 @@ textarea.control {
   }
 }
 
-/* Phones: 16px text, so iOS doesn't zoom into a focused field. */
 @media (max-width: 767.98px) {
   .control {
     min-height: 56px;

@@ -10,45 +10,20 @@ import styles from './WorkGrid.module.css'
 gsap.registerPlugin(ScrollTrigger)
 
 interface WorkGridProps {
-  /** The projects to show (already filtered). */
   projects: ProjectListing[]
   filters: FilterOption[]
   total: number
-  /** Selected category slug, or null for all projects. */
   active: string | null
-  /** Called with the new category once the current cards have faded out. */
   onFilterChange: (slug: string | null) => void
-  /** Shown instead of the grid: loading, error or empty states. */
   status?: ReactNode
 }
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/**
- * The project grid (reference: weflash.studio/projekte): a spacious two
- * column layout where the right column starts two row gaps lower, so the
- * projects alternate down the page instead of lining up in rows. Projects
- * go left, right, left… in order; on phones they form one column in that
- * same order.
- *
- * Motion (no reduced motion):
- * - Each card reveals once as it comes into view: the image panel unmasks
- *   upwards while the image settles from 118% to 100%, then the name rises
- *   out of its mask, the description fades up and the tags follow one by one.
- * - The right column drifts slightly against the left with the scroll
- *   (two columns and wider screens only).
- * - Once its end reaches the bottom of the screen the section holds in place
- *   for one screen of scrolling while the next section slides up over it,
- *   dimming as it is covered (a pin without added spacing: the page length
- *   doesn't change).
- * - Changing the filter fades the cards out, swaps them and fades the new
- *   ones in; ScrollTrigger is then refreshed for the new layout.
- */
 export function WorkGrid({ projects, filters, total, active, onFilterChange, status }: WorkGridProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
   const switchingRef = useRef(false)
-  // Changes whenever the shown cards (or the filter) change, re-running their animations.
   const cardsKey = `${active ?? 'all'}|${projects.map((project) => project.id).join(',')}`
 
   const handleFilterChange = (slug: string | null) => {
@@ -68,7 +43,6 @@ export function WorkGrid({ projects, filters, total, active, onFilterChange, sta
     })
   }
 
-  // Hold: the section stays put for one screen while the next one rises over it.
   useLayoutEffect(() => {
     const section = sectionRef.current
     if (!section) return
@@ -92,7 +66,6 @@ export function WorkGrid({ projects, filters, total, active, onFilterChange, sta
     return () => mm.revert()
   }, [])
 
-  // Card reveals, column drift and the filter swap-in, for the current set of cards.
   useLayoutEffect(() => {
     const grid = gridRef.current
     const swapped = switchingRef.current
@@ -116,13 +89,11 @@ export function WorkGrid({ projects, filters, total, active, onFilterChange, sta
           timeline.fromTo(
             panel,
             { clipPath: 'inset(100% 0% 0% 0%)' },
-            // Cleared afterwards so the panel's glow isn't clipped.
             { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.25, clearProps: 'clipPath' },
             0,
           )
         }
         if (image) timeline.fromTo(image, { scale: 1.18 }, { scale: 1, duration: 1.6, ease: 'expo.out' }, 0)
-        // A card may have no description or tags; only the parts it has are animated.
         const reveal = (name: string, from: gsap.TweenVars, to: gsap.TweenVars, at: number) => {
           const targets = q(name)
           if (targets.length > 0) timeline.fromTo(targets, from, to, at)
@@ -138,7 +109,6 @@ export function WorkGrid({ projects, filters, total, active, onFilterChange, sta
       })
     })
 
-    // The right column drifts against the left (two columns only).
     mm.add('(prefers-reduced-motion: no-preference) and (min-width: 768px)', () => {
       const right = grid.querySelector('[data-column="right"]')
       if (!right) return

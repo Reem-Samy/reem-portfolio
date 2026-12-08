@@ -1,6 +1,8 @@
-import { gsap } from 'gsap'
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { Button } from '../../../components/Button/Button'
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { useNavigate } from 'react-router'
+import { ROUTES } from '../../../config/navigation'
+import { SentCurtain } from '../../ContactSent/SentCurtain/SentCurtain'
+import type { SentDetails } from '../../ContactSent/sentDetails'
 import { ATTACHMENT_UPLOADS_ENABLED, CONTACT_LIMITS, sendContactMessage } from '../../../services/contact'
 import fieldStyles from '../shared/Field.module.css'
 import { SelectField } from '../SelectField/SelectField'
@@ -11,6 +13,8 @@ import styles from './ContactForm.module.css'
 const TIMELINES = ['As soon as possible', 'Within a month', '1–3 months', '3–6 months', 'Flexible / not sure yet']
 const OTHER_SERVICE = 'Something else'
 const MESSAGE_MIN = 20
+const SENT_HOLD_MS = 650
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 
 type TextFieldName = 'name' | 'email' | 'company' | 'phone' | 'budget' | 'message'
 type FieldName = TextFieldName | 'service' | 'timeline'
@@ -57,8 +61,10 @@ interface ContactFormProps {
 }
 
 export function ContactForm({ services }: ContactFormProps) {
+  const navigate = useNavigate()
   const formRef = useRef<HTMLFormElement>(null)
-  const doneRef = useRef<HTMLDivElement>(null)
+  const inFlight = useRef(false)
+  const holdTimer = useRef<number | undefined>(undefined)
   const [values, setValues] = useState<Values>(EMPTY)
   const [touched, setTouched] = useState<Partial<Record<FieldName, boolean>>>({})
   const [file, setFile] = useState<File | null>(null)
@@ -66,7 +72,7 @@ export function ContactForm({ services }: ContactFormProps) {
   const [state, setState] = useState<SubmitState>('idle')
   const [failure, setFailure] = useState<string | null>(null)
   const [summary, setSummary] = useState<string | null>(null)
-  const [sentTo, setSentTo] = useState<{ name: string; email: string } | null>(null)
+  const [handoff, setHandoff] = useState<SentDetails | null>(null)
   const [honeypot, setHoneypot] = useState('')
 
   const serviceOptions = services && services.length > 0 ? [...services, OTHER_SERVICE] : [OTHER_SERVICE]
@@ -80,25 +86,21 @@ export function ContactForm({ services }: ContactFormProps) {
   const onText = (name: TextFieldName) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     set(name, event.target.value)
 
-  useEffect(() => {
-    const done = doneRef.current
-    if (!sentTo || !done) return
-    done.focus({ preventScroll: true })
-    done.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const tween = gsap.fromTo(
-      done.querySelectorAll('[data-done]'),
-      { yPercent: 105, autoAlpha: 0 },
-      { yPercent: 0, autoAlpha: 1, duration: 0.9, ease: 'expo.out', stagger: 0.08 },
-    )
-    return () => {
-      tween.kill()
-    }
-  }, [sentTo])
+  useEffect(() => () => window.clearTimeout(holdTimer.current), [])
+
+  const openSent = useCallback(
+    (details: SentDetails) => {
+      void navigate(ROUTES.contactSent, { state: details })
+    },
+    [navigate],
+  )
+  const finishHandoff = useCallback(() => {
+    if (handoff) openSent(handoff)
+  }, [handoff, openSent])
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (state !== 'idle') return
+    if (inFlight.current || state !== 'idle') return
     setFailure(null)
     setTouched(Object.fromEntries(ORDER.map((name) => [name, true])))
     const problems = ORDER.filter((name) => validate(name, values[name]))
@@ -111,6 +113,7 @@ export function ContactForm({ services }: ContactFormProps) {
       return
     }
     setSummary(null)
+    inFlight.current = true
     setState('submitting')
     try {
       if (!honeypot) {
@@ -126,57 +129,25 @@ export function ContactForm({ services }: ContactFormProps) {
           attachment: file ? { name: file.name, size: file.size } : null,
         })
       }
+      const name = values.name.trim().replace(/\s+/g, ' ')
+      const details: SentDetails = {
+        name,
+        firstName: name.split(' ')[0],
+        email: values.email.trim(),
+        service: values.service,
+        timeline: values.timeline || null,
+        sentAt: new Date().toISOString(),
+      }
       setState('success')
-      window.setTimeout(() => setSentTo({ name: values.name.trim().split(/\s+/)[0], email: values.email.trim() }), 650)
+      holdTimer.current = window.setTimeout(() => {
+        if (window.matchMedia(REDUCED_MOTION).matches) openSent(details)
+        else setHandoff(details)
+      }, SENT_HOLD_MS)
     } catch {
+      inFlight.current = false
       setState('idle')
       setFailure('Your message couldn’t be sent. Please check your connection and try again — everything you wrote is still here.')
     }
-  }
-
-  const reset = () => {
-    setValues(EMPTY)
-    setTouched({})
-    setFile(null)
-    setFileError(null)
-    setSentTo(null)
-    setState('idle')
-    setFailure(null)
-    window.requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>('#contact-name')?.focus())
-  }
-
-  if (sentTo) {
-    return (
-      <div ref={doneRef} className={styles.done} tabIndex={-1} role="status" aria-live="polite">
-        <span className={styles.doneMask}>
-          <span className={styles.doneLabel} data-done>
-            Message sent
-          </span>
-        </span>
-        <h2 className={styles.doneTitle}>
-          <span className={styles.doneMask}>
-            <span data-done>Thank you,</span>
-          </span>
-          <span className={styles.doneMask}>
-            <span className="text-accent" data-done>
-              {sentTo.name}.
-            </span>
-          </span>
-        </h2>
-        <span className={styles.doneMask}>
-          <p className={styles.doneText} data-done>
-            Your message is in. I’ll read it and reply to <strong>{sentTo.email}</strong>.
-          </p>
-        </span>
-        <span className={styles.doneMask}>
-          <span data-done>
-            <Button variant="outline" icon="none" onClick={reset}>
-              Send another message
-            </Button>
-          </span>
-        </span>
-      </div>
-    )
   }
 
   const text = (
@@ -349,6 +320,8 @@ export function ContactForm({ services }: ContactFormProps) {
           <span className={fieldStyles.required}>*</span> Required
         </p>
       </div>
+
+      {handoff && <SentCurtain mode="cover" onDone={finishHandoff} />}
 
       <div className={styles.alerts}>
         {summary && (

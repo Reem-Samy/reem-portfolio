@@ -98,65 +98,6 @@
   }
 }
 
-.done {
-  display: grid;
-  justify-items: start;
-  gap: clamp(18px, 2vw, 28px);
-  min-height: clamp(360px, 40vw, 560px);
-  align-content: center;
-  padding: clamp(28px, 4vw, 64px);
-  border-radius: var(--radius-card);
-  background: rgb(253 253 253 / 4%);
-  box-shadow: inset 0 0 0 1px rgb(253 253 253 / 8%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  outline: none;
-}
-
-.doneMask {
-  display: block;
-  overflow: clip;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
-}
-
-.doneMask > * {
-  display: block;
-}
-
-.doneLabel {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-label);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.doneTitle {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--font-size-display-lg);
-  font-weight: var(--font-weight-bold);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
-  color: var(--color-text-heading);
-}
-
-.doneText {
-  max-width: 34rem;
-  margin: 0;
-  font-size: var(--font-size-body-md);
-  line-height: 1.55;
-  color: var(--color-text-muted);
-}
-
-.doneText strong {
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-heading);
-  overflow-wrap: anywhere;
-}
-
 @media (max-width: 767.98px) {
   .fields {
     grid-template-columns: minmax(0, 1fr);

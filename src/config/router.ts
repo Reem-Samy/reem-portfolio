@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router'
 import { RootLayout } from '../layouts/RootLayout/RootLayout'
 import { AboutPage } from '../pages/About/About'
 import { ContactPage } from '../pages/Contact/Contact'
+import { ContactSentPage } from '../pages/ContactSent/ContactSent'
 import { HomePage } from '../pages/Home/Home'
 import { NotFoundPage } from '../pages/NotFound/NotFound'
 import { RouteError } from '../pages/NotFound/RouteError'
@@ -25,6 +26,18 @@ export const router = createBrowserRouter([
           { path: 'about', Component: AboutPage },
           { path: 'services', Component: ServicesPage },
           { path: 'contact', Component: ContactPage },
+          { path: 'contact/sent', Component: ContactSentPage },
+          ...(import.meta.env.DEV
+            ? [
+                {
+                  path: 'contact/sent/preview',
+                  HydrateFallback: () => null,
+                  lazy: async () => ({
+                    Component: (await import('../pages/ContactSent/ContactSentPreview')).ContactSentPreview,
+                  }),
+                },
+              ]
+            : []),
           { path: 'resume', Component: ResumePage },
           { path: '404', Component: NotFoundPage },
           { path: '*', Component: NotFoundPage },

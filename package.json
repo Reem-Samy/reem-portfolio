@@ -14,7 +14,8 @@
     "typecheck": "tsc -b",
     "check": "npm run lint && npm run typecheck && vite build",
     "preview": "vite preview",
-    "export:orb": "node scripts/export-orb.js"
+    "export:orb": "node scripts/export-orb.js",
+    "build:resume-pdf": "node scripts/build-resume-pdf.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

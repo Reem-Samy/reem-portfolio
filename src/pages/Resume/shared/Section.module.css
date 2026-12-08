@@ -1,0 +1,10 @@
+.section {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(56px, 7vw, 120px);
+}
+
+.inner {
+  width: min(100% - 2 * var(--layout-gutter), 66rem);
+  margin-inline: auto;
+}

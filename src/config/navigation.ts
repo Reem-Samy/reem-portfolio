@@ -5,6 +5,7 @@ export const ROUTES = {
   about: '/about',
   services: '/services',
   contact: '/contact',
+  resume: '/resume',
   notFound: '/404',
 } as const
 

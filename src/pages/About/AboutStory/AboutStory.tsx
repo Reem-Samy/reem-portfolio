@@ -2,7 +2,7 @@ import { Button } from "../../../components/Button/Button";
 import { SectionLabel } from "../../../components/SectionLabel/SectionLabel";
 import shared from "../shared/Heading.module.css";
 import { RevealHeading } from "../shared/RevealHeading";
-import { useResumeUrl } from "../shared/useResumeUrl";
+import { useResumeUrl } from "../../../hooks/useResumeUrl";
 import styles from "./AboutStory.module.css";
 
 export function AboutStory() {
@@ -36,15 +36,9 @@ export function AboutStory() {
             challenging myself to grow as both a designer and developer.
           </p>
           <div data-reveal="fade">
-            {resumeUrl ? (
-              <Button href={resumeUrl} download variant="outline">
-                Download resume
-              </Button>
-            ) : (
-              <Button download variant="outline" title="Resume coming soon">
-                Download resume
-              </Button>
-            )}
+            <Button href={resumeUrl} download variant="outline">
+              Download resume
+            </Button>
           </div>
         </div>
       </div>

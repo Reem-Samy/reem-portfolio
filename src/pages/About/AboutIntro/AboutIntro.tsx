@@ -6,13 +6,11 @@ import { ROUTES } from "../../../config/navigation";
 import { useRootOutletContext } from "../../../layouts/RootLayout/rootOutletContext";
 import shared from "../shared/Heading.module.css";
 import { RevealHeading } from "../shared/RevealHeading";
-import { useResumeUrl } from "../shared/useResumeUrl";
 import styles from "./AboutIntro.module.css";
 
 export function AboutIntro() {
   const sectionRef = useRef<HTMLElement>(null);
   const { isRevealed } = useRootOutletContext();
-  const resumeUrl = useResumeUrl();
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -65,15 +63,7 @@ export function AboutIntro() {
             blend creativity, functionality, and emotion.
           </p>
           <div className={styles.actions} data-intro="fade">
-            {resumeUrl ? (
-              <Button href={resumeUrl} download>
-                Download resume
-              </Button>
-            ) : (
-              <Button download title="Resume coming soon">
-                Download resume
-              </Button>
-            )}
+            <Button to={ROUTES.resume}>View resume</Button>
             <Button to={ROUTES.projects} variant="outline">
               Explore my work
             </Button>

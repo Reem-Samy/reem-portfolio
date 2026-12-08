@@ -3,20 +3,12 @@ import { REEM_LOGO_COLORS, REEM_LOGO_ORANGE_PATH, REEM_LOGO_PATH, REEM_LOGO_VIEW
 
 interface BrandLogoProps {
   className?: string
-  /** Accessible name; the logo reads as Reem's name. */
   label?: string
-  /** Hide the logo from assistive technology when it sits next to the same name in text. */
   decorative?: boolean
 }
 
 const VIEWBOX = REEM_LOGO_VIEWBOX
 
-/**
- * The REEM logo in its original colours: the white letterforms with the
- * orange detail drawn on top. It is pure vector, so it stays sharp from the
- * navigation to the oversized footer wordmark. Size it with `width` on
- * `className`; the height follows the logo's proportions. Never recolour it.
- */
 export function BrandLogo({ className, label = 'Reem', decorative = false }: BrandLogoProps) {
   return (
     <svg

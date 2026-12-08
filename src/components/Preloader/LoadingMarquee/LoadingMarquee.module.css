@@ -1,14 +1,6 @@
-/*
- * Endless "LOADING" row.
- * Type follows the site's mono label (Space Mono, uppercase, open tracking)
- * at a proposed size of 12px on phones up to 15px on desktop, in the muted
- * text colour, with a small brand-orange square between the words.
- */
-
 .marquee {
   overflow: hidden;
   width: 100%;
-  /* Clip the glyphs' side bearings cleanly at the screen edges. */
   contain: paint;
 }
 
@@ -20,7 +12,6 @@
 
 .word {
   flex: none;
-  /* Spacing lives inside each word so both halves of the track are identical. */
   display: inline-flex;
   align-items: center;
   gap: 3.5em;
@@ -35,7 +26,6 @@
   color: var(--color-text-muted);
 }
 
-/* Square separator before each word (part of the word, so both halves of the track match). */
 .word::before {
   content: '';
   width: 0.42em;

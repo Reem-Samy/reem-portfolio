@@ -1,22 +1,11 @@
-/*
- * Home "Selected Work" — one screen tall on desktop.
- * A flex column under the fixed site header: heading (64px in Figma, 10%
- * tracking) with thin orange lines, subtitle (20px), the gallery (fills the
- * remaining height; items are sized from it), pagination, and the button.
- * `--s` scales Figma sizes with both the width and the height of the screen.
- * On short or narrow screens the section grows instead of squeezing content.
- */
-
 .work {
   --s: min(100vw / 1728, 100svh / 1117, 1.15px);
 
   position: relative;
-  /* Above the intro, so the soft top edge below can blend over its last pixels. */
   z-index: 2;
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  /* Side items tilt past the edges: clip sideways only. */
   overflow-x: clip;
   padding-top: calc(var(--site-header-h) + max(12px, calc(28 * var(--s))));
   padding-bottom: max(18px, calc(36 * var(--s)));
@@ -25,7 +14,6 @@
     var(--color-bg);
 }
 
-/* Hairline hand-over from the roles section. */
 .work::before {
   content: '';
   position: absolute;
@@ -58,7 +46,6 @@
   color: var(--color-text-heading);
 }
 
-/* Thin orange lines either side of the heading (Figma "Vector 26/27" position and length). */
 .line {
   flex: none;
   width: max(16px, calc(93 * var(--s)));
@@ -83,7 +70,6 @@
   color: var(--color-text-muted);
 }
 
-/* The gallery takes the remaining height (with a readable minimum on short screens). */
 .galleryArea {
   position: relative;
   flex: 1 1 auto;
@@ -91,7 +77,6 @@
   margin-top: max(16px, calc(32 * var(--s)));
 }
 
-/* The gallery fills the area exactly (its height comes from the flex layout, not a percentage). */
 .gallery {
   position: absolute;
   inset: 0;
@@ -109,7 +94,6 @@
   font-size: var(--font-size-body-md);
 }
 
-/* Pagination (Figma "Frame 8"): 92px bars, 7px apart; active bar thicker and orange, others grey. */
 .pagination {
   position: relative;
   z-index: 200;

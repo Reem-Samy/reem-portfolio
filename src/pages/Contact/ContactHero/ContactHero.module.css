@@ -1,9 +1,3 @@
-/*
- * Contact hero (reference: laboiteaslides.fr/contact, 144px heading at
- * 1440): the label under the site header, the heading left-aligned in bold
- * uppercase Space Grotesk, and a short line of text below.
- */
-
 .hero {
   position: relative;
   display: grid;
@@ -29,7 +23,6 @@
 .mask {
   display: block;
   overflow: clip;
-  /* Room for descenders and the apostrophe, without the line showing below its mask. */
   padding-block: 0.06em 0.04em;
   margin-block: -0.06em -0.04em;
 }

@@ -1,4 +1,3 @@
-/* Full-screen inspection page on the site's base background (#0E1015). */
 .page {
   display: grid;
   grid-template-rows: auto 1fr auto auto;
@@ -29,7 +28,6 @@
   color: var(--color-text-muted);
 }
 
-/* The orb's stage: square-ish, as large as the screen allows. */
 .stage {
   width: min(100%, 900px);
   min-height: 320px;

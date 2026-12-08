@@ -3,17 +3,13 @@ import styles from "./Heading.module.css";
 
 interface RevealHeadingProps {
   id: string;
-  /** One entry per line; each line rises out of its own mask (see useScrollReveal). */
   lines: ReactNode[];
-  /** Lines (by index) set in the accent colour. */
   accent?: number[];
   level?: "h1" | "h2";
   size?: "lg" | "md";
-  /** `line` (scroll-scrubbed) by default; `intro` for a heading the page animates itself. */
   reveal?: "line" | "intro";
 }
 
-/** A large uppercase heading built from masked lines (About page). */
 export function RevealHeading({
   id,
   lines,

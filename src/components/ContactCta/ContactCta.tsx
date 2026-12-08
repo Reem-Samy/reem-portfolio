@@ -14,7 +14,6 @@ import styles from "./ContactCta.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// WebGL background, loaded only when the section is rendered.
 const HoloMosaic = lazy(() => import("../HoloMosaic/HoloMosaic"));
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
@@ -25,7 +24,6 @@ const subscribeReduce = (onChange: () => void) => {
 };
 const getReduce = () => window.matchMedia(REDUCE_QUERY).matches;
 
-/** WebGL2 support (the Holo Mosaic shader needs it); without it the section keeps its plain gradient. */
 const supportsWebGL2 = (() => {
   try {
     return Boolean(document.createElement("canvas").getContext("webgl2"));
@@ -34,17 +32,6 @@ const supportsWebGL2 = (() => {
   }
 })();
 
-/**
- * Closing call to action (reference: weflash.studio footer CTA), shared by
- * Home and About: "HAVE AN IDEA?", the oversized LET'S CREATE / SOMETHING /
- * TOGETHER. heading, one line of text and LET'S TALK, centred over the React
- * Bits Holo Mosaic background in the site palette.
- *
- * The site footer is uncovered beneath this section as it scrolls away
- * (see SiteFooter). The copy rises in line by line, scrubbed by the scroll and
- * reversible. The mosaic pauses itself off screen and stays still with
- * reduced motion; clicks and the pointer pass straight through to the content.
- */
 export function ContactCta() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useSyncExternalStore(subscribeReduce, getReduce);
@@ -132,7 +119,6 @@ export function ContactCta() {
             />
           </Suspense>
         )}
-        {/* Darkens the centre so the type stays readable over the mosaic. */}
         <div className={styles.scrim} />
       </div>
 

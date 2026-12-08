@@ -1,8 +1,7 @@
-/* Fixed behind the page; fades in once the first frame is drawn. */
 .canvas {
-  --silk-base: #0e1015; /* --color-bg */
-  --silk-sheen: #2a2e38; /* between --color-ink-850 and --color-ink-800 */
-  --silk-glow: #ff641c; /* --color-accent */
+  --silk-base: #0e1015;
+  --silk-sheen: #2a2e38;
+  --silk-glow: #ff641c;
 
   position: fixed;
   inset: 0;

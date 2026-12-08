@@ -1,43 +1,22 @@
-/*
- * Design tokens — Reem Portfolio.
- *
- * Visual identity (2026 rebrand): a dark, editorial palette taken from the
- * reference site decocode.cz — its computed colours (`--color-*` custom
- * properties, oklch converted to sRGB hex) — paired with Reem's orange and
- * white REEM logo. The reference's brand orange (#FF641C) sits right next to
- * the logo's orange (#FC6905), so the two read as one accent.
- *
- * Layout, spacing and the type scale come from the original Figma file
- * "Reem Samy Portfolio" (1728px desktop frames). Values marked "proposed"
- * exist only to make the desktop design responsive.
- */
-
 :root {
-  /* ======================================================================
-   * Colour — palette (decocode.cz computed values)
-   * ==================================================================== */
-  --color-ink-950: #0e1015; /* --color-bg / plate: page background */
-  --color-ink-900: #1d2027; /* --color-surface: raised surfaces */
-  --color-ink-850: #272b33; /* --color-ornament: decorative fills */
-  --color-ink-800: #343740; /* --color-hairline: fine dividers */
-  --color-ink-700: #42464f; /* --color-frame: frames, outlines */
-  --color-ink-650: #4b4e57; /* --color-rule: rules */
-  --color-ink-600: #4f5661; /* secondary rule grey */
-  --color-ink-500: #6f737c; /* --color-border: borders, inactive marks */
-  --color-ink-300: #aeb3c2; /* --color-muted: secondary text */
-  --color-paper: #fdfdfd; /* --color-text: primary text */
+  --color-ink-950: #0e1015;
+  --color-ink-900: #1d2027;
+  --color-ink-850: #272b33;
+  --color-ink-800: #343740;
+  --color-ink-700: #42464f;
+  --color-ink-650: #4b4e57;
+  --color-ink-600: #4f5661;
+  --color-ink-500: #6f737c;
+  --color-ink-300: #aeb3c2;
+  --color-paper: #fdfdfd;
 
-  --color-orange-500: #ff641c; /* --color-brand / --color-accent */
-  --color-orange-800: #a93900; /* deep accent (pressed states, shadows) */
-  --color-lime-300: #d7ff3f; /* --color-signal / --color-focus */
+  --color-orange-500: #ff641c;
+  --color-orange-800: #a93900;
+  --color-lime-300: #d7ff3f;
 
-  /* The logo's own colours (never recoloured). */
   --color-logo-orange: #fc6905;
   --color-logo-white: #ffffff;
 
-  /* ======================================================================
-   * Semantic roles
-   * ==================================================================== */
   --color-bg: var(--color-ink-950);
   --color-surface: var(--color-ink-900);
   --color-surface-raised: var(--color-ink-850);
@@ -55,53 +34,35 @@
   --color-signal: var(--color-lime-300);
   --color-focus-ring: var(--color-lime-300);
 
-  /* Interaction states */
   --color-accent-hover: color-mix(in srgb, var(--color-orange-500), #ffffff 14%);
   --color-accent-active: color-mix(in srgb, var(--color-orange-500), var(--color-orange-800) 45%);
   --color-ghost-hover: rgb(253 253 253 / 6%);
   --color-ghost-active: rgb(253 253 253 / 10%);
 
-  /* Translucent layers (reference: scrim .72, soft scrim .28, veil .97) */
   --color-scrim: rgb(14 16 21 / 72%);
   --color-scrim-soft: rgb(14 16 21 / 28%);
   --color-veil: rgb(14 15 21 / 97%);
   --surface-glass: rgb(16 18 24 / 50%);
   --surface-glass-soft: rgb(255 255 255 / 3%);
 
-  /* ======================================================================
-   * Gradients & decorative light (built from the palette)
-   * ==================================================================== */
-  /* A faint warm glow from the top edge, used behind large dark sections. */
   --gradient-glow-top: radial-gradient(70% 55% at 75% 0%, rgb(255 100 28 / 9%), transparent 70%);
   --gradient-glow-bottom: radial-gradient(80% 60% at 50% 100%, rgb(255 100 28 / 10%), transparent 70%);
-  /* Section fade between the base and the surface tone. */
   --gradient-section: linear-gradient(180deg, var(--color-ink-950) 0%, #12151b 100%);
-  /* Text highlight: solid accent (the reference uses flat colour, no gradients on type). */
   --gradient-text-accent: linear-gradient(180deg, #ff7a3d, var(--color-orange-500));
 
-  /* ======================================================================
-   * Shadows & glows
-   * ==================================================================== */
   --shadow-raised: 0 22px 48px -26px rgb(0 0 0 / 65%);
   --shadow-float: 0 30px 60px -42px rgb(0 0 0 / 85%);
   --glow-accent: 0 0 24px rgb(255 100 28 / 35%);
   --highlight-glass-inset:
     inset 1.2px 1.2px 0 -0.2px rgb(255 255 255 / 30%), inset -1px -1px 0 -0.2px rgb(255 255 255 / 11%);
 
-  /* ======================================================================
-   * Borders
-   * ==================================================================== */
   --border-hairline: 0.8px;
   --border-thin: 1px;
   --border-button-outline: 1px;
   --border-panel: 2px;
 
-  /* ======================================================================
-   * Typography — families & weights
-   * ==================================================================== */
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Montserrat', system-ui, sans-serif;
-  /* Small technical labels (the reference sets its eyebrows in a monospace). */
   --font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --font-weight-regular: 400;
@@ -109,23 +70,18 @@
   --font-weight-bold: 700;
   --font-weight-black: 900;
 
-  /*
-   * Type scale. The first value in each clamp() is a proposed small-screen
-   * minimum; the last value is the Figma desktop size. Sizes scale fluidly
-   * between a 375px and a 1728px viewport.
-   */
-  --font-size-display-2xl: clamp(3rem, 1.4rem + 6.8vw, 9rem); /* CTA / hero statements */
-  --font-size-display-xl: clamp(2.75rem, 1.849rem + 3.843vw, 6rem); /* 96px — page hero */
-  --font-size-display-lg: clamp(2.25rem, 1.765rem + 2.069vw, 4rem); /* 64px — section heading */
-  --font-size-display-md: clamp(2.125rem, 1.675rem + 1.922vw, 3.75rem); /* 60px */
-  --font-size-title-lg: clamp(1.5rem, 1.361rem + 0.591vw, 2rem); /* 32px */
-  --font-size-title-md: clamp(1.25rem, 1.181rem + 0.296vw, 1.5rem); /* 24px */
-  --font-size-title-sm: clamp(1.125rem, 1.056rem + 0.296vw, 1.375rem); /* 22px */
-  --font-size-body-lg: clamp(1rem, 0.931rem + 0.296vw, 1.25rem); /* 20px */
-  --font-size-body-md: clamp(1rem, 0.965rem + 0.148vw, 1.125rem); /* 18px */
-  --font-size-body-sm: 1rem; /* 16px */
-  --font-size-label: 0.75rem; /* 12px — mono labels */
-  --font-size-button: 0.8125rem; /* 13px — uppercase buttons */
+  --font-size-display-2xl: clamp(3rem, 1.4rem + 6.8vw, 9rem);
+  --font-size-display-xl: clamp(2.75rem, 1.849rem + 3.843vw, 6rem);
+  --font-size-display-lg: clamp(2.25rem, 1.765rem + 2.069vw, 4rem);
+  --font-size-display-md: clamp(2.125rem, 1.675rem + 1.922vw, 3.75rem);
+  --font-size-title-lg: clamp(1.5rem, 1.361rem + 0.591vw, 2rem);
+  --font-size-title-md: clamp(1.25rem, 1.181rem + 0.296vw, 1.5rem);
+  --font-size-title-sm: clamp(1.125rem, 1.056rem + 0.296vw, 1.375rem);
+  --font-size-body-lg: clamp(1rem, 0.931rem + 0.296vw, 1.25rem);
+  --font-size-body-md: clamp(1rem, 0.965rem + 0.148vw, 1.125rem);
+  --font-size-body-sm: 1rem;
+  --font-size-label: 0.75rem;
+  --font-size-button: 0.8125rem;
 
   --line-height-tight: 1.18;
   --line-height-snug: 1.37;
@@ -134,27 +90,20 @@
   --line-height-list: 1.64;
   --line-height-body: 1.8;
 
-  /* Letter spacing: tight display type (reference: −0.06em to −0.1em), open mono labels. */
   --tracking-display: -0.02em;
   --tracking-tight: -0.04em;
   --tracking-label: 0.11em;
   --tracking-eyebrow: 0.16em;
   --tracking-number: 0.1em;
 
-  /* ======================================================================
-   * Motion (reference: torquestudio.es easing)
-   * ==================================================================== */
   --ease-out-expo: cubic-bezier(0.16, 0.84, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --duration-fast: 0.3s;
   --duration-base: 0.55s;
 
-  /* ======================================================================
-   * Layout & spacing
-   * ==================================================================== */
   --layout-design-width: 1728px;
   --layout-content-max: 1560px;
-  --layout-gutter: clamp(1rem, 4.861vw, 5.25rem); /* 84px at 1728px; proposed minimum 16px */
+  --layout-gutter: clamp(1rem, 4.861vw, 5.25rem);
 
   --space-2xs: 0.375rem;
   --space-xs: 0.5rem;
@@ -167,9 +116,6 @@
   --space-4xl: 3.125rem;
   --space-5xl: 4.1875rem;
 
-  /* ======================================================================
-   * Radii — square-cut controls (reference), soft media corners
-   * ==================================================================== */
   --radius-none: 0;
   --radius-control: 0;
   --radius-card-sm: 6px;
@@ -177,24 +123,10 @@
   --radius-image: 12px;
   --radius-pill: 999px;
 
-  /* ======================================================================
-   * Component dimensions
-   * ==================================================================== */
   --size-icon-sm: 18px;
   --size-icon-md: 24px;
   --size-button-height: 48px;
 
-  /* ======================================================================
-   * Breakpoints (reference only — custom properties can't be used in
-   * media queries). Proposed: the design has desktop frames only.
-   *   mobile   < 768px
-   *   tablet   768px – 1199px
-   *   desktop  ≥ 1200px (design reference 1728px)
-   * ==================================================================== */
-
-  /* ======================================================================
-   * Layering
-   * ==================================================================== */
   --z-base: 0;
   --z-raised: 10;
   --z-nav: 100;

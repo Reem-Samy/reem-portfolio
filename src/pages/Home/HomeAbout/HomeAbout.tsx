@@ -10,41 +10,17 @@ import styles from './HomeAbout.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/** The heading, line by line; accent words are orange. Every word is an obstacle for the discs. */
 const HEADING: { text: string; accent?: boolean }[][] = [
   [{ text: 'I' }, { text: 'DESIGNED' }, { text: 'THINGS' }],
   [{ text: 'PEOPLE' }, { text: 'ACTUALLY', accent: true }],
   [{ text: 'USE.', accent: true }],
 ]
 
-/**
- * The discs in drop order (the most a layout uses: 18 on desktop). Mostly
- * orange and black with a few white ones, as in the reference.
- */
 const DISCS: DiscVariant[] = [
   'orange', 'ink', 'orange', 'paper', 'ink', 'orange', 'orange', 'ink', 'paper',
   'orange', 'ink', 'orange', 'ink', 'paper', 'orange', 'ink', 'orange', 'orange',
 ]
 
-/**
- * Home "About Me": an editorial, type-led section (reference: moisez.com).
- *
- * The ABOUT ME label and the introduction open the section; then the
- * oversized heading I DESIGNED THINGS / PEOPLE ACTUALLY / USE. on a fine
- * column grid; then the second paragraph, the "Passionate" line and MORE
- * ABOUT ME (→ /about).
- *
- * Round asterisk discs drop in from the top of the heading area and come to
- * rest on and around the letters (real 2D physics, see aboutPhysics.ts):
- * the mouse nudges them, and any disc can be grabbed and thrown, on touch
- * screens too.
- *
- * Entrance (plays once, when the section scrolls in): label → introduction →
- * heading lines → the floor line and the discs falling → the closing
- * paragraph, line and link. The simulation then keeps running by itself
- * while the section is on screen (scrolling never restarts it) and pauses
- * off screen. Reduced motion: no entrance; the discs are shown at rest.
- */
 export function HomeAbout() {
   const sectionRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
@@ -56,7 +32,6 @@ export function HomeAbout() {
     const q = (name: string) => gsap.utils.toArray<HTMLElement>(`[data-about="${name}"]`, section)
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    // Physics loads in its own chunk; the drop waits for it if it's still on its way.
     let physics: AboutPhysics | null = null
     let dropRequested = false
     let disposed = false
@@ -78,7 +53,6 @@ export function HomeAbout() {
     )
 
     if (reduceMotion) {
-      // Everything is visible at once; the discs are shown already settled.
       requestDrop()
       return () => {
         disposed = true
@@ -88,27 +62,21 @@ export function HomeAbout() {
 
     const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } })
     timeline
-      // 1. The label wipes in from the left.
       .fromTo(
         q('label'),
         { autoAlpha: 0, x: -24, clipPath: 'inset(0% 100% 0% 0%)' },
         { autoAlpha: 1, x: 0, clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8 },
         0,
       )
-      // 2. The introduction.
       .fromTo(q('intro'), { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.9 }, 0.15)
-      // 3. The heading rises line by line out of its masks.
       .fromTo(
         q('line'),
         { yPercent: 105 },
         { yPercent: 0, duration: 1.05, stagger: 0.13, ease: 'power4.out' },
         0.35,
       )
-      // The floor line draws across under the type.
       .fromTo(q('floor'), { scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: 'power2.inOut' }, 0.6)
-      // 4–5. The discs fall in and settle (from here the simulation runs by itself).
       .call(requestDrop, [], 1.05)
-      // 6. The closing paragraph, line and MORE ABOUT ME.
       .fromTo(
         q('outro'),
         { autoAlpha: 0, y: 24 },
@@ -116,7 +84,6 @@ export function HomeAbout() {
         1.9,
       )
 
-    // Plays once as the section arrives; scrolling back never replays or restarts it.
     const trigger = ScrollTrigger.create({
       trigger: section,
       start: 'top 72%',
@@ -148,7 +115,6 @@ export function HomeAbout() {
         </p>
       </div>
 
-      {/* The physics stage: the heading plus the open space above it where the discs fall in. */}
       <div ref={stageRef} className={styles.stage}>
         <div className="container">
           <h2 id="about-title" className={styles.heading}>

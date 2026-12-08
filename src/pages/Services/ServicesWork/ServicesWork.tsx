@@ -14,18 +14,12 @@ import styles from './ServicesWork.module.css'
 gsap.registerPlugin(ScrollTrigger)
 
 const HEADING_LINES = ['Made with care.', 'Built to last.']
-/** The line set in the accent colour. */
 const ACCENT_LINE = 1
-/** Scroll (svh) per radian the ring turns while the section holds. */
 const SVH_PER_RADIAN = 46
-/** Easing of the ring towards the scroll / drag target, per 60fps frame. */
 const FOLLOW = 0.14
 const DRAG_FOLLOW = 0.12
-/** Ring speed (radians a frame) at which the screens lie fully along it. */
 const LEAN_SPEED = 0.02
-/** One stage width of drag turns the ring this many steps. */
 const DRAG_STEPS = 1.5
-/** Movement (px) under which a press counts as a click. */
 const CLICK_SLOP = 6
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -34,33 +28,11 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 const hasWebGL = () => 'WebGL2RenderingContext' in window || 'WebGLRenderingContext' in window
 
 interface ServicesWorkProps {
-  /** Featured, published projects with a landscape image, in display order. */
   projects: ProjectListing[]
 }
 
-/** Caption line under the title: the category, then the project's types. */
 const tagLine = (project: ProjectListing) => project.tags.join(' · ')
 
-/**
- * Selected work (reference: miscstudio.nl, "Selected work"). The section
- * holds on screen (sticky) while Reem's featured projects come round a
- * ring of curved screens standing on the heading (orbitScene.ts, Three.js):
- *
- * - The scroll turns the ring: the screens come in low on the right, pass
- *   across the front over MADE WITH CARE. / BUILT TO LAST., and leave high on the
- *   left, tipping over while the ring moves and breaking into orange dots
- *   round the sides. The ring starts and ends with every screen out of
- *   sight, so the heading opens and closes the section on its own.
- * - The caption (title, category and types, description), the counter and
- *   the View project button follow the screen at the front; they hide
- *   while no screen is there.
- * - The ring can be dragged or flicked (it settles on a screen), stepped
- *   with the arrow buttons or the arrow keys; both move the page's scroll,
- *   so ring and scroll never drift apart. The screen under the pointer
- *   comes forward and the site cursor shows EXPLORE; a click opens it.
- *
- * Reduced motion, or no WebGL: the heading and a plain grid of the projects.
- */
 export function ServicesWork({ projects }: ServicesWorkProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
@@ -75,10 +47,8 @@ export function ServicesWork({ projects }: ServicesWorkProps) {
 
   const count = projects.length
   const hasProjects = count > 0
-  /** The whole turn while the section holds: from the first screen out of sight to the last one gone. */
   const turn = Math.max(0, count - 1) * STEP + LEAD * 2
 
-  // The ring: built when the section is about a screen away, drawn while it is on screen.
   useLayoutEffect(() => {
     const section = sectionRef.current
     const stage = stageRef.current
@@ -91,7 +61,6 @@ export function ServicesWork({ projects }: ServicesWorkProps) {
     let visible = false
     let running = false
 
-    // Motion state: the ring's angle is the scroll position plus whatever was dragged.
     let scrollRotation = -LEAD
     let drag = 0
     let dragTarget = 0
@@ -103,7 +72,6 @@ export function ServicesWork({ projects }: ServicesWorkProps) {
     const pointer = { x: 0, y: 0, inside: false }
     const nearest = (angle: number) => clamp(Math.round(angle / STEP), 0, count - 1)
 
-    /** The held stretch of the section, and how far into it the page is. */
     const measure = () => {
       const rect = section.getBoundingClientRect()
       return { total: rect.height - window.innerHeight, into: -rect.top }
@@ -114,8 +82,6 @@ export function ServicesWork({ projects }: ServicesWorkProps) {
       scrollRotation = -LEAD + progress * turn
     }
 
-    // The site cursor reads `data-cursor` under the pointer; when the screen under a
-    // still pointer changes (the ring turned), it is told to look again.
     const setHovered = (next: number, fromPointer: boolean) => {
       if (next === hovered) return
       hovered = next
@@ -143,7 +109,6 @@ export function ServicesWork({ projects }: ServicesWorkProps) {
       const goal = scrollRotation + drag
       const before = rotation
       rotation += (goal - rotation) * (1 - (1 - FOLLOW) ** frames)
-      // Tip over quickly as the ring picks up speed, straighten slowly.
       const want = clamp((rotation - before) / frames / LEAN_SPEED, -1, 1)
       const rate = Math.abs(want) > Math.abs(lean) ? 0.12 : 0.045
       lean += (want - lean) * (1 - (1 - rate) ** frames)
@@ -176,13 +141,6 @@ export function ServicesWork({ projects }: ServicesWorkProps) {
       if (scene && visible) setRunning(true)
     }
 
-    /**
-     * Turns the ring to `to` by moving the page's scroll there, so ring and
-     * scroll stay together. While the section holds the page doesn't visibly
-     * move, so the scroll jumps and the ring eases (the jump is handed to the
-     * drag offset, which eases back to 0). Before or after the hold the page
-     * must not jump: the offset alone turns the ring.
-     */
     const settleTo = (to: number) => {
       const { total, into } = measure()
       if (total <= 0 || into < -1 || into > total + 1) {
@@ -200,7 +158,6 @@ export function ServicesWork({ projects }: ServicesWorkProps) {
     }
     stepRef.current = (direction: number) => settleTo(nearest(scrollRotation + dragTarget + direction * STEP) * STEP)
 
-    // Input: a horizontal drag or flick turns the ring; a press without a drag on a screen opens it.
     let startX = 0
     let lastX = 0
     let lastTime = 0
@@ -252,7 +209,6 @@ export function ServicesWork({ projects }: ServicesWorkProps) {
           return
         }
       }
-      // Carry a flick a little further, then settle on the nearest screen.
       if (performance.now() - lastTime < 90) dragTarget += velocity * 10
       settleTo(nearest(scrollRotation + dragTarget) * STEP)
     }
@@ -289,7 +245,6 @@ export function ServicesWork({ projects }: ServicesWorkProps) {
       wake()
     })
 
-    // Three.js and the images load only once the section is about a screen away.
     const near = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return
@@ -341,9 +296,6 @@ export function ServicesWork({ projects }: ServicesWorkProps) {
     }
   }, [ring, projects, count, turn, navigate])
 
-  // Reveal, once, as the section comes up (as in the reference): the heading's lines rise out of
-  // their masks one after the other, and the top row fades in. Measured on the section, since the
-  // stage holding the heading is sticky.
   useLayoutEffect(() => {
     const section = sectionRef.current
     if (!ring || !hasProjects || !section) return
@@ -367,7 +319,6 @@ export function ServicesWork({ projects }: ServicesWorkProps) {
   }, [ring, hasProjects])
 
   if (count === 0) return null
-  // Without the ring the lines reveal with the page's other headings (useScrollReveal).
   const heading = (
     <h2 id="services-work-title" className={styles.heading}>
       {HEADING_LINES.map((line, index) => (

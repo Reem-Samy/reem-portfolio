@@ -10,7 +10,6 @@ interface SubmitButtonProps {
 }
 
 type Side = 'top' | 'bottom' | 'left' | 'right'
-/** Where the fill waits off each side (percent of its own size). */
 const OFFSETS: Record<Side, { xPercent: number; yPercent: number }> = {
   top: { xPercent: 0, yPercent: -100 },
   bottom: { xPercent: 0, yPercent: 100 },
@@ -18,7 +17,6 @@ const OFFSETS: Record<Side, { xPercent: number; yPercent: number }> = {
   right: { xPercent: 100, yPercent: 0 },
 }
 
-/** The side of the button nearest to a point (where the pointer came in or left). */
 function nearestSide(event: PointerEvent<HTMLElement>): Side {
   const rect = event.currentTarget.getBoundingClientRect()
   const distances: [Side, number][] = [
@@ -30,17 +28,6 @@ function nearestSide(event: PointerEvent<HTMLElement>): Side {
   return distances.sort((a, b) => a[1] - b[1])[0][0]
 }
 
-/**
- * SEND MESSAGE (reference: laboiteaslides.fr, whose buttons fill with a
- * colour that pours in from the side the pointer enters, its leading edge
- * curved, and drains out the side it leaves). Here the square-cut orange
- * button with its arrow block fills with white. Keyboard focus fills it
- * from below.
- *
- * States: sending (a running dot and "Sending…", not clickable, so a
- * message can't go twice), sent (a tick). Disabled while the form can't be
- * sent.
- */
 export function SubmitButton({ state, disabled = false }: SubmitButtonProps) {
   const fillRef = useRef<HTMLSpanElement>(null)
   const busy = state !== 'idle'

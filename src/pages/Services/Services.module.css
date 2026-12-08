@@ -1,11 +1,9 @@
-/* Services page: the base tone; sections bring their own spacing. */
 .page {
   position: relative;
   overflow-x: clip;
   background: var(--color-bg);
 }
 
-/* Loading and error states in place of the service rows. */
 .status {
   display: grid;
   justify-items: start;

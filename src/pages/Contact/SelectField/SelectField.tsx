@@ -16,21 +16,8 @@ interface SelectFieldProps {
   hint?: string
 }
 
-/** Characters typed in quick succession jump to the matching option. */
 const TYPEAHEAD_RESET = 600
 
-/**
- * A select in the Contact form's field style (reference:
- * laboiteaslides.fr/contact, whose select opens a frosted list under the
- * field and flips its arrow). A button shows the choice; it opens a
- * listbox whose options slide in one after another. The chosen option is
- * orange with a dot.
- *
- * Keyboard (WAI-ARIA select-only combobox): Enter, Space or the arrows
- * open it; the arrows, Home and End move; typing jumps to an option; Enter
- * or Space chooses; Escape or Tab closes. Touch and mouse: tap to open,
- * tap an option, tap outside to close.
- */
 export function SelectField({
   id,
   label,
@@ -72,7 +59,6 @@ export function SelectField({
     close()
   }
 
-  // While open: the list takes focus (it carries the active option), and a press outside closes it.
   useEffect(() => {
     if (!open) return
     listRef.current?.focus({ preventScroll: true })
@@ -86,14 +72,12 @@ export function SelectField({
     return () => document.removeEventListener('pointerdown', onPointerDown)
   }, [open, onBlur])
 
-  // Keep the active option in view.
   useEffect(() => {
     if (!open || active < 0) return
     document.getElementById(optionId(active))?.scrollIntoView({ block: 'nearest' })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, active])
 
-  /** The option starting with what's been typed (keys within TYPEAHEAD_RESET of each other add up); `at` is the key event's time stamp. */
   const typeahead = (key: string, at: number) => {
     const now = at
     typed.current.text = now - typed.current.at > TYPEAHEAD_RESET ? key : typed.current.text + key

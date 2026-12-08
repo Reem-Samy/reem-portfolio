@@ -9,7 +9,6 @@ import styles from './WorkHero.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/** Screens on the helix (the reference uses ~30; the project images repeat around it). */
 const SCREEN_COUNT = 24
 
 interface Screen {
@@ -18,10 +17,6 @@ interface Screen {
   shape: 'landscape' | 'portrait'
 }
 
-/**
- * The screens, in helix order: each project's landscape image, then its
- * portrait cover, project after project, repeated until the helix is full.
- */
 function buildScreens(projects: ProjectListing[]): Screen[] {
   const images: Omit<Screen, 'key'>[] = []
   for (const project of projects) {
@@ -35,13 +30,6 @@ function buildScreens(projects: ProjectListing[]): Screen[] {
   }))
 }
 
-/**
- * The heading block, drawn in two layers that line up exactly: in the 3D
- * stage only the heading shows (screens turning in front of it pass over
- * it), and on the flat layer above only the label and the text show (so
- * they stay legible). Each layer keeps the other's parts as invisible
- * placeholders, so both lay out the same.
- */
 function TitleBlock({ layer }: { layer: 'depth' | 'flat' }) {
   const depth = layer === 'depth'
   return (
@@ -83,34 +71,18 @@ function TitleBlock({ layer }: { layer: 'depth' | 'flat' }) {
 }
 
 interface WorkHeroProps {
-  /** Published projects (empty while they load): their images build the helix. */
   projects: ProjectListing[]
-  /** True once the page is showing (the preloader has started lifting). */
   revealed: boolean
 }
 
-/**
- * Work page hero (reference: weflash.studio/projekte): MY PORTFOLIO, the
- * oversized SELECTED WORK. heading and one line of text, in the middle of a
- * slowly turning helix of project screens (see tornado.ts).
- *
- * Entrance (once the page is revealed): the label wipes in, the heading
- * rises line by line and the screens wind in, fast at first, settling into
- * the idle turn. Scrolling (reversible): the hero holds in place (sticky)
- * while the project grid slides up over it; the helix turns with the scroll,
- * the heading drifts up and fades, and the screens dim. Reduced motion: the
- * helix stands still and everything is shown at once.
- */
 export function WorkHero({ projects, revealed }: WorkHeroProps) {
   const rootRef = useRef<HTMLElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const titleRef = useRef<HTMLDivElement>(null)
   const screens = useMemo(() => buildScreens(projects), [projects])
   const hasScreens = screens.length > 0
-  // Identifies the helix's images, so a background refresh of the same projects doesn't rebuild it.
   const screensKey = screens.map((screen) => screen.src).join('|')
 
-  // Heading entrance and the scroll-out (independent of the screens, which may still be loading).
   useLayoutEffect(() => {
     const root = rootRef.current
     if (!root || !revealed) return
@@ -128,8 +100,6 @@ export function WorkHero({ projects, revealed }: WorkHeroProps) {
         .fromTo(q('line'), { yPercent: 108 }, { yPercent: 0, duration: 1.2, stagger: 0.12 }, 0.2)
         .fromTo(q('text'), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out' }, 0.6)
 
-      // Scrolled away: the hero holds (a pin without added spacing) while the grid slides
-      // over it; the heading drifts up and fades out and the screens dim.
       gsap
         .timeline({
           scrollTrigger: {
@@ -147,7 +117,6 @@ export function WorkHero({ projects, revealed }: WorkHeroProps) {
     return () => mm.revert()
   }, [revealed])
 
-  // The helix (once the images are known and the page is showing).
   useLayoutEffect(() => {
     const root = rootRef.current
     const list = listRef.current
@@ -163,7 +132,6 @@ export function WorkHero({ projects, revealed }: WorkHeroProps) {
   }, [revealed, screensKey])
 
   return (
-    // The holder keeps the pinned hero's spacer out of the page's own markup.
     <div className={styles.holder}>
       <section ref={rootRef} className={styles.hero} aria-labelledby="work-title">
         <div className={styles.stage} data-hero="stage">
@@ -186,7 +154,6 @@ export function WorkHero({ projects, revealed }: WorkHeroProps) {
                 </div>
               ))}
           </div>
-          {/* The label and the line of text stay on top, so a passing screen never covers them. */}
           <div className={styles.overlay}>
             <div className={styles.title}>
               <TitleBlock layer="flat" />

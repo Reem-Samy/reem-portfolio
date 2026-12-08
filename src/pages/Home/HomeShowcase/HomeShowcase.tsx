@@ -4,15 +4,11 @@ import styles from './HomeShowcase.module.css'
 import { showcaseColumns } from './projects'
 
 interface HomeShowcaseProps {
-  /** True once the preloader starts revealing the page: the wall starts drifting. */
   revealed: boolean
-  /** True while the wall is fully opened away (its drift pauses). */
   parked?: boolean
-  /** Control of the wall's iris opening (driven by the scroll in `Home`). */
   wallRef?: Ref<DriftWallHandle>
 }
 
-/** Every tile shares this proportion (16:10), so the wall reads as an even gallery grid. */
 const TILE_ASPECT = 1.6
 
 interface WallLayout extends Pick<
@@ -22,10 +18,6 @@ interface WallLayout extends Pick<
   columnCount: 3 | 5 | 7
 }
 
-/**
- * Wall density per viewport (proposed — the wall is not in the Figma file):
- * enough columns to cover the screen edge to edge at every size.
- */
 const wallLayoutFor = (width: number): WallLayout => {
   const sized = (columnCount: WallLayout['columnCount'], cover: number, gap: number) => {
     const tileWidth = Math.round((width * cover) / columnCount - gap)
@@ -53,12 +45,6 @@ const useWallLayout = () => {
   return layout
 }
 
-/**
- * Home showcase: a full-screen React Bits Drift Wall of Reem's projects, the
- * first thing seen after the preloader. It starts drifting as the preloader
- * lifts. Scrolling opens a circular iris through it to reveal the profile card
- * intro behind it (see `Home`).
- */
 export function HomeShowcase({ revealed, parked = false, wallRef }: HomeShowcaseProps) {
   const { columnCount, ...layout } = useWallLayout()
   const columns = useMemo(() => showcaseColumns(columnCount), [columnCount])

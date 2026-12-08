@@ -11,11 +11,9 @@ import styles from './WorkList.module.css'
 gsap.registerPlugin(ScrollTrigger)
 
 interface WorkListProps {
-  /** Published projects without images yet (already filtered). */
   projects: ProjectListing[]
 }
 
-/** Up-right arrow, as in the site's buttons. */
 function ArrowIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -24,23 +22,6 @@ function ArrowIcon() {
   )
 }
 
-/**
- * More projects (reference: weflash.studio/projekte "Noch mehr geflasht."):
- * the published projects that have no images yet, as ruled text rows on a
- * light panel that slides up over the held grid. Each row: the project name,
- * its description and its tags, and an arrow; the whole row links to the
- * project's page.
- *
- * Hover (fine pointers): the other rows fade back, the name slides right and
- * the arrow nudges up-right; a preview screen with the project's cover image
- * (when it has one) follows the pointer up and down the list.
- *
- * Scroll: the panel rises with a torn top edge, tilted slightly and
- * straightening as it comes in; the heading rises line by line and each
- * row's rule draws across before its text rises in (once). At its end the
- * panel holds and slides left while the closing section sweeps in over it
- * from the right (see CtaSweep).
- */
 export function WorkList({ projects }: WorkListProps) {
   const pinRef = useRef<HTMLDivElement>(null)
   const sectionRef = useRef<HTMLElement>(null)
@@ -51,7 +32,6 @@ export function WorkList({ projects }: WorkListProps) {
   const previews = projects.filter((project) => project.coverUrl)
   const activeHasPreview = previews.some((project) => project.id === activeId)
 
-  // The preview follows the pointer with a short lag (immediately with reduced motion).
   useLayoutEffect(() => {
     const preview = previewRef.current
     if (!preview) return
@@ -75,7 +55,6 @@ export function WorkList({ projects }: WorkListProps) {
     if (!pin || !section) return
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Rising in: tilted slightly, straightening as it comes up the screen.
       gsap.fromTo(
         section,
         { rotate: -2.2 },
@@ -85,8 +64,6 @@ export function WorkList({ projects }: WorkListProps) {
           scrollTrigger: { trigger: section, start: 'top bottom', end: 'top 25%', scrub: true },
         },
       )
-      // At its end: holds (a pin without added spacing) and slides left as the closing
-      // section sweeps in over it.
       gsap.fromTo(section, { x: 0, xPercent: 0 }, {
         x: 0,
         xPercent: -35,
@@ -127,13 +104,11 @@ export function WorkList({ projects }: WorkListProps) {
           .fromTo(q('cell', row), { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.06 }, 0.2)
       })
     })
-    // The panel's pin was added after the page's other triggers were measured: re-measure all.
     ScrollTrigger.refresh()
     return () => mm.revert()
   }, [rowsKey])
 
   return (
-    // The holder keeps the pinned panel's spacer out of the page's own markup.
     <div className={styles.holder}>
       <div ref={pinRef}>
         <section ref={sectionRef} className={styles.section} aria-labelledby="work-more-title">
@@ -191,7 +166,6 @@ export function WorkList({ projects }: WorkListProps) {
                 ))}
               </ul>
 
-              {/* Decorative: the row link names the project. */}
               {previews.length > 0 && (
                 <div
                   ref={previewRef}

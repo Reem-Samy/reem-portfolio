@@ -4,15 +4,9 @@ import typeStyles from '../shared/Type.module.css'
 import styles from './ServicesDeliverables.module.css'
 
 interface ServicesDeliverablesProps {
-  /** Every deliverable across the services, in order (from Supabase). */
   deliverables: string[]
 }
 
-/**
- * What's included: the deliverables, as large ruled rows numbered 01–05
- * beside the heading (in the reference's type: oversized heading, plain
- * rows). Each rule draws across and its text rises in with the scroll.
- */
 export function ServicesDeliverables({ deliverables }: ServicesDeliverablesProps) {
   if (deliverables.length === 0) return null
   return (

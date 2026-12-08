@@ -6,17 +6,11 @@ interface RoleGroupProps {
   role: RoleGroupData;
 }
 
-/** Converts a Figma point into custom properties the desktop layout positions from. */
 const at = (name: string, [x, y]: readonly [number, number]) => ({
   [`--${name}-x`]: x,
   [`--${name}-y`]: y,
 });
 
-/**
- * One professional role: mono number, white title, orange accent word, a
- * thin orange rule, and the supporting skills. Parts carry `data-part` so the intro
- * timeline can reveal them one after another.
- */
 export function RoleGroup({ role }: RoleGroupProps) {
   const { layout } = role;
   const style = {

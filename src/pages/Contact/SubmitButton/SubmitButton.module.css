@@ -1,11 +1,3 @@
-/*
- * SEND MESSAGE: an arrow block and the label in one square-cut orange
- * button (the site's button: Space Grotesk, bold, uppercase, open
- * tracking). The white fill is an oversized rounded shape behind the
- * content, so its leading edge is curved as it pours in (positioned by
- * the script).
- */
-
 .button {
   position: relative;
   isolation: isolate;
@@ -90,7 +82,6 @@
   background: var(--color-text-heading);
 }
 
-/* Sending: a dot running round a faint ring. */
 .spinner {
   width: 1.15rem;
   height: 1.15rem;

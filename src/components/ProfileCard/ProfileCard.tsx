@@ -1,12 +1,3 @@
-/*
- * Profile Card — React Bits (https://reactbits.dev/components/profile-card),
- * MIT + Commons Clause, see THIRD_PARTY_NOTICES.md.
- *
- * The official component. Adaptations, kept minimal: CSS Module class names,
- * the Hugeicons mail icon inlined, the settings ref synced in an effect, and
- * the dark theme's two violet-grey surfaces set to the site's neutral ink.
- */
-
 import { memo, useEffect, useRef, type CSSProperties } from 'react';
 
 import styles from './ProfileCard.module.css';
@@ -51,11 +42,11 @@ type OrientationPermission = {
 
 const THEMES: Record<Palette, Record<string, string>> = {
   dark: {
-    '--pc-frame': 'rgba(33, 36, 44, 0.66)', // adaptation: neutral ink instead of violet-grey
+    '--pc-frame': 'rgba(33, 36, 44, 0.66)',
     '--pc-frame-edge': 'rgba(255, 255, 255, 0.08)',
     '--pc-frame-highlight': 'rgba(255, 255, 255, 0.07)',
     '--pc-frame-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
-    '--pc-tile': 'linear-gradient(180deg, #353943 0%, #23262d 100%)', // adaptation: neutral ink
+    '--pc-tile': 'linear-gradient(180deg, #353943 0%, #23262d 100%)',
     '--pc-tile-edge': 'rgba(255, 255, 255, 0.07)',
     '--pc-tile-highlight': 'rgba(255, 255, 255, 0.12)',
     '--pc-tile-shadow': '0 4px 10px -4px rgba(0, 0, 0, 0.7)',
@@ -99,7 +90,6 @@ const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' width='500' height='500'><filter id='g' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0.55 0 0 0 -0.24 0.55 0 0 0 -0.24 0.55 0 0 0 -0.24 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(#g)'/></svg>"
 )}")`;
 
-/** Hugeicons "Mail 01" (free set), inlined instead of adding the icon package. */
 const MailIcon = () => (
   <svg width={16} height={16} viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path
@@ -156,7 +146,6 @@ const ProfileCard = ({
   const engineRef = useRef<Engine | null>(null);
   const settings = { enableTilt, tiltStrength, parallax, mobileTiltSensitivity, intro };
   const settingsRef = useRef(settings);
-  // Adaptation: keep the latest settings in an effect (refs must not be written during render).
   useEffect(() => {
     settingsRef.current = { enableTilt, tiltStrength, parallax, mobileTiltSensitivity, intro };
   });

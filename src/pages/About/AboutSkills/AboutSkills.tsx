@@ -4,11 +4,6 @@ import { RevealHeading } from "../shared/RevealHeading";
 import styles from "./AboutSkills.module.css";
 import { SKILLS } from "./skills";
 
-/**
- * My Skills, as an editorial index: the heading and introduction, then the
- * eight areas in a ruled grid — number, title and what each one covers.
- * Revealed by the page's scroll reveals (see About).
- */
 export function AboutSkills() {
   return (
     <section

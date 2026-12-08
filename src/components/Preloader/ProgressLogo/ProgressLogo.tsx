@@ -8,15 +8,12 @@ import {
   REEM_LOGO_VIEWBOX,
 } from '../../BrandLogo/reemLogo'
 
-/** Imperative API used by the preloader to drive the fill every frame without re-rendering. */
 export interface ProgressLogoHandle {
-  /** Fills the logo from the bottom up. `progress` runs from 0 (outline only) to 1 (full logo). */
   setProgress: (progress: number) => void
 }
 
 interface ProgressLogoProps {
   ref?: Ref<ProgressLogoHandle>
-  /** Accessible name of the progress bar. */
   label: string
 }
 
@@ -24,24 +21,12 @@ const VIEWBOX = REEM_LOGO_VIEWBOX
 const VIEWBOX_BOTTOM = VIEWBOX.y + VIEWBOX.height
 const SHAPE_HEIGHT = REEM_LOGO_SHAPE.bottom - REEM_LOGO_SHAPE.top
 
-/**
- * The original REEM logo used as a progress indicator.
- *
- * Two layers share one SVG coordinate system:
- * - the logo's outline, clipped to the part that is not filled yet;
- * - the logo in its original white and orange, clipped to the filled part.
- *
- * The boundary between the two clip rectangles rises from the bottom of the
- * logo shape (0%) to its top (100%), so 50% fills exactly half of the visible
- * letters. Both layers are vector paths, so there is nothing to download.
- */
 export function ProgressLogo({ ref, label }: ProgressLogoProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const fillRectRef = useRef<SVGRectElement>(null)
   const outlineRectRef = useRef<SVGRectElement>(null)
   const lastPercentRef = useRef(-1)
 
-  // Unique, URL-safe ids for the clip paths (useId may contain characters invalid in url(#…)).
   const idBase = useId().replace(/[^\w-]/g, '')
   const fillClipId = `${idBase}-fill`
   const outlineClipId = `${idBase}-outline`
@@ -51,7 +36,6 @@ export function ProgressLogo({ ref, label }: ProgressLogoProps) {
     () => ({
       setProgress(progress) {
         const clamped = Math.min(Math.max(progress, 0), 1)
-        // Snap to the full crop at 100% so the soft top edge of the letters is included.
         const boundary = clamped >= 1 ? VIEWBOX.y : REEM_LOGO_SHAPE.bottom - clamped * SHAPE_HEIGHT
 
         fillRectRef.current?.setAttribute('y', String(boundary))

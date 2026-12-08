@@ -1,9 +1,3 @@
-/*
- * The card beside the form (reference: laboiteaslides.fr/contact, its info
- * card, there in the agency's purple): brand orange with ink text, rounded
- * corners, the profiles as rows with an arrow that turns and lifts on hover.
- */
-
 .card {
   display: grid;
   gap: clamp(28px, 2.6vw, 40px);
@@ -44,8 +38,6 @@
   line-height: 1.55;
 }
 
-/* ---- Email, phone, location (each only when set) ---- */
-
 .direct {
   display: grid;
   margin: 0;
@@ -76,8 +68,6 @@
   color: inherit;
   text-underline-offset: 0.2em;
 }
-
-/* ---- Profiles ---- */
 
 .socials {
   display: grid;

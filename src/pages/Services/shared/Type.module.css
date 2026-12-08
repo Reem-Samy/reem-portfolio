@@ -1,9 +1,3 @@
-/*
- * Services page type (reference: duo-studio.co/services — oversized, tightly
- * set uppercase display lines; small body copy set beside them). Lines rise
- * out of masks (see useScrollReveal / the page's own entrance).
- */
-
 .section {
   position: relative;
   padding-block: clamp(96px, 14svh, 180px);
@@ -42,7 +36,6 @@
   color: var(--color-text-body);
 }
 
-/* Section header: label and heading on the left, a short text on the right. */
 .head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);

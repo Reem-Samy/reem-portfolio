@@ -1,4 +1,3 @@
-/** Reem's eight skill areas (About "My Skills"), in order. */
 export interface Skill {
   number: string;
   title: string;

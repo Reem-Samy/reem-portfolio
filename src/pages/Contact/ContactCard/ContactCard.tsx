@@ -2,12 +2,10 @@ import type { ContactDetails } from '../../../services/profile'
 import styles from './ContactCard.module.css'
 
 interface ContactCardProps {
-  /** Reem's details from Supabase; null while they load or if they couldn't be loaded. */
   details: ContactDetails | null
   loading: boolean
 }
 
-/** Diagonal arrow for the profile links. */
 function Arrow() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -16,13 +14,6 @@ function Arrow() {
   )
 }
 
-/**
- * The card beside the form (reference: laboiteaslides.fr/contact, its info
- * card), in the brand orange. It shows only what's set in Supabase: the
- * email, phone and location from `site_profile` (each when present) and the
- * profiles from `social_links`. Nothing is made up: while a detail isn't set
- * it simply isn't shown.
- */
 export function ContactCard({ details, loading }: ContactCardProps) {
   const direct = details
     ? [

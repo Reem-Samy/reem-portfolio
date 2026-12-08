@@ -1,10 +1,3 @@
-/*
- * Education & Experience (reference: aerukart.com/about): a sticky left
- * column with a large marker for the current step, and a vertical rail on the
- * right whose orange fill follows the scroll. One column below 1024px
- * (proposed): the column is no longer sticky and the marker is hidden.
- */
-
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -52,7 +45,6 @@
   translate: 0 -105%;
 }
 
-/* ---------- The list and its rail ---------- */
 .timeline {
   position: relative;
 }

@@ -10,26 +10,9 @@ import { buildEntrance, startInteraction, startStillInteraction, type NotFoundPa
 import styles from './NotFound.module.css'
 
 const HEADING = 'Well, this wasn’t the plan.'
-/** Fine columns of the editorial grid (as on the Home "About me" section), plus the two outer edges. */
 const GRID_LINES = 7
 
-/**
- * Not found (`/404`, every unknown address, and a project that doesn't
- * exist): 4 ✳ 4 set huge, white, with Reem's orange asterisk (the Home
- * "About me" mark) standing in for the zero, over the site's fine grid
- * lines; then ERROR 404 — PAGE NOT FOUND, the heading, a line of text and
- * the way back (home, or the work).
- *
- * Motion (notFoundMotion.ts): a staged entrance once the page is showing
- * (after the preloader on a first visit); then the star turns slowly, spins
- * up when hovered and whirls with a bounce when clicked or tapped (it's a
- * button, so Enter and Space too); with a mouse the numbers, the star and
- * the grid drift a little after the pointer and the numbers tilt. Hovering
- * a number (or tapping it) turns it to an outline. Reduced motion: all in
- * place and still; a click turns the star a step.
- */
 export function NotFoundPage() {
-  // Also shown by the error boundary above the layout, where there's no outlet context.
   const context = useOutletContext<RootOutletContext | undefined>()
   const isRevealed = context?.isRevealed ?? true
   const rootRef = useRef<HTMLElement>(null)
@@ -76,7 +59,6 @@ export function NotFoundPage() {
     return () => mm.revert()
   }, [isRevealed])
 
-  // Touch: a tap on a number turns it to an outline and back (a mouse does it on hover).
   const toggleOutline = (index: 0 | 1) => (event: React.PointerEvent) => {
     if (event.pointerType === 'mouse') return
     setOutlined((current) => {
@@ -137,7 +119,6 @@ export function NotFoundPage() {
           </div>
           <h1 className={styles.heading}>
             {HEADING.split(' ').map((word, index) => (
-              // The space sits outside the mask, or the mask would swallow it.
               <Fragment key={index}>
                 {index > 0 && ' '}
                 <span className={styles.mask}>

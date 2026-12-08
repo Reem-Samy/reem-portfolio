@@ -1,15 +1,9 @@
 import { getSupabaseClient } from './supabase/client'
 
-/**
- * Services page content from Supabase: the services Reem offers
- * (`public.services`, each with its deliverables; publicly readable).
- */
-
 export interface Service {
   id: number
   title: string
   description: string | null
-  /** What the service includes (e.g. "Wireframes & User Flows"). */
   deliverables: string[]
 }
 
@@ -54,7 +48,6 @@ export async function fetchServicesContent(signal?: AbortSignal): Promise<Servic
   }
 }
 
-/** Every deliverable across the services, once each, in the order they first appear. */
 export const allDeliverables = (services: Service[]) => [
   ...new Set(services.flatMap((service) => service.deliverables)),
 ]

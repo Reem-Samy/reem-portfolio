@@ -1,10 +1,3 @@
-/*
- * About portrait: a wide frame (16:9 desktop, 4:5 mobile — proposed) on the
- * raised surface with a soft orange light behind Reem; the portrait (a cut-out
- * on a transparent background) stands on the frame's lower edge. The block
- * grid uses the page colour, so it reads as the page folding away.
- */
-
 .portrait {
   padding: 0 var(--layout-gutter) clamp(72px, 12svh, 160px);
 }
@@ -61,7 +54,6 @@
 .block {
   background: var(--color-bg);
   transform-origin: 50% 0;
-  /* Hairline overlap so no seams show between blocks. */
   margin: -0.5px;
 }
 

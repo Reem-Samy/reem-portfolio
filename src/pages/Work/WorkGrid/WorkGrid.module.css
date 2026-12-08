@@ -1,11 +1,3 @@
-/*
- * Work grid (reference: weflash.studio/projekte `.section_feature`): two
- * equal columns with a 32px gap at 1440px, 96px between cards, and the right
- * column starting 192px (two gaps) lower. The section slides up over the
- * held hero (it is above it and opaque), and is at least one screen tall so
- * that, while it is held, nothing behind it shows.
- */
-
 .holder {
   position: relative;
   z-index: 1;
@@ -32,8 +24,6 @@
   border-bottom: 1px solid var(--color-hairline);
 }
 
-/* ---- Columns ----------------------------------------------------------- */
-
 .grid {
   display: flex;
   align-items: flex-start;
@@ -56,8 +46,6 @@
   min-width: 0;
 }
 
-/* ---- Tablet (proposed): two columns, a smaller offset ------------------ */
-
 @media (max-width: 1023.98px) {
   .section {
     --row-gap: 64px;
@@ -67,8 +55,6 @@
     margin-top: var(--row-gap);
   }
 }
-
-/* ---- Mobile (proposed): one column, projects in order ------------------- */
 
 @media (max-width: 767.98px) {
   .section {
@@ -81,7 +67,6 @@
     gap: var(--row-gap);
   }
 
-  /* The columns step aside; each card's `order` keeps the original sequence. */
   .column {
     display: contents;
   }

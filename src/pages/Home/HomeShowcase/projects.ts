@@ -18,7 +18,6 @@ import memoryGameStory from '../../../assets/images/projects/memory-game-story.w
 import watchNotifications from '../../../assets/images/projects/watch-notifications.webp'
 import watchMessages from '../../../assets/images/projects/watch-messages.webp'
 
-/** Reem's projects on the Home showcase wall, keyed by a short id. */
 const PROJECTS = {
   'yalla-cook-start': {
     image: yallaCookStart,
@@ -124,18 +123,6 @@ const PROJECTS = {
 
 type ProjectId = keyof typeof PROJECTS
 
-/**
- * Curated wall layouts, one per column count (desktop 7, tablet 5, mobile 3).
- * Each inner list is a column, top to bottom; it repeats endlessly as it drifts.
- *
- * Rules (found with a small layout search, then fixed here so the wall is curated):
- * - related projects (the three Homex shots, BMW, TV, watches, settings, memory
- *   game) never share neighbouring columns or stack in a column;
- * - light and dark screens alternate down each column, and black-frame device
- *   mockups (TVs, laptops, watches) never stack;
- * - every project appears; repeats are kept to the minimum, only in columns
- *   that are not side by side, and at different heights so no pattern shows.
- */
 const LAYOUTS: Record<3 | 5 | 7, ProjectId[][]> = {
   7: [
     ['homex-about', 'watch-notifications', 'yalla-cook-start'],
@@ -181,9 +168,7 @@ const LAYOUTS: Record<3 | 5 | 7, ProjectId[][]> = {
   ],
 }
 
-/** The curated columns for a layout. */
 export const showcaseColumns = (columnCount: 3 | 5 | 7): DriftWallItem[][] =>
   LAYOUTS[columnCount].map((column) => column.map((id) => PROJECTS[id]))
 
-/** Every showcase image, for the preloader. */
 export const SHOWCASE_IMAGE_URLS = Object.values(PROJECTS).map((project) => project.image)

@@ -2,14 +2,12 @@ import { useId, useRef, useState, type DragEvent } from 'react'
 import fieldStyles from '../shared/Field.module.css'
 import styles from './UploadField.module.css'
 
-/** Files a visitor may attach: briefs, references, guidelines, screenshots. */
 const ATTACHMENT_TYPES = ['.pdf', '.png', '.jpg', '.jpeg', '.webp', '.doc', '.docx', '.ppt', '.pptx']
 const ATTACHMENT_MAX_BYTES = 10 * 1024 * 1024
 
 const formatSize = (bytes: number) =>
   bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`
 
-/** Why a file can't be attached, or null when it can. */
 function attachmentError(file: File) {
   const extension = file.name.slice(file.name.lastIndexOf('.')).toLowerCase()
   if (!ATTACHMENT_TYPES.includes(extension)) return 'This file type isn’t supported. Use PDF, PNG, JPG, WEBP, DOC(X) or PPT(X).'
@@ -25,19 +23,10 @@ interface UploadFieldProps {
   onChange: (file: File | null) => void
   error?: string | null
   onError: (message: string | null) => void
-  /** Shown under the field (for example, that files aren't sent yet). */
   note?: string
   disabled?: boolean
 }
 
-/**
- * The Contact form's attachment field (reference: laboiteaslides.fr/contact,
- * a field-shaped "add a file" pill with a paper-clip icon). Click, or press
- * Enter / Space, to choose a file, or drop one on it; while a file is
- * dragged over, the field lights orange. A chosen file shows its name and
- * size with a remove button; a file of the wrong type or size is refused
- * with a message, and the field stays empty.
- */
 export function UploadField({ id, label, file, onChange, error, onError, note, disabled = false }: UploadFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [dragging, setDragging] = useState(false)

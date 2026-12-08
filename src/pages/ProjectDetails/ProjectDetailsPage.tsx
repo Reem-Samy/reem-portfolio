@@ -7,13 +7,6 @@ import { NotFoundPage } from '../NotFound/NotFound'
 import { PagePlaceholder } from '../PagePlaceholder/PagePlaceholder'
 import styles from './ProjectDetailsPage.module.css'
 
-/**
- * Project details route (`/projects/:slug`): one template for every project.
- * Looks the project up in Supabase by its slug and handles loading, error,
- * and not-found states (a slug that doesn't exist shows the 404 page; a
- * failed lookup offers to try again). The page's visual design arrives later; for now it
- * shows the project's name and type from the database.
- */
 export function ProjectDetailsPage() {
   const { slug = '' } = useParams()
   const loader = useCallback((signal: AbortSignal) => fetchProjectBySlug(slug, signal), [slug])
@@ -40,7 +33,6 @@ export function ProjectDetailsPage() {
     )
   }
 
-  // Supabase answered and there's no such project: the 404 page.
   if (!project.data) return <NotFoundPage />
 
   return (

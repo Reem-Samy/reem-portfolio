@@ -2,11 +2,6 @@ import { useRef, useState } from 'react'
 import { GlossyOrb, type GlossyOrbHandle } from '../../components/GlossyOrb/GlossyOrb'
 import styles from './OrbPreview.module.css'
 
-/**
- * Inspection page for the glass orb: the model centred on the
- * site's #0A0820 background, with play/pause for the slow rotation and a
- * camera reset. Drag to rotate in any direction, scroll or pinch to zoom.
- */
 export function OrbPreview() {
   const modelRef = useRef<GlossyOrbHandle>(null)
   const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)

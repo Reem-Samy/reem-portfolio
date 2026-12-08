@@ -1,25 +1,5 @@
-/*
- * Home "About Me" — editorial, type-led layout (reference: moisez.com).
- *
- *   ■ ABOUT ME                               introduction
- *   (open space: the discs fall in here)
- *   I DESIGNED THINGS
- *   PEOPLE ACTUALLY
- *   USE.
- *   ───────────────────────────────────────── floor line
- *   paragraph                 Passionate line        MORE ABOUT ME
- *
- * A fine six-column grid runs behind everything. The heading is sized so its
- * longest line spans the content width on desktop; on tablet and mobile
- * (proposed) the lines break between words at a larger relative size.
- *
- * `--disc` is the discs' diameter; the open space above the heading is a
- * little more than one disc tall, so they can land on top of the letters.
- */
-
 .about {
   --disc: clamp(50px, 5.9vw, 108px);
-  /* The content column's width (the same as `.container`). */
   --content-w: min(100vw - 2 * var(--layout-gutter), var(--layout-content-max));
   --grid-line: rgb(253 253 253 / 5%);
 
@@ -27,11 +7,9 @@
   padding-top: calc(var(--site-header-h) + clamp(24px, 5vh, 64px));
   padding-bottom: clamp(56px, 10vh, 120px);
   background: var(--color-bg);
-  /* Nothing here may widen the page. */
   overflow-x: clip;
 }
 
-/* Hairline hand-over from Selected Work. */
 .about::before {
   content: '';
   position: absolute;
@@ -41,7 +19,6 @@
   background: var(--color-hairline);
 }
 
-/* Six fine columns across the content width (plus its two outer edges). */
 .grid {
   position: absolute;
   inset: 0 max(var(--layout-gutter), calc((100% - var(--layout-content-max)) / 2));
@@ -50,8 +27,6 @@
   background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
   background-size: calc(100% / 6) 100%;
 }
-
-/* ---- Top: label and introduction ---------------------------------------- */
 
 .top {
   position: relative;
@@ -74,13 +49,10 @@
   color: var(--color-text-body);
 }
 
-/* ---- Stage: open space + heading (the physics world) -------------------- */
-
 .stage {
   position: relative;
   padding-top: calc(var(--disc) * 1.55);
   margin-top: clamp(12px, 3vh, 40px);
-  /* A playground: pointer drags here move discs, so they never select the display type. */
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -97,11 +69,6 @@
 
 .heading {
   margin: 0;
-  /*
-   * Desktop: the longest line ("I DESIGNED THINGS", about 8em with its spaces)
-   * spans ~84% of the content width, leaving an open column on the right where
-   * discs fall beside the shorter lines. Within a share of the screen height.
-   */
   font-size: min(var(--content-w) / 9.5, 22svh);
   font-weight: var(--font-weight-bold);
   line-height: 0.88;
@@ -110,7 +77,6 @@
   color: var(--color-text-heading);
 }
 
-/* Each line rises out of its own mask (a little extra room at the bottom keeps the glyphs whole). */
 .lineMask {
   display: block;
   overflow: clip;
@@ -122,7 +88,6 @@
   display: block;
 }
 
-/* The discs: absolutely placed by the physics (translate + rotate), above the type. */
 .discs {
   position: absolute;
   inset: 0;
@@ -151,7 +116,6 @@
   scale: 1;
 }
 
-/* The floor the discs land on, drawn as the section's horizontal rule. */
 .floor {
   position: absolute;
   inset-inline: 0;
@@ -160,8 +124,6 @@
   background: var(--color-rule);
   transform-origin: 0 50%;
 }
-
-/* ---- Bottom: paragraph, statement, link --------------------------------- */
 
 .bottom {
   position: relative;
@@ -195,18 +157,11 @@
   justify-self: end;
 }
 
-/*
- * Below 1024px (proposed) the lines break between words — I DESIGNED / THINGS /
- * PEOPLE / ACTUALLY / USE. — and "I DESIGNED" (4.7em) spans ~80% of the width,
- * again leaving an open column on the right for the discs.
- */
 @media (max-width: 1023.98px) {
   .heading {
     font-size: min(var(--content-w) / 5.9, 13svh);
   }
 }
-
-/* ---- Tablet (proposed) --------------------------------------------------- */
 
 @media (max-width: 1199.98px) {
   .about {
@@ -236,8 +191,6 @@
     margin-top: 32px;
   }
 }
-
-/* ---- Mobile (proposed) --------------------------------------------------- */
 
 @media (max-width: 767.98px) {
   .about {

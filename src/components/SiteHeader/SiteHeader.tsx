@@ -17,13 +17,10 @@ import { BrandLogo } from "../BrandLogo/BrandLogo";
 import styles from "./SiteHeader.module.css";
 
 interface SiteHeaderProps {
-  /** Plays the entrance once the preloader starts lifting. */
   revealed: boolean;
 }
 
-/** Scroll distance after which the bar turns into a frosted glass pill. */
 const PILL_AFTER_PX = 24;
-/** Matches the mobile breakpoint in the CSS (reference: torquestudio.es switches at 880px). */
 const MOBILE_QUERY = "(max-width: 880px)";
 
 interface DropPosition {
@@ -31,7 +28,6 @@ interface DropPosition {
   width: number;
 }
 
-/** Up-right arrow used in the CTA's arrow swap. */
 function Arrow() {
   return (
     <svg
@@ -46,11 +42,6 @@ function Arrow() {
   );
 }
 
-/**
- * Hand-drawn marker stroke shown before a hovered menu link (reference:
- * moisez.com menu): two rough passes of the brush, each drawn along its
- * length (`pathLength` 1, animated by the dash offset).
- */
 function MenuStroke() {
   return (
     <svg
@@ -65,7 +56,6 @@ function MenuStroke() {
   );
 }
 
-/** Draws the stroke in from the left (hover / focus) or wipes it out to the right. */
 function animateStroke(link: HTMLElement, show: boolean) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const paths = link.querySelectorAll("path");
@@ -77,7 +67,6 @@ function animateStroke(link: HTMLElement, show: boolean) {
       { strokeDashoffset: 0, duration: 0.55, ease: "power3.out", stagger: 0.08 },
     );
   } else {
-    // Nothing to wipe while the stroke is hidden (a tween from 1 to −1 would flash it).
     const offset = Number(gsap.getProperty(paths[0], "strokeDashoffset"));
     if (!paths.length || offset >= 0.999) return;
     gsap.to(paths, {
@@ -89,29 +78,9 @@ function animateStroke(link: HTMLElement, show: boolean) {
   }
 }
 
-/**
- * The site's single fixed header (reference: torquestudio.es).
- *
- * Desktop: REEM logo on the left, the page links in the centre, LET'S TALK on
- * the right. At the top of a page the bar is transparent; once scrolled it
- * becomes a frosted glass pill. A glass "drop" slides under the hovered or
- * focused link, the current page gets a thin underline, and the CTA fills
- * white with an arrow swap.
- *
- * ≤ 880px: the links fold into a burger that morphs into a cross and drops a
- * full-screen panel with large numbered links, the CTA and (when set in
- * Supabase) the contact and social links. Hovering a panel link (reference:
- * moisez.com) slides its word right behind an orange marker stroke that draws
- * in from the left, and fades the other links; leaving wipes the stroke out
- * to the right. Escape, a link, a route change or
- * growing to desktop closes it; page scrolling is locked while it is open.
- *
- * The height is exposed as `--site-header-h` so sections keep clear of it.
- */
 export function SiteHeader({ revealed }: SiteHeaderProps) {
   const { pathname } = useLocation();
   const [isPill, setIsPill] = useState(false);
-  // The menu belongs to the page it was opened on, so navigating closes it.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const isOpen = openOn === pathname;
   const [drop, setDrop] = useState<DropPosition | null>(null);
@@ -132,7 +101,6 @@ export function SiteHeader({ revealed }: SiteHeaderProps) {
       : [];
   const email = contact.status === "ready" ? contact.data.email : null;
 
-  // Glass pill once the page has scrolled (rAF-throttled; Lenis drives the native scroll position).
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -155,7 +123,6 @@ export function SiteHeader({ revealed }: SiteHeaderProps) {
     if (returnFocus) toggleRef.current?.focus();
   }, []);
 
-  // While open: lock scrolling, focus the first link, close on Escape, keep Tab inside the header.
   useEffect(() => {
     if (!isOpen) return;
     setScrollLocked(true);
@@ -190,7 +157,6 @@ export function SiteHeader({ revealed }: SiteHeaderProps) {
     };
   }, [isOpen, close]);
 
-  // Growing to the desktop layout closes the menu.
   useEffect(() => {
     const mobile = window.matchMedia(MOBILE_QUERY);
     const onChange = () => !mobile.matches && setOpenOn(null);
@@ -198,7 +164,6 @@ export function SiteHeader({ revealed }: SiteHeaderProps) {
     return () => mobile.removeEventListener("change", onChange);
   }, []);
 
-  // Glass drop: follows the hovered or focused link, relative to the link row.
   const moveDropTo = (target: HTMLElement) => {
     const row = target.closest<HTMLElement>(`.${styles.linkRow}`);
     if (!row) return;
@@ -324,7 +289,6 @@ export function SiteHeader({ revealed }: SiteHeaderProps) {
                       animateStroke(event.currentTarget, false);
                   }}
                   onFocus={(event) => {
-                    // Keyboard focus only (opening the menu focuses the first link too).
                     if (event.currentTarget.matches(":focus-visible"))
                       animateStroke(event.currentTarget, true);
                   }}

@@ -1,11 +1,3 @@
-/*
- * Profile Card — React Bits (https://reactbits.dev/components/profile-card),
- * MIT + Commons Clause, see THIRD_PARTY_NOTICES.md.
- *
- * The official stylesheet, unchanged apart from being a CSS Module (class
- * names kept as-is) and the card's type using the site's fonts.
- */
-
 .profile-card {
   --pc-light-x: 50%;
   --pc-light-y: 50%;
@@ -174,12 +166,6 @@
   filter: brightness(0.8) contrast(1.5);
 }
 
-/*
- * Adaptation: the portrait is a transparent cut-out whose head touches the
- * image's top edge, so the photo box starts `--pc-photo-headroom` below the
- * tile's top. The whole head then shows inside the card, never cropped by its
- * top edge (the photo still fills the width and sits on the tile's bottom).
- */
 .profile-card__photo {
   --pc-photo-headroom: 11%;
 

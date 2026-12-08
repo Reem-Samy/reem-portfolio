@@ -1,12 +1,3 @@
-/*
- * Closing call to action (reference: weflash.studio — a centred CTA band
- * about 765px tall with oversized bold type, −3% tracking; here in Space
- * Grotesk, uppercase, on the Holo Mosaic background).
- *
- * The section sits above the footer (z-index) and casts a soft shadow onto
- * it, so the footer reads as lying underneath while it is uncovered.
- */
-
 .cta {
   position: relative;
   z-index: 4;
@@ -38,7 +29,6 @@
   inset: 0;
 }
 
-/* Readability: a dark pool in the middle and a fade into the neighbouring sections. */
 .scrim {
   position: absolute;
   inset: 0;
@@ -59,7 +49,6 @@
   pointer-events: none;
 }
 
-/* The content box only covers the copy, so the pointer still reaches the mosaic around it. */
 .content {
   position: relative;
   display: flex;
@@ -89,7 +78,6 @@
   color: var(--color-text-heading);
 }
 
-/* Each line rises out of its own mask. */
 .mask {
   display: block;
   overflow: hidden;

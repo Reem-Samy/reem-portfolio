@@ -1,11 +1,3 @@
-/**
- * Tracks the real loading progress of the page: web fonts, the window `load`
- * event, and any extra image URLs. Calls `onProgress` with a value from 0 to 1
- * each time one of them settles. Failed assets count as settled so a broken
- * URL never blocks the site.
- *
- * @returns A cleanup function that stops further progress reports.
- */
 export function trackPageLoad(
   assetUrls: readonly string[],
   maxWaitMs: number,

@@ -1,9 +1,3 @@
-/*
- * Drift Wall styles (React Bits DriftWall.css as a CSS Module).
- * Changes: one uniform tile size with images cropped to fill it, a
- * configurable overlay strength, and no focus styles (tiles are not focusable).
- */
-
 .wall {
   --dw-tile-w: 200px;
   --dw-tile-h: 132px;
@@ -22,11 +16,6 @@
   overflow: hidden;
 }
 
-/*
- * The wall itself: its background plus the masked, perspective surface.
- * While the iris is open (`[data-iris]`, radius `--dw-iris`), a soft-edged
- * circular hole at the centre shows what is behind the wall.
- */
 .layer {
   position: absolute;
   inset: 0;
@@ -42,10 +31,6 @@
   mask-image: radial-gradient(circle at 50% 50%, transparent var(--dw-iris), #000 calc(var(--dw-iris) + 28px));
 }
 
-/*
- * The light along the iris edge: a thin ring, brand orange and cool grey around its
- * circumference (turning slowly as it opens), fading out as it widens.
- */
 .irisEdge {
   position: absolute;
   inset: 0;
@@ -166,7 +151,6 @@
   transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Hovered tile lifts toward the viewer at full brightness. */
 .isActive .inner {
   opacity: 1;
   transform: translateZ(var(--dw-lift));

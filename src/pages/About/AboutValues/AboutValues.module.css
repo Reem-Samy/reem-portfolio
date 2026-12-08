@@ -1,5 +1,3 @@
-/* My Values: ruled rows — number, large title, sentence (stacked on mobile, proposed). */
-
 .header {
   display: flex;
   flex-direction: column;

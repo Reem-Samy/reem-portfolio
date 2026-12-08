@@ -1,10 +1,3 @@
-/*
- * Call-to-action button (reference: decocode.cz — square corners, uppercase
- * 13px semibold labels, solid orange or light outline; torquestudio.es —
- * the arrow swap and its easing). Lengths are in `em` of the label so a
- * larger font scales the whole button.
- */
-
 .button {
   --button-bg: var(--color-accent);
   --button-fg: var(--color-on-accent);
@@ -66,7 +59,6 @@
   display: block;
 }
 
-/* Icon window: two copies of the glyph, one leaving to the top right while the other arrives. */
 .icon {
   position: relative;
   display: block;
@@ -102,7 +94,6 @@
   translate: 0 0;
 }
 
-/* The download icon drops down instead of flying to the corner. */
 .button[data-icon="download"] .glyph:last-child {
   translate: 0 -105%;
 }

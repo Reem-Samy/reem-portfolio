@@ -9,32 +9,12 @@ import styles from './ServicesHero.module.css'
 gsap.registerPlugin(ScrollTrigger)
 
 const HEADING_LINES = ['What I can', 'create', 'for you.']
-/** The line set in the accent colour. */
 const ACCENT_LINE = 2
 const DESCRIPTION =
   'I combine design, development, and creativity to build engaging, user-focused digital experiences.'
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/**
- * Services hero (reference: laboiteaslides.fr/la-methode-labas). A full
- * screen with the SERVICES label at the top and the oversized, centred
- * WHAT I CAN / CREATE / FOR YOU. whose last line runs into a row of glass
- * blades standing across the lower third (glassScene.ts, Three.js): below
- * the blades' top edge the heading is only seen through the glass.
- *
- * - Entrance (once the page shows): the blades rise from below, the middle
- *   ones first, turning square as they land; the heading lines rise out of
- *   their masks one after another; the label follows.
- * - Scroll (scrubbed, reversible): the screen holds while the lines sink
- *   back into their masks (last line first) and the blades turn outwards
- *   and sink away; then a panel with a curved top edge rises over the
- *   hero, flattening as it comes up, carrying the line of text, whose
- *   words light up with the scroll. The Services list follows on the same
- *   background.
- * - Reduced motion: everything in place, nothing moves. Without WebGL the
- *   heading shows whole on the plain background.
- */
 export function ServicesHero() {
   const rootRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
@@ -42,11 +22,9 @@ export function ServicesHero() {
   const titleRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const sceneRef = useRef<GlassScene | null>(null)
-  /** What the scene shows; tweened by the entrance and the scroll, drawn by the ticker. */
   const stateRef = useRef<GlassState>({ enter: 0, out: 0 })
   const { isRevealed } = useRootOutletContext()
 
-  // The glass scene: created once, drawn on frames where something changed.
   useLayoutEffect(() => {
     const stage = stageRef.current
     const canvas = canvasRef.current
@@ -62,7 +40,6 @@ export function ServicesHero() {
     let lastHeadingKey = ''
     const masks = Array.from(title.querySelectorAll<HTMLElement>('[data-hero="mask"]'))
 
-    /** The heading lines as the scene needs them, measured from the page (they move). */
     const measure = (): HeadingLine[] => {
       const origin = stage.getBoundingClientRect()
       const offset = (rect: DOMRect) => new DOMRect(rect.left - origin.left, rect.top - origin.top, rect.width, rect.height)
@@ -89,10 +66,8 @@ export function ServicesHero() {
       const key = `${state.enter.toFixed(4)}|${state.out.toFixed(4)}|${headingKey}`
       if (!force && key === lastKey) return
       lastKey = key
-      // Repaint the heading behind the glass only when it (or the glass line) moved.
       if (force || headingKey !== lastHeadingKey) {
         lastHeadingKey = headingKey
-        // The HTML heading stops where the glass starts; below that the scene shows it through the blades.
         title.style.clipPath = `inset(0 0 ${Math.max(0, stage.clientHeight - band).toFixed(1)}px 0)`
         scene.setHeading(lines, band)
       }
@@ -112,7 +87,6 @@ export function ServicesHero() {
       visible = entry.isIntersecting
     })
 
-    // Three.js loads with this page only; the fonts must be in before the heading is painted into the scene.
     Promise.all([import('./glassScene'), document.fonts.ready])
       .then(([{ createGlassScene }]) => {
         if (disposed) return
@@ -149,7 +123,6 @@ export function ServicesHero() {
     }
   }, [])
 
-  // Entrance, once the page is showing.
   useLayoutEffect(() => {
     const root = rootRef.current
     if (!root) return
@@ -170,7 +143,6 @@ export function ServicesHero() {
     return () => mm.revert()
   }, [isRevealed])
 
-  // Scroll: the hero empties while it holds, then the panel rises over it.
   useLayoutEffect(() => {
     const root = rootRef.current
     const panel = panelRef.current
@@ -193,7 +165,6 @@ export function ServicesHero() {
         .fromTo(lines, { yPercent: 0 }, { yPercent: 112, duration: 0.6, stagger: { each: 0.14, from: 'end' } }, 0)
         .fromTo(label, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3 }, 0)
 
-      // The panel's curved edge flattens as it comes up.
       gsap.fromTo(
         panel.querySelector('[data-hero="curve"]'),
         { scaleY: 1 },
@@ -203,7 +174,6 @@ export function ServicesHero() {
           scrollTrigger: { trigger: panel, start: 'top bottom', end: 'top 15%', scrub: true },
         },
       )
-      // The words light up one after another as the text comes into view.
       gsap.fromTo(
         panel.querySelectorAll('[data-hero="word"]'),
         { opacity: 0.22 },
@@ -248,7 +218,6 @@ export function ServicesHero() {
             </h1>
           </div>
         </div>
-        {/* Scroll room while the hero holds and empties. */}
         <div className={styles.hold} aria-hidden="true" />
 
         <div ref={panelRef} className={styles.panel}>

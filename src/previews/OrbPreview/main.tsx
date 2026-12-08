@@ -1,5 +1,3 @@
-// Entry for the standalone glass orb preview (previews/orb/index.html).
-// Development-only: it isn't part of the site's router or production build.
 import '../../styles/tokens.css'
 import '../../styles/global.css'
 import '../../styles/typography.css'

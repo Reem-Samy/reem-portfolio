@@ -1,5 +1,3 @@
-// ESLint flat configuration for Reem Portfolio.
-// Type-aware TypeScript rules + React Hooks + React Refresh (Vite HMR safety).
 import js from '@eslint/js'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
@@ -21,14 +19,12 @@ export default defineConfig([
       ecmaVersion: 2023,
       globals: globals.browser,
       parserOptions: {
-        // Uses the nearest tsconfig for each file (app vs. node/tooling).
         projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
     },
   },
   {
-    // Plain JS tooling files (like this config) are not part of a TS project.
     files: ['**/*.js'],
     extends: [js.configs.recommended],
     languageOptions: { globals: globals.node },

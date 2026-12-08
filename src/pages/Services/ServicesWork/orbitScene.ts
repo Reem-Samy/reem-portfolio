@@ -1,64 +1,31 @@
 import * as THREE from 'three'
 import { FADE_FROM, FADE_TO, RADIUS, SCREEN_ANGLE, SCREEN_ARC, STEP } from './orbitConstants'
 
-/**
- * Selected work's ring of screens (reference: miscstudio.nl, "Selected
- * work"). The projects are curved screens set round a ring that stands on
- * the heading, like labels round a bottle, seen from in front: turning the
- * ring brings one screen after another across the front, over the type,
- * while its neighbours turn away round the sides.
- *
- * - The ring leans (its right side lower, its top tipped back), so the
- *   screens come in low on the right and leave high on the left.
- * - At rest the screens stand upright on it; while it turns they tip over
- *   (one way going forward, the other way going back) and straighten when
- *   it stops (`lean`, worked out by the caller from the ring's speed).
- * - Round the sides a screen breaks up into the site's 2px orange dots on
- *   a 4px grid (as the My workflow icons are drawn), cell by cell, and is
- *   gone before it reaches the back, so the back never covers the heading.
- *   A screen whose image is still loading shows as dots in the same way.
- * - The screen under the pointer comes forward a little.
- *
- * World units are arbitrary; the camera is fixed and the caller only turns
- * the ring (`render`) and asks which screen is under a point (`pick`).
- */
-
-/** Camera distance from the ring's axis. */
 const CAMERA_DISTANCE = 19
-/** Screen proportions: the image's own, within limits. */
 const ASPECT_DEFAULT = 1.6
 const ASPECT_MIN = 1.45
 const ASPECT_MAX = 1.9
 const SEGMENTS = 64
-/** The ring's lean (towards the right) and backward tip (radians). */
 const TILT = 0.2
 const TIP_BACK = 0.1
-/** Going back, the screens tip this many times further (they tip with the ring's lean, not against it). */
 const BACK_TIP_FACTOR = 2
-/**
- * Field of view: 32° on landscape screens (the front screen about 45% of
- * the width); on narrower ones it widens just enough for the front screen
- * to fill about 80% of the width.
- */
 const FOV_MIN = 32
 const FRONT_SHARE = 0.8
-/** Dot grid cell (CSS px) and how far the hovered screen comes forward. */
 const DOT_CELL = 4
 const HOVER_SCALE = 0.035
 
-const VERTEX = /* glsl */ `
+const VERTEX = `
 uniform float uAlong;
 uniform float uAngle;
 varying vec2 vUv;
 varying float vAround;
 void main() {
   vUv = uv;
-  // How far round the ring this point is from the front.
   vAround = abs(uAlong + (uv.x - 0.5) * uAngle);
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
 }`
 
-const FRAGMENT = /* glsl */ `
+const FRAGMENT = `
 precision highp float;
 uniform sampler2D uMap;
 uniform float uHasMap;
@@ -84,10 +51,7 @@ void main() {
   float aa = fwidth(edge);
   float shape = 1.0 - smoothstep(-aa, aa, edge);
 
-  // How much of the screen is formed here: all of it at the front, none past the fade.
   float formed = (1.0 - smoothstep(uFade.x, uFade.y, vAround)) * uReady;
-  // Every grid cell forms at its own moment: first a 2px dot, growing to the
-  // full cell, then the image.
   vec2 cell = floor(gl_FragCoord.xy / uCell);
   vec2 inCell = fract(gl_FragCoord.xy / uCell) - 0.5;
   float grow = formed * 1.6 - noise(cell) * 0.6;
@@ -99,8 +63,6 @@ void main() {
   gl_FragColor = vec4(colour, shape * inDot);
   #include <colorspace_fragment>
 
-  // Turning away, a screen dims a little; a soft band of glare crosses it
-  // and a faint dark rim keeps its edge on the dark page.
   float turned = smoothstep(0.25, 1.3, vAround);
   float glare = smoothstep(0.5, 0.0, abs(vUv.x - vUv.y * 0.4 - 0.42)) * 0.06;
   float rim = 1.0 - smoothstep(0.0, 0.01, -edge);
@@ -110,19 +72,11 @@ void main() {
 
 export interface OrbitScene {
   resize: (width: number, height: number) => void
-  /**
-   * Draws the ring turned to `rotation` (radians; screen i is at the front
-   * at i × STEP), with the screens tipped by `lean` (−1 … 1) and `hovered`
-   * (index, or −1) brought forward. `frames` is the time since the last
-   * draw in 60fps frames. Returns true once nothing is still easing.
-   */
   render: (rotation: number, lean: number, hovered: number, frames: number) => boolean
-  /** Index of the screen under a point (CSS px in the canvas), or −1. */
   pick: (x: number, y: number) => number
   dispose: () => void
 }
 
-/** A strip of the ring's surface: curved left to right, straight up and down, its origin at the middle of its front. */
 function screenGeometry(aspect: number) {
   const height = SCREEN_ARC / aspect
   const positions: number[] = []
@@ -159,7 +113,6 @@ export function createOrbitScene(canvas: HTMLCanvasElement, images: string[], do
   const camera = new THREE.PerspectiveCamera(FOV_MIN, 1, 0.1, 100)
   camera.position.set(0, 0, CAMERA_DISTANCE)
 
-  // The ring's frame: right side lower, top tipped back.
   const ring = new THREE.Quaternion().setFromEuler(new THREE.Euler(TIP_BACK, 0, -TILT, 'ZXY'))
   const tipForward = new THREE.Quaternion().setFromEuler(new THREE.Euler(TIP_BACK, 0, TILT, 'ZXY'))
   const tipBack = new THREE.Quaternion().setFromEuler(new THREE.Euler(TIP_BACK, 0, -TILT * BACK_TIP_FACTOR, 'ZXY'))
@@ -174,7 +127,6 @@ export function createOrbitScene(canvas: HTMLCanvasElement, images: string[], do
   let disposed = false
 
   const screens = images.map((url, index) => {
-    /** Share of the image shown across and up the screen (cover fit). */
     const cover = new THREE.Vector2(1, 1)
     const material = new THREE.ShaderMaterial({
       vertexShader: VERTEX,
@@ -210,7 +162,6 @@ export function createOrbitScene(canvas: HTMLCanvasElement, images: string[], do
       textures.push(texture)
       const image = texture.image as { width: number; height: number }
       const imageAspect = image.width / image.height
-      // The screen takes the image's proportions within limits; the rest of the image is cropped (centred).
       const aspect = Math.min(ASPECT_MAX, Math.max(ASPECT_MIN, imageAspect))
       mesh.geometry.dispose()
       mesh.geometry = screenGeometry(aspect)
@@ -246,12 +197,10 @@ export function createOrbitScene(canvas: HTMLCanvasElement, images: string[], do
     for (const mesh of screens) {
       const { index } = mesh.userData as { index: number }
       const along = index * STEP - rotation
-      // Its place on the leaning ring, facing out from it; then tipped while the ring turns.
       mesh.position.set(RADIUS * Math.sin(along), 0, RADIUS * Math.cos(along)).applyQuaternion(ring)
       facing.setFromAxisAngle(upAxis, along)
       tipped.copy(lean < 0 ? tipBack : tipForward).multiply(facing)
       mesh.quaternion.copy(facing).slerp(tipped, Math.abs(lean))
-      // Nearer screens draw last, so the front one covers its neighbours.
       mesh.renderOrder = Math.round(Math.cos(along) * 100)
 
       const data = mesh.userData as { hover: number; ready: number; loaded: boolean }
@@ -277,8 +226,6 @@ export function createOrbitScene(canvas: HTMLCanvasElement, images: string[], do
     pointer.set((x / width) * 2 - 1, -(y / height) * 2 + 1)
     raycaster.setFromCamera(pointer, camera)
     for (const hit of raycaster.intersectObjects(screens, false)) {
-      // Only where the screen is formed: measured round the ring as the shader does,
-      // so a faded screen round the side never takes the front one's clicks.
       const mesh = hit.object as (typeof screens)[number]
       const along = mesh.material.uniforms.uAlong.value as number
       const around = Math.abs(along + ((hit.uv?.x ?? 0.5) - 0.5) * SCREEN_ANGLE)

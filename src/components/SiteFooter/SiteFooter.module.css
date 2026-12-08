@@ -1,12 +1,3 @@
-/*
- * Site footer (reference: weflash.studio).
- * A full-screen dark band (reference #0B0F10 with a soft radial light; here
- * the palette's deepest ink with a faint orange glow) whose content is
- * uncovered from beneath the section above. Group labels: 12px mono
- * uppercase, 0.16em tracking, muted. Links: 15–16px, near white, marker
- * hover. The REEM wordmark spans the content width at the bottom.
- */
-
 .footer {
   position: relative;
   z-index: 1;
@@ -33,7 +24,6 @@
   margin-inline: auto;
 }
 
-/* ---------- Link groups ---------- */
 .groups {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -77,13 +67,11 @@
   overflow-wrap: anywhere;
 }
 
-/* A label waiting for its URL (set in Supabase): shown, not interactive. */
 .pending {
   color: var(--color-text-muted);
   opacity: 0.6;
 }
 
-/* ---------- Wordmark ---------- */
 .wordmark {
   display: block;
   margin-top: auto;
@@ -93,7 +81,6 @@
   width: 100%;
 }
 
-/* ---------- Bottom bar ---------- */
 .bottom {
   display: flex;
   flex-wrap: wrap;

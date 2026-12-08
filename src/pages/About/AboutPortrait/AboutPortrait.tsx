@@ -7,18 +7,10 @@ import styles from "./AboutPortrait.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** The block mask over the portrait: 6 × 4 tiles (reference: aerukart.com uses 24 blocks). */
 const COLUMNS = 6;
 const ROWS = 4;
 const BLOCKS = Array.from({ length: COLUMNS * ROWS }, (_, index) => index);
 
-/**
- * About portrait (reference: aerukart.com/about): a wide frame with Reem's
- * portrait, uncovered by a grid of 24 blocks that fold away from the centre
- * outwards as it scrolls into view, while the image settles from a slight
- * zoom. A caption sits underneath: name on the left, role on the right.
- * Scrubbed and reversible; reduced motion shows the portrait directly.
- */
 export function AboutPortrait() {
   const sectionRef = useRef<HTMLElement>(null);
 

@@ -1,24 +1,3 @@
-/*
- * Fixed site header (reference: torquestudio.es).
- *
- * Desktop: a 72px bar 14px below the top edge and 16px from the sides
- * (proposed: the side inset grows with the page gutter on large screens).
- * Transparent at the top; once scrolled it becomes a frosted glass pill —
- * reference values: rgba(16 11 8 / 50%) tinted to the palette's ink,
- * blur(28px) saturate(1.4), inset light rim and a soft drop shadow.
- * Links 14.4px, muted → white on hover; current page white with a 1px
- * underline 5px below. A glass "drop" (40px tall) slides under the hovered
- * link. Easing: cubic-bezier(.16, .84, .3, 1).
- *
- * ≤ 880px: burger → cross, full-screen panel (reference rgba(7 5 4 / 97%),
- * here the palette's veil) dropping from the top, 2.6rem links.
- */
-
-/*
- * Registered as a length so its computed value resolves to px: scripts read it
- * (the Home intro keeps the profile card clear of the header) and an
- * unregistered calc() would compute to an unparsed string.
- */
 @property --site-header-h {
   syntax: '<length>';
   inherits: true;
@@ -75,7 +54,6 @@
   box-shadow: var(--highlight-glass-inset), var(--shadow-raised);
 }
 
-/* ---------- Entrance: logo, links and CTA drop in one after another ---------- */
 .item {
   opacity: 0;
   translate: 0 -18px;
@@ -90,7 +68,6 @@
   translate: 0 0;
 }
 
-/* ---------- Logo ---------- */
 .logoLink {
   justify-self: start;
   display: block;
@@ -101,7 +78,6 @@
   width: clamp(84px, 6.4vw, 108px);
 }
 
-/* ---------- Desktop links ---------- */
 .desktopNav {
   justify-self: center;
 }
@@ -120,7 +96,6 @@
   list-style: none;
 }
 
-/* Glass drop sliding under the hovered link. */
 .drop {
   position: absolute;
   top: 50%;
@@ -189,7 +164,6 @@
   transform-origin: left;
 }
 
-/* ---------- CTA: glass pill that turns white, with the arrow swap ---------- */
 .cta,
 .panelCta {
   display: inline-flex;
@@ -224,7 +198,6 @@
   color: var(--color-on-accent);
 }
 
-/* Arrow badge: an orange disc whose arrow flies out to the top right and back in. */
 .arrow {
   position: relative;
   display: block;
@@ -262,12 +235,10 @@
   translate: 0 0;
 }
 
-/* ---------- Burger (mobile) ---------- */
 .toggle {
   display: none;
 }
 
-/* ---------- Mobile panel ---------- */
 .panel {
   position: fixed;
   inset: 0;
@@ -354,7 +325,6 @@
     rotate: -45deg;
   }
 
-  /* The bar stays clear over the panel so the burger reads as part of it. */
   .header[data-open] .bar {
     background: transparent;
     box-shadow: none;
@@ -397,7 +367,6 @@
   list-style: none;
 }
 
-/* Each link rises out of its own mask after the panel has dropped in. */
 .panelLinks li {
   overflow: hidden;
 }
@@ -442,12 +411,6 @@
   color: var(--color-accent);
 }
 
-/*
- * Hover / focus (reference: moisez.com menu): the word slides right by the
- * stroke's length while the marker stroke draws in before it (dash offset,
- * animated by script: 1 hidden, 0 drawn, −1 wiped out to the right); the
- * other links fade back.
- */
 .panelWord {
   display: inline-block;
   transition:
@@ -534,7 +497,6 @@
     transition-delay: 0s !important;
   }
 
-  /* No slide or stroke: hover only brightens the word. */
   .panelLink:hover .panelWord,
   .panelLink:focus-visible .panelWord {
     translate: none;

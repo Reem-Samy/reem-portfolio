@@ -6,11 +6,8 @@ import { createParticleField, type ParticleField } from './particleField'
 import styles from './ServicesWorkflow.module.css'
 import { WORKFLOW_STEPS } from './workflowSteps'
 
-/** Distance between neighbouring steps as they rise through the screen (svh). */
 const SPREAD = 62
-/** Blur (px) of a step one position away from the centre. */
 const MAX_BLUR = 12
-/** Snap: idle time (ms) before settling, the range (in steps) it acts within. */
 const SNAP_IDLE = 380
 const SNAP_RANGE = 0.3
 
@@ -19,26 +16,6 @@ const pad = (n: number) => String(n).padStart(2, '0')
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/**
- * My Workflow (reference: miscstudio.nl, "How it works"). The section holds
- * on screen (sticky) for about five screens of scrolling while it moves
- * through Reem's five stages, then lets the page scroll on:
- *
- * - The steps rise through the middle, sharp at the centre and blurring and
- *   fading as they move away; the counter (01 / 05) follows.
- * - The dial on the left turns one notch per step; the current number is
- *   white with an orange dot.
- * - On the right, a field of orange dots draws the current step's icon and
- *   bursts and re-forms into the next one; the pointer shoves the dots
- *   aside (see particleField.ts).
- * - When the scroll comes to rest close to a step, it glides the last bit
- *   onto it. Everything follows the scroll position, so it all reverses.
- *
- * Below 1024px the dial becomes an arc across the top, with the dots under
- * it and the steps below (proposed, after the reference's phone layout).
- * Reduced motion: no hold or animation; the steps are a plain list, each
- * with its icon.
- */
 export function ServicesWorkflow() {
   const sectionRef = useRef<HTMLElement>(null)
   const dialRef = useRef<HTMLDivElement>(null)
@@ -68,7 +45,6 @@ export function ServicesWorkflow() {
     )
     fieldRef.current = field
 
-    // The dial's notch angle and direction come from the CSS (they differ on narrow screens).
     let stepAngle = 28
     let dialDirection = 1
     const readDial = () => {
@@ -77,7 +53,6 @@ export function ServicesWorkflow() {
       dialDirection = parseFloat(style.getPropertyValue('--dial-dir')) || 1
     }
 
-    /** Scroll progress through the held section, 0 → 1. */
     const progress = () => {
       const rect = section.getBoundingClientRect()
       const travel = rect.height - window.innerHeight
@@ -92,14 +67,12 @@ export function ServicesWorkflow() {
       steps.forEach((step, i) => {
         const offset = i - next
         const distance = Math.min(Math.abs(offset), 1)
-        // Sharp for the last stretch into the centre, then softening quickly.
         const soft = Math.max(0, distance - 0.18) / 0.82
         step.style.transform = `translateY(calc(-50% + ${(offset * SPREAD).toFixed(3)}svh))`
         step.style.filter = soft > 0.005 ? `blur(${(soft * MAX_BLUR).toFixed(2)}px)` : 'none'
         step.style.opacity = Math.abs(offset) > 1.4 ? '0' : (1 - distance * 0.97).toFixed(3)
       })
       wheel.style.transform = `rotate(${(-dialDirection * next * stepAngle).toFixed(3)}deg)`
-      // Numbers more than two notches away fade out, so they don't run under the top row.
       numbers.forEach((number, i) => {
         number.style.opacity = clamp(2.6 - Math.abs(i - next), 0, 1).toFixed(3)
       })
@@ -112,7 +85,6 @@ export function ServicesWorkflow() {
       }
     }
 
-    // Sampling the icons takes a moment: do it once the section is about a screen away.
     let built = false
     const build = () => {
       readDial()
@@ -148,7 +120,6 @@ export function ServicesWorkflow() {
       { rootMargin: '100% 0px' },
     )
     near.observe(section)
-    // Draw only while the section is on screen.
     const onScreen = new IntersectionObserver(([entry]) => setRunning(entry.isIntersecting))
     onScreen.observe(section)
 
@@ -163,7 +134,6 @@ export function ServicesWorkflow() {
     })
     resize.observe(canvas)
 
-    // Snap: once the scroll rests within reach of a step, glide the last bit onto it.
     let snapTimer = 0
     const snap = () => {
       const rect = section.getBoundingClientRect()

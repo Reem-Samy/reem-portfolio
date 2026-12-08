@@ -1,9 +1,3 @@
-/*
- * The Contact form select: the field look (shared/Field.module.css) with an
- * arrow that flips when open, and a frosted list under the field whose
- * options slide in one after another (reference: laboiteaslides.fr/contact).
- */
-
 .root {
   position: relative;
 }

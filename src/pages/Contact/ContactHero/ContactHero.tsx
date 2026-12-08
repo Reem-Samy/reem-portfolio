@@ -5,20 +5,9 @@ import { useRootOutletContext } from '../../../layouts/RootLayout/rootOutletCont
 import styles from './ContactHero.module.css'
 
 const HEADING_LINES = ["Let's create", 'something', 'together.']
-/** The line set in the accent colour. */
 const ACCENT_LINE = 2
 const DESCRIPTION = 'Have a project in mind? Tell me about your idea, and let’s turn it into something meaningful.'
 
-/**
- * Contact hero (reference: laboiteaslides.fr/contact): the GET IN TOUCH
- * label, then the oversized, left-aligned heading and a short line of text,
- * over the page's silk backdrop.
- *
- * Entrance (once the preloader lifts, or straight away on in-app
- * navigation): the heading lines rise out of their masks one after
- * another, the label wipes in from the left, and the text comes into
- * focus. With reduced motion everything is simply in place.
- */
 export function ContactHero() {
   const rootRef = useRef<HTMLElement>(null)
   const { isRevealed } = useRootOutletContext()

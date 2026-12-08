@@ -9,14 +9,6 @@ import { JOURNEY } from "./journey";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * Education & Experience (reference: aerukart.com/about "Along the way").
- * A sticky column on the left holds the heading and a large marker for the
- * current step ("2022", "2023", "Now"). On the right, a vertical rail fills
- * with the scroll and each step's dot lights up as it passes the middle of
- * the screen. Natural scrolling — nothing is pinned. Reduced motion: the
- * rail is full and every step is shown.
- */
 export function AboutJourney() {
   const sectionRef = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState(0);
@@ -89,7 +81,6 @@ export function AboutJourney() {
               technologies. My journey is a mix of academic learning, personal
               projects, and hands-on experience that helps me grow every day.
             </p>
-            {/* The current step's marker; each marker slides in from below as its step becomes current. */}
             <p className={styles.marker} aria-hidden="true">
               {JOURNEY.map((step, index) => (
                 <span

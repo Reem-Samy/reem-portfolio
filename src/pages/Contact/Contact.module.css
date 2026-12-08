@@ -1,11 +1,3 @@
-/*
- * Contact page (reference: laboiteaslides.fr/contact). The page is
- * transparent over the silk backdrop (fixed, inside the page's stacking
- * context, so the footer still covers it). The form takes 8 of 12 columns,
- * the card the last 4 and stays in view while the form scrolls by. One
- * column below 1024px (proposed), the card after the form.
- */
-
 .page {
   position: relative;
   z-index: 1;
@@ -37,11 +29,6 @@
   min-width: 0;
 }
 
-/*
- * The scroll wipe: a mask twice the element's height (plus the soft edge),
- * clear in its lower half and solid in its upper half, slid from the bottom
- * (hidden) to the top (shown) as `--wipe` goes from 100% to 0%.
- */
 .page [data-wiping]:not(:focus-within) {
   mask-image: linear-gradient(0deg, transparent calc(50% - 100px), #000 calc(50% + 100px));
   mask-size: 100% calc(200% + 200px);

@@ -1,22 +1,3 @@
-/*
- * Circular Gallery: an endless, curved row of cards that can be dragged,
- * swiped, scrolled sideways, stepped with the keyboard, and snaps to the
- * centre card.
- *
- * Adapted from the React Bits "Circular Gallery" component by David Haz
- * (https://reactbits.dev/components/circular-gallery), MIT + Commons Clause
- * license — see THIRD_PARTY_NOTICES.md. The motion model follows the
- * original: an eased follow of a scroll target, drag with velocity-based
- * inertia, snapping to the nearest card, endless wrapping, keyboard steps,
- * and pausing while off-screen. Changes for this portfolio:
- * - cards are real DOM elements rendered by the caller (rich content and
- *   links), positioned along a caller-defined curve (`pose`), instead of
- *   WebGL image quads — so it also works without WebGL;
- * - vertical wheel and vertical swipes are left to the page (only horizontal
- *   input moves the gallery), so normal scrolling is never captured;
- * - a drag never triggers the card's link; clicks/Enter open it;
- * - an external entrance progress (`setEntrance`) animates the cards in.
- */
 import {
   useCallback,
   useEffect,
@@ -29,33 +10,25 @@ import {
 } from 'react'
 import styles from './CircularGallery.module.css'
 
-/** Where a card sits for a given offset from the centre (in cards). */
 export interface GalleryPose {
-  /** Horizontal offset from the stage centre (px). */
   x: number
-  /** Vertical offset from the stage centre (px, down is positive). */
   y: number
-  /** Rotation (degrees, clockwise). */
   rotate: number
   scale: number
   opacity: number
-  /** 1 for the centre card, falling to 0 for distant cards (drives emphasis styles). */
   focus: number
-  /** -1 (left of centre) … 0 (centre) … 1 (right of centre). */
   side: number
 }
 
 export interface CircularGalleryHandle {
   goTo: (index: number) => void
   step: (direction: 1 | -1) => void
-  /** Entrance progress, 0 (hidden below) → 1 (in place). */
   setEntrance: (progress: number) => void
 }
 
 export interface CardContext {
   index: number
   isActive: boolean
-  /** True for repeated copies of an item (endless looping); hide them from assistive tech. */
   isClone: boolean
 }
 
@@ -65,15 +38,10 @@ interface CircularGalleryProps<T> {
   getLabel: (item: T) => string
   renderCard: (item: T, context: CardContext) => ReactNode
   pose: (offset: number) => GalleryPose
-  /** Horizontal distance (px) that moves the gallery by one card when dragging. */
   slotWidth: number
-  /** Card height (px), used for the entrance rise. */
   cardHeight: number
-  /** Cards rendered on each side of the centre. */
   range: number
-  /** Pointer, wheel and keyboard input are ignored until true. */
   interactive?: boolean
-  /** Fades the cards back (for example while a card is opened in a preview). */
   dimmed?: boolean
   onActiveChange?: (index: number) => void
   ariaLabel: string
@@ -108,7 +76,6 @@ export function CircularGallery<T>({
   const [centerSlot, setCenterSlot] = useState(0)
   const [activeIndex, setActiveIndex] = useState(0)
 
-  // Everything the animation loop reads, kept in a ref so it never re-subscribes.
   const engine = useRef({
     scroll: 0,
     target: 0,
@@ -135,14 +102,12 @@ export function CircularGallery<T>({
     settings.current = { pose, slotWidth, cardHeight, interactive, count, onActiveChange }
   })
 
-  /** Applies every mounted card's transform for the current scroll and entrance. */
   const render = useCallback(() => {
     const e = engine.current
     const { pose: poseFor, cardHeight: height } = settings.current
     slotRefs.current.forEach((el, slot) => {
       const offset = slot - e.scroll
       const p = poseFor(offset)
-      // Entrance: centre card first, then neighbours outward; each rises from below.
       const local = smooth(clamp((e.entrance * 1.6 - Math.min(Math.abs(offset), 3) * 0.2) / 1, 0, 1))
       const rise = (1 - local) * 0.55
       const tilt = (1 - local) * Math.sign(offset || 1) * 10
@@ -156,8 +121,6 @@ export function CircularGallery<T>({
     })
   }, [])
 
-  // One animation frame: ease the scroll toward its target, update the active card, draw.
-  // Kept in a ref so the loop can reschedule itself.
   const tickRef = useRef<FrameRequestCallback>(() => undefined)
   useLayoutEffect(() => {
     tickRef.current = (now) => {
@@ -192,7 +155,6 @@ export function CircularGallery<T>({
     if (!e.raf && e.visible && !document.hidden) e.raf = requestAnimationFrame(tickRef.current)
   }, [])
 
-  /** Moves to the copy of `index` nearest the current position. */
   const goTo = useCallback(
     (index: number) => {
       const e = engine.current
@@ -231,12 +193,10 @@ export function CircularGallery<T>({
       ?.focus({ preventScroll: true })
   }, [centerSlot])
 
-  // Newly mounted cards (after the visible range moves) and layout changes apply immediately.
   useLayoutEffect(() => {
     render()
   }, [centerSlot, render, count, pose, cardHeight])
 
-  // Input, visibility, and resize handling (React Bits interaction model).
   useEffect(() => {
     const stage = stageRef.current
     if (!stage) return
@@ -266,7 +226,6 @@ export function CircularGallery<T>({
       const dx = event.clientX - drag.x0
       const dy = event.clientY - drag.y0
       if (!drag.moved && Math.hypot(dx, dy) > 6) {
-        // A vertical swipe on touch belongs to the page.
         if (Math.abs(dy) > Math.abs(dx) && event.pointerType !== 'mouse') {
           e.drag = null
           return
@@ -295,7 +254,6 @@ export function CircularGallery<T>({
         const a = drag.samples[0]
         const b = drag.samples[drag.samples.length - 1]
         const speed = ((b.x - a.x) / Math.max(b.t - a.t, 16)) * 1000
-        // Inertia, capped so a fast flick moves at most about one and a half cards.
         e.target -= clamp((speed * 0.18) / settings.current.slotWidth, -1.5, 1.5)
       }
       snap()
@@ -303,7 +261,6 @@ export function CircularGallery<T>({
     const onPointerUp = (event: PointerEvent) => endDrag(event, false)
     const onPointerCancel = (event: PointerEvent) => endDrag(event, true)
 
-    // A drag ends with a click on whatever card is under the pointer: swallow it.
     const onClickCapture = (event: MouseEvent) => {
       if (!e.suppressClick) return
       e.suppressClick = false
@@ -311,7 +268,6 @@ export function CircularGallery<T>({
       event.stopPropagation()
     }
 
-    // Only sideways wheel/trackpad movement drives the gallery; vertical scrolls the page.
     const onWheel = (event: WheelEvent) => {
       if (!settings.current.interactive) return
       if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
@@ -362,7 +318,6 @@ export function CircularGallery<T>({
     }
   }, [render, wake])
 
-  // Arrow keys step through projects and keep focus on the centred card.
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (!interactive || !count) return
     const steps: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 }
@@ -372,7 +327,6 @@ export function CircularGallery<T>({
     else if (event.key === 'End') next = count - 1
     if (next === null) return
     event.preventDefault()
-    // Keep keyboard focus on the centred card once the new one has rendered.
     focusPending.current = stageRef.current?.contains(document.activeElement) ?? false
     goTo(next)
   }
@@ -398,7 +352,6 @@ export function CircularGallery<T>({
           const index = wrap(slot, count)
           const item = items[index]
           const isCentre = slot === centerSlot
-          // Of several copies of one item, the one nearest the centre is canonical; the rest are clones.
           const canonical = slots
             .filter((other) => wrap(other, count) === index)
             .reduce((best, other) =>

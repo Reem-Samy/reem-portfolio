@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { ROUTES } from '../../../config/navigation'
 import { SentCurtain } from '../../ContactSent/SentCurtain/SentCurtain'
 import type { SentDetails } from '../../ContactSent/sentDetails'
@@ -316,9 +316,18 @@ export function ContactForm({ services }: ContactFormProps) {
 
       <div className={styles.footer} data-field>
         <SubmitButton state={state} />
-        <p id="contact-required-note" className={styles.note}>
-          <span className={fieldStyles.required}>*</span> Required
-        </p>
+        <div className={styles.notes}>
+          <p id="contact-required-note" className={styles.note}>
+            <span className={fieldStyles.required}>*</span> Required
+          </p>
+          <p className={styles.privacyNote}>
+            Your details are used only to reply to you.{' '}
+            <Link className={styles.privacyLink} to={ROUTES.privacy} target="_blank" rel="noopener">
+              Privacy Policy
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </Link>
+          </p>
+        </div>
       </div>
 
       {handoff && <SentCurtain mode="cover" onDone={finishHandoff} />}

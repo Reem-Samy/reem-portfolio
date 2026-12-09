@@ -6,6 +6,7 @@ import { ContactSentPage } from '../pages/ContactSent/ContactSent'
 import { HomePage } from '../pages/Home/Home'
 import { NotFoundPage } from '../pages/NotFound/NotFound'
 import { RouteError } from '../pages/NotFound/RouteError'
+import { PrivacyPage } from '../pages/Privacy/Privacy'
 import { ProjectDetailsPage } from '../pages/ProjectDetails/ProjectDetailsPage'
 import { ResumePage } from '../pages/Resume/Resume'
 import { ServicesPage } from '../pages/Services/Services'
@@ -39,6 +40,7 @@ export const router = createBrowserRouter([
               ]
             : []),
           { path: 'resume', Component: ResumePage },
+          { path: 'privacy-policy', Component: PrivacyPage },
           { path: '404', Component: NotFoundPage },
           { path: '*', Component: NotFoundPage },
         ],

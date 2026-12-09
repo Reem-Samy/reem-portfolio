@@ -60,6 +60,39 @@
   color: var(--color-text-muted);
 }
 
+.notes {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  text-align: right;
+}
+
+.privacyNote {
+  margin: 0;
+  max-width: 22rem;
+  font-size: var(--font-size-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.privacyLink {
+  color: var(--color-text-heading);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.22em;
+  white-space: nowrap;
+  transition: color var(--duration-fast) ease;
+}
+
+.privacyLink:hover {
+  color: var(--color-accent);
+}
+
+.privacyLink:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
 .alerts {
   display: grid;
   gap: 12px;
@@ -110,6 +143,11 @@
 
   .footer > :first-child {
     width: 100%;
+  }
+
+  .notes {
+    justify-items: start;
+    text-align: left;
   }
 }
 

@@ -198,9 +198,18 @@ export function SiteFooter() {
         </Link>
 
         <div className={styles.bottom}>
-          <p className={styles.copyright}>
-            © {year} Reem Mohamed Samy. All Rights Reserved
-          </p>
+          <div className={styles.legal}>
+            <p className={styles.copyright}>
+              © {year} Reem Mohamed Samy. All Rights Reserved
+            </p>
+            <Link
+              to={ROUTES.privacy}
+              className={`marker ${styles.legalLink}`}
+              aria-current={pathname === ROUTES.privacy ? "page" : undefined}
+            >
+              <span className="marker__label">Privacy Policy</span>
+            </Link>
+          </div>
           <button
             type="button"
             className={`marker ${styles.toTop}`}

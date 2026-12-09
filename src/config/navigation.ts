@@ -7,6 +7,7 @@ export const ROUTES = {
   contact: '/contact',
   contactSent: '/contact/sent',
   resume: '/resume',
+  privacy: '/privacy-policy',
   notFound: '/404',
 } as const
 

@@ -27,9 +27,15 @@ void main() {
   vec3 normal = normalize(vec3(-slope * 0.22, 1.0));
   vec3 light = normalize(vec3(-0.55, 0.65, 0.55));
   float diffuse = max(dot(normal, light), 0.0);
-  float sheen = pow(max(dot(reflect(-light, normal), vec3(0.0, 0.0, 1.0)), 0.0), 14.0);
+  float facing = max(dot(reflect(-light, normal), vec3(0.0, 0.0, 1.0)), 0.0);
+  float sheen = pow(facing, 14.0);
+  float broad = pow(facing, 3.0);
   float lift = smoothstep(-0.2, 1.2, gl_FragCoord.y / uResolution.y);
-  vec3 colour = uBase + uSheen * (diffuse * 0.35 + sheen * 0.9) * (0.55 + lift * 0.45);
-  colour += uGlow * sheen * 0.35;
+  vec3 colour = uBase + uSheen * (diffuse * 0.35 + sheen * 0.7) * (0.55 + lift * 0.45);
+  vec2 uv = gl_FragCoord.xy / uResolution.xy;
+  vec2 centre = vec2(0.74 + 0.1 * sin(t * 0.11), 0.3 + 0.08 * cos(t * 0.09));
+  vec2 offset = (uv - centre) * vec2(1.0, 1.35);
+  float wash = exp(-dot(offset, offset) * 1.6);
+  colour += uGlow * wash * (0.028 + broad * 0.03);
   outColour = vec4(colour, 1.0);
 }`

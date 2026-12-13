@@ -1,0 +1,233 @@
+.palette {
+  display: flex;
+  gap: 0.5rem;
+  height: clamp(14rem, 30vw, 22rem);
+}
+
+.swatch {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 1rem;
+  font: inherit;
+  text-align: left;
+  color: var(--swatch-ink);
+  cursor: pointer;
+  background: var(--swatch);
+  border: 1px solid rgb(127 127 127 / 18%);
+  border-radius: 1rem;
+  transition: flex-grow 0.6s var(--ease-out-expo);
+}
+
+.swatch:hover,
+.swatch:focus-visible {
+  flex-grow: 1.8 !important;
+}
+
+.swatchName {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: var(--font-size-title-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.swatchMeta {
+  display: grid;
+  gap: 0.2rem;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.swatchMeta span {
+  overflow: hidden;
+  font-family: var(--font-body);
+  text-transform: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.8;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.label {
+  composes: type-eyebrow from global;
+
+  margin: 0 0 1.25rem;
+  color: var(--chapter-muted);
+}
+
+.type {
+  display: grid;
+  align-content: start;
+}
+
+.typeRow {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: baseline;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--chapter-rule);
+}
+
+.typeRole {
+  display: grid;
+  gap: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--chapter-ink);
+}
+
+.typeRole span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--chapter-muted);
+}
+
+.typeSample {
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+  color: var(--chapter-ink);
+}
+
+.kitWrap {
+  display: grid;
+  align-content: start;
+}
+
+.kit {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  font-family: var(--kit-font);
+  color: var(--kit-ink);
+  background: var(--kit-ground);
+  border: 1px solid rgb(127 127 127 / 20%);
+  border-radius: 1.5rem;
+  box-shadow: 0 2rem 4rem rgb(0 0 0 / 30%);
+}
+
+.kitCard {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--kit-surface);
+  border-radius: var(--kit-radius);
+}
+
+.kitMeta {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--kit-muted);
+}
+
+.kitTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.kitValue {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--kit-primary);
+}
+
+.kitChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.kitChip {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+  color: var(--kit-ink);
+  background: var(--kit-surface);
+  border: 1px solid color-mix(in srgb, var(--kit-muted) 40%, transparent);
+  border-radius: 999px;
+}
+
+.kitChip[data-on='true'] {
+  color: var(--kit-on-primary);
+  background: var(--kit-primary);
+  border-color: var(--kit-primary);
+}
+
+.kitField {
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  color: var(--kit-muted);
+  background: var(--kit-surface);
+  border: 1px solid color-mix(in srgb, var(--kit-muted) 35%, transparent);
+  border-radius: calc(var(--kit-radius) * 0.6);
+}
+
+.kitActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.kitButton,
+.kitGhost {
+  padding: 0.85rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: calc(var(--kit-radius) * 0.7);
+}
+
+.kitButton {
+  color: var(--kit-on-primary);
+  background: var(--kit-primary);
+}
+
+.kitGhost {
+  color: var(--kit-ink);
+  border: 1px solid color-mix(in srgb, var(--kit-ink) 35%, transparent);
+}
+
+@media (max-width: 1023.98px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .palette {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .swatch {
+    flex-direction: row;
+    align-items: center;
+    min-height: 3.75rem;
+  }
+
+  .swatch:hover,
+  .swatch:focus-visible {
+    flex-grow: 1 !important;
+  }
+
+  .swatchMeta {
+    text-align: right;
+  }
+
+  .typeRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+}

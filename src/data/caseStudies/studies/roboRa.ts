@@ -1,0 +1,288 @@
+import { roboRaMedia as media } from '../../showcase/media/robo-ra'
+import type { CaseStudy, Wireframe } from '../types'
+
+const loading = { ...media.loading, alt: 'ROBO-RA loading screen with the winged logo' }
+const title = { ...media.title, alt: 'ROBO-RA title screen with Play, progress and stars' }
+const puzzle = { ...media.storyPuzzle, alt: 'Story card: a glowing puzzle appears beside the robot' }
+const memory = { ...media.storyMemory, alt: 'Story card: memories return with each match' }
+const gameplay = { ...media.gameplay, alt: 'ROBO-RA game board with hieroglyph cards, lives and a timer' }
+
+const titleWire: Wireframe = {
+  name: 'Title screen',
+  device: 'landscape',
+  ratio: media.title.width / media.title.height,
+  ground: '#eee8dc',
+  items: [
+    { k: 'icon', x: 83, y: 4, w: 6, h: 12 },
+    { k: 'icon', x: 91, y: 4, w: 6, h: 12 },
+    { k: 'card', x: 4, y: 28, w: 14, h: 38 },
+    { k: 'card', x: 81, y: 28, w: 14, h: 38 },
+    { k: 'image', x: 39, y: 23, w: 22, h: 9 },
+    { k: 'title', x: 31, y: 33, w: 38, h: 15, n: 1 },
+    { k: 'button', x: 39, y: 59, w: 22, h: 14 },
+    { k: 'card', x: 3, y: 84, w: 23, h: 9 },
+    { k: 'card', x: 27, y: 84, w: 18, h: 9 },
+  ],
+}
+
+const boardWire: Wireframe = {
+  name: 'Game board',
+  device: 'landscape',
+  ratio: media.gameplay.width / media.gameplay.height,
+  ground: '#eee8dc',
+  items: [
+    { k: 'icon', x: 5, y: 5, w: 6, h: 12 },
+    { k: 'card', x: 34, y: 5, w: 15, h: 13 },
+    { k: 'icon', x: 35, y: 8, w: 4, h: 7 },
+    { k: 'title', x: 41, y: 7, w: 6, h: 8, n: 2 },
+    { k: 'card', x: 50, y: 5, w: 15, h: 13 },
+    { k: 'icon', x: 51, y: 8, w: 3, h: 7 },
+    { k: 'title', x: 56, y: 7, w: 7, h: 8, n: 2 },
+    { k: 'icon', x: 83, y: 5, w: 6, h: 12 },
+    { k: 'icon', x: 91, y: 5, w: 6, h: 12 },
+    { k: 'card', x: 31, y: 28, w: 7.5, h: 17 },
+    { k: 'card', x: 41.5, y: 28, w: 7.5, h: 17 },
+    { k: 'card', x: 51.5, y: 28, w: 7.5, h: 17 },
+    { k: 'card', x: 61.5, y: 28, w: 7.5, h: 17 },
+    { k: 'card', x: 31, y: 50.5, w: 7.5, h: 17 },
+    { k: 'card', x: 41.5, y: 50.5, w: 7.5, h: 17 },
+    { k: 'card', x: 51.5, y: 50.5, w: 7.5, h: 17 },
+    { k: 'card', x: 61.5, y: 50.5, w: 7.5, h: 17 },
+    { k: 'card', x: 31, y: 73, w: 7.5, h: 17 },
+    { k: 'card', x: 41.5, y: 73, w: 7.5, h: 17 },
+    { k: 'card', x: 51.5, y: 73, w: 7.5, h: 17 },
+    { k: 'card', x: 61.5, y: 73, w: 7.5, h: 17 },
+    { k: 'icon', x: 33, y: 32, w: 3.5, h: 9 },
+    { k: 'icon', x: 63.5, y: 54.5, w: 3.5, h: 9 },
+    { k: 'icon', x: 63.5, y: 77, w: 3.5, h: 9 },
+    { k: 'circle', x: 6, y: 29, w: 12, h: 30 },
+    { k: 'card', x: 4.5, y: 62, w: 17, h: 26 },
+    { k: 'text', x: 6, y: 67, w: 13, h: 15, n: 3 },
+    { k: 'circle', x: 91.5, y: 33, w: 5.5, h: 12 },
+    { k: 'circle', x: 91.5, y: 50, w: 5.5, h: 12 },
+    { k: 'circle', x: 91.5, y: 66.5, w: 5.5, h: 12 },
+  ],
+}
+
+export const study: CaseStudy = {
+  slug: 'robo-ra',
+  accent: '#E1AF47',
+  hero: {
+    title: ['A memory', 'worth winning.'],
+    lede: 'How I wrapped a classic card-matching game in a story, so that every pair a player matches gives a small, forgetful robot a piece of its past.',
+    image: title,
+  },
+  facts: [
+    { label: 'Role', value: 'Game UI/UX design' },
+    { label: 'Platform', value: 'Mobile, landscape' },
+    { label: 'Genre', value: 'Story-led memory game' },
+    { label: 'Setting', value: 'Ancient Egypt meets sci-fi' },
+  ],
+  chapters: [
+    {
+      id: 'overview',
+      nav: 'Overview',
+      kicker: 'The idea',
+      title: ['Matching cards,', 'with a reason.'],
+      block: {
+        type: 'statement',
+        text: 'Memory games are timeless, but they rarely give you a reason to care about the next match. ROBO-RA does: a small robot in pharaonic gold wakes in a temple lab with no memory, and every pair you find gives a piece of it back.',
+        accent: ['reason', 'care', 'memory,', 'back.'],
+      },
+    },
+    {
+      id: 'loop',
+      nav: 'Core loop',
+      kicker: 'Game design',
+      title: ['Flip, match,', 'remember.'],
+      intro: 'The mechanics are simple on purpose. What changes is the meaning: each completed board moves the story forward. Scroll around the loop, or tap a step.',
+      tone: 'deep',
+      block: {
+        type: 'loop',
+        core: 'Matches restore memories',
+        steps: [
+          { title: 'Story', detail: 'A short story card explains why this board matters to the robot.' },
+          { title: 'Flip', detail: 'Turn two hieroglyph cards: ankh, Eye of Horus, scarab and more.' },
+          { title: 'Match', detail: 'A pair stays face up. A miss costs time, and the board has two lives.' },
+          { title: 'Help', detail: 'Hints, a reshuffle and a magnifier rescue a board that feels stuck.' },
+          { title: 'Restore', detail: 'Clearing the board earns up to three stars and returns a memory, unlocking the next level.' },
+        ],
+      },
+    },
+    {
+      id: 'players',
+      nav: 'Player profiles',
+      kicker: 'Who it’s for',
+      title: ['Puzzles', 'plus a story.'],
+      block: {
+        type: 'personas',
+        note: 'Player archetypes for the brief’s audience: mobile players who enjoy puzzles and stories set in ancient Egypt.',
+        personas: [
+          {
+            name: 'Malak Ibrahim',
+            role: 'Puzzle fan, plays on the commute',
+            quote: 'I like a game I can pick up and put down, but I want a reason to come back.',
+            goals: ['Short levels', 'Visible progress across sessions'],
+            frustrations: ['Repetitive games with no sense of journey'],
+            needs: 'Levels that move a story forward, with progress and stars on the title screen.',
+          },
+          {
+            name: 'Ziad Hamdy',
+            role: 'Teenager, into Egyptian mythology',
+            quote: 'Make the temple feel real and I’ll explore every corner.',
+            goals: ['An atmospheric world', 'Collect every symbol'],
+            frustrations: ['Generic, flat menus that break the mood'],
+            needs: 'An interface that looks carved, cast and lit like the temple itself.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'journey',
+      nav: 'Player journey',
+      kicker: 'Player journey',
+      title: ['From lost', 'to hopeful.'],
+      intro: 'The player’s engagement and the robot’s confidence rise together. Mapping both made the pacing of story and play deliberate.',
+      block: {
+        type: 'journey',
+        curve: 'Engagement',
+        stages: [
+          { stage: 'Load', doing: 'Watches the winged logo appear.', thinking: 'Where is this?', level: -0.5, opportunity: 'The logo and lighting set the temple mood from the first frame.' },
+          { stage: 'Title', doing: 'Sees progress and stars, taps Play.', thinking: 'I’m two levels in.', level: 0.3, opportunity: 'Progress and stars shown before play begins.' },
+          { stage: 'Story', doing: 'Reads the robot’s situation.', thinking: 'Poor thing, it can’t remember.', level: 0.9, opportunity: 'Short story cards: one idea, one image, then back to play.' },
+          { stage: 'Board', doing: 'Flips and matches cards.', thinking: 'Where was the scarab?', level: 1.6, opportunity: 'Lives and a timer add tension; hints release it.' },
+          { stage: 'Win', doing: 'Earns stars and a memory.', thinking: 'It remembered something!', level: 2, opportunity: 'A reward that is about the story, not just the score.' },
+        ],
+      },
+    },
+    {
+      id: 'wireframes',
+      nav: 'Wireframes',
+      kicker: 'Structure first',
+      title: ['Played', 'sideways.'],
+      intro: 'Landscape gives the board the centre and the robot a permanent place beside it, so the story is always on screen while you play.',
+      tone: 'paper',
+      block: { type: 'wireframes', frames: [titleWire, boardWire] },
+    },
+    {
+      id: 'board',
+      nav: 'Wireframe to UI',
+      kicker: 'Wireframe to final',
+      title: ['A board in', 'a temple.'],
+      intro: 'Scroll to wipe the board wireframe into the final game screen.',
+      block: {
+        type: 'reveal',
+        wireframe: boardWire,
+        image: gameplay,
+        notes: [
+          { x: 12, y: 45, title: 'The robot stays with you', detail: 'Its speech bubble comments as you play.' },
+          { x: 42, y: 11, title: 'Lives and time', detail: 'Two plaques at the top, in carved gold frames.' },
+          { x: 50, y: 60, title: 'A 4 × 3 board', detail: 'Lapis backs and parchment faces for revealed cards.' },
+          { x: 86, y: 11, title: 'Settings and pause', detail: 'Square buttons that match the HUD.' },
+          { x: 94, y: 55, title: 'Help on the side', detail: 'Hint, reshuffle and magnifier, each with a count badge.' },
+        ],
+      },
+    },
+    {
+      id: 'mood',
+      nav: 'Visual direction',
+      kicker: 'Visual direction',
+      title: ['Gold, lapis', 'and stone.'],
+      intro: 'Pharaonic materials with a sci-fi glow: the temple is a lab, and the robot is both artefact and machine.',
+      tone: 'deep',
+      block: {
+        type: 'moodboard',
+        images: [loading, puzzle, title, memory, gameplay],
+        words: ['Ancient', 'Mysterious', 'Glowing', 'Hopeful', 'Crafted'],
+        colors: ['#081419', '#403824', '#7D5018', '#E1AF47', '#00B0E0'],
+      },
+    },
+    {
+      id: 'decisions',
+      nav: 'Decisions',
+      kicker: 'Design rationale',
+      title: ['Why it plays', 'like this.'],
+      block: {
+        type: 'decisions',
+        items: [
+          {
+            title: 'Story gives the match meaning',
+            decision: 'Each level is framed by a story card about the robot’s lost memory.',
+            reason: 'A familiar mechanic feels new when the player knows why it matters.',
+          },
+          {
+            title: 'HUD as artefacts',
+            decision: 'Lives, timer and buttons are carved plaques in gold frames.',
+            reason: 'The interface reinforces the world instead of interrupting it.',
+            tradeoff: 'Ornate frames take space, so the board is kept to twelve cards to stay readable on a phone.',
+          },
+          {
+            title: 'Help without shame',
+            decision: 'Hints, a reshuffle and a magnifier are always available, with a visible count.',
+            reason: 'Stuck players quit. A limited, visible supply of help keeps them going without making the game trivial.',
+          },
+          {
+            title: 'Landscape only',
+            decision: 'The whole game is designed for a phone held sideways.',
+            reason: 'It fits the board, the robot and the help buttons side by side, and feels like a handheld console.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'system',
+      nav: 'Design system',
+      kicker: 'UI kit',
+      title: ['Cast in', 'gold.'],
+      intro: 'Tap a colour to copy it.',
+      tone: 'deep',
+      block: {
+        type: 'system',
+        swatches: [
+          { hex: '#081419', name: 'Tomb', role: 'Backgrounds' },
+          { hex: '#403824', name: 'Sandstone', role: 'Walls, panels' },
+          { hex: '#7D5018', name: 'Bronze', role: 'Frames, borders' },
+          { hex: '#E1AF47', name: 'Gold', role: 'Buttons, titles' },
+          { hex: '#00B0E0', name: 'Lapis glow', role: 'Gems, eyes, highlights' },
+        ],
+        typography: [
+          { role: 'Title', sample: 'ROBO-RA', size: 56, weight: 700, serif: true, spacing: 0.04 },
+          { role: 'Button', sample: 'Play', size: 32, weight: 700, serif: true },
+          { role: 'HUD', sample: 'LIVES × 2 · 01:46', size: 20, weight: 700 },
+          { role: 'Story', sample: 'I trust you will restore my memory.', size: 18, weight: 600, serif: true },
+        ],
+        kit: {
+          ground: '#081419',
+          surface: '#403824',
+          ink: '#F4E6C4',
+          muted: '#B79A63',
+          primary: '#E1AF47',
+          onPrimary: '#2A1B06',
+          radius: 10,
+          button: 'Play',
+          ghost: 'Settings',
+          chips: ['Ankh', 'Scarab', 'Eye of Horus', 'Flame'],
+          field: 'Level 3 · 2/5',
+          card: { meta: 'Time', title: 'Lives × 2', value: '01:46' },
+          serif: true,
+        },
+      },
+    },
+    {
+      id: 'reflection',
+      nav: 'Reflection',
+      kicker: 'Looking back',
+      title: ['What I', 'took away.'],
+      block: {
+        type: 'reflection',
+        text: 'ROBO-RA showed me how much story can do for a simple mechanic. Nothing about matching cards changed, but giving each match a purpose turned a pastime into a journey.',
+        next: [
+          'More hieroglyph sets, each tied to a chapter of the robot’s past.',
+          'A memory gallery where restored memories can be replayed.',
+          'Accessibility options: larger cards and colour-blind-safe card backs.',
+          'Playtesting the difficulty curve across the first five levels.',
+        ],
+      },
+    },
+  ],
+}

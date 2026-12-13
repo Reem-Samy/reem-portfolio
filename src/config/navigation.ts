@@ -3,6 +3,7 @@ export const ROUTES = {
   projects: '/projects',
   categories: '/categories',
   project: (slug: string) => `/projects/${encodeURIComponent(slug)}`,
+  caseStudy: (slug: string) => `/projects/${encodeURIComponent(slug)}/case-study`,
   projectsIn: (category: string) => `/projects?category=${encodeURIComponent(category)}`,
   about: '/about',
   services: '/services',

@@ -3,6 +3,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
+const isMesh = (node: THREE.Object3D): node is THREE.Mesh => node instanceof THREE.Mesh
+
 export interface ModelSceneOptions {
   url: string
   tone: 'studio' | 'glass'
@@ -15,6 +17,7 @@ export interface ModelSceneApi {
   setWireframe: (enabled: boolean) => void
   setAutoRotate: (enabled: boolean) => void
   setScrollYaw: (radians: number) => void
+  setBuild: (progress: number, color: string) => void
   zoom: (factor: number) => void
   reset: () => void
   setActive: (active: boolean) => void
@@ -141,6 +144,60 @@ export async function createModelScene(host: HTMLElement, options: ModelSceneOpt
   placeCamera(DEFAULT_VIEW.azimuth, DEFAULT_VIEW.elevation, baseDistance)
   controls.update()
 
+  let build: {
+    solidPlane: THREE.Plane
+    wirePlane: THREE.Plane
+    wires: THREE.Mesh[]
+    material: THREE.MeshBasicMaterial
+    scanner: THREE.Mesh
+  } | null = null
+
+  const ensureBuild = (color: string) => {
+    if (build) return build
+    renderer.localClippingEnabled = true
+    const solidPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0)
+    const wirePlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
+    const material = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(color),
+      wireframe: true,
+      transparent: true,
+      opacity: 0.55,
+      depthWrite: false,
+      clippingPlanes: [wirePlane],
+    })
+    const wires: THREE.Mesh[] = []
+    const meshes: THREE.Mesh[] = []
+    model.traverse((node) => {
+      if (isMesh(node)) meshes.push(node)
+    })
+    meshes.forEach((mesh) => {
+      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
+      materials.forEach((item: THREE.Material) => {
+        item.clippingPlanes = [solidPlane]
+        item.clipShadows = true
+        item.needsUpdate = true
+      })
+      const wire = new THREE.Mesh(mesh.geometry, material)
+      wire.renderOrder = 2
+      mesh.add(wire)
+      wires.push(wire)
+    })
+    const scanner = new THREE.Mesh(
+      new THREE.RingGeometry(radius * 0.8, radius * 0.815, 96),
+      new THREE.MeshBasicMaterial({
+        color: new THREE.Color(color),
+        transparent: true,
+        opacity: 0.6,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
+    )
+    scanner.rotation.x = -Math.PI / 2
+    scene.add(scanner)
+    build = { solidPlane, wirePlane, wires, material, scanner }
+    return build
+  }
+
   let tween: { from: THREE.Spherical; to: THREE.Spherical; start: number; duration: number } | null = null
   let scrollYaw = 0
   let currentYaw = 0
@@ -221,6 +278,16 @@ export async function createModelScene(host: HTMLElement, options: ModelSceneOpt
     },
     setScrollYaw(radians) {
       scrollYaw = radians
+    },
+    setBuild(progress, color) {
+      const state = ensureBuild(color)
+      const top = box.max.y - box.min.y
+      const height = THREE.MathUtils.lerp(-0.001, top + 0.001, THREE.MathUtils.clamp(progress, 0, 1))
+      state.solidPlane.constant = height
+      state.wirePlane.constant = -height
+      state.scanner.position.y = height
+      state.scanner.visible = progress > 0.001 && progress < 0.999
+      state.material.opacity = 0.55 * (1 - Math.max(0, progress - 0.85) / 0.15)
     },
     zoom(factor) {
       const current = currentSpherical()

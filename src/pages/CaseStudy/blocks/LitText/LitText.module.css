@@ -1,0 +1,7 @@
+.lit {
+  margin: 0;
+}
+
+.accent {
+  color: var(--diagram, var(--case-accent));
+}

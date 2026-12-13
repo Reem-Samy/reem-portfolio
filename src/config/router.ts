@@ -25,6 +25,11 @@ export const router = createBrowserRouter([
           { index: true, Component: HomePage },
           { path: 'projects', Component: WorkPage },
           { path: 'projects/:slug', Component: ProjectDetailsPage },
+          {
+            path: 'projects/:slug/case-study',
+            HydrateFallback: () => null,
+            lazy: async () => ({ Component: (await import('../pages/CaseStudy/CaseStudyPage')).CaseStudyPage }),
+          },
           { path: 'categories', Component: CategoriesPage },
           { path: 'about', Component: AboutPage },
           { path: 'services', Component: ServicesPage },

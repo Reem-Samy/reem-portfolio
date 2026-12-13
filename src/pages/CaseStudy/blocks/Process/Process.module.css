@@ -1,0 +1,141 @@
+.sticky {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 2.5rem;
+}
+
+[data-pinned='true'] .sticky {
+  position: sticky;
+  top: var(--site-header-h);
+  height: calc(100svh - var(--site-header-h));
+  overflow: hidden;
+}
+
+.meter {
+  width: min(100% - 2 * var(--layout-gutter), var(--layout-content-max));
+  height: 2px;
+  margin-inline: auto;
+  background: var(--chapter-rule);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--chapter-accent), var(--diagram));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+[data-pinned='false'] .meter {
+  display: none;
+}
+
+.viewport {
+  padding-inline: var(--layout-gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--layout-gutter);
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+
+[data-pinned='true'] .viewport {
+  overflow: visible;
+}
+
+.rail {
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  width: max-content;
+  margin: 0;
+  padding: 0 0 1rem;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  width: clamp(16rem, 28vw, 25rem);
+  min-height: clamp(20rem, 46svh, 28rem);
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  background: var(--chapter-card);
+  border: 1px solid var(--chapter-rule);
+  border-radius: 1.5rem;
+  scroll-snap-align: start;
+  opacity: 0.38;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.6s ease,
+    transform 0.8s var(--ease-out-expo),
+    border-color 0.6s ease;
+}
+
+.card[data-on='true'] {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--diagram) 40%, var(--chapter-rule));
+  transform: none;
+}
+
+.node {
+  width: 0.85rem;
+  height: 0.85rem;
+  background: var(--chapter-bg);
+  border: 2px solid var(--diagram);
+  border-radius: 50%;
+}
+
+.card[data-on='true'] .node {
+  background: var(--diagram);
+}
+
+.phase {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chapter-muted);
+}
+
+.number {
+  color: var(--diagram);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.15;
+  color: var(--chapter-ink);
+}
+
+.detail {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--chapter-body);
+}
+
+.outputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-self: end;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.outputs li {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.78rem;
+  color: var(--chapter-ink);
+  border: 1px solid var(--chapter-rule);
+  border-radius: 999px;
+}

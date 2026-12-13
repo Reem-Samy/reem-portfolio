@@ -1,0 +1,64 @@
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--wire-ground, #f4f3f0);
+}
+
+.svg [data-wire] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+
+.box,
+.card,
+.cross,
+.line,
+.ring {
+  fill: none;
+  stroke: var(--wire-ink, #4f5661);
+  stroke-width: 1.4;
+}
+
+.card {
+  fill: rgb(14 16 21 / 3%);
+  stroke-dasharray: 1;
+}
+
+.cross {
+  stroke-width: 0.8;
+  opacity: 0.45;
+}
+
+.line {
+  stroke: var(--wire-accent, var(--case-accent));
+  stroke-width: 2;
+}
+
+.ring {
+  stroke: var(--wire-accent, var(--case-accent));
+  stroke-width: 10;
+}
+
+.title {
+  fill: var(--wire-ink, #4f5661);
+  stroke: none;
+}
+
+.text {
+  fill: rgb(79 86 97 / 35%);
+  stroke: none;
+}
+
+.button {
+  fill: var(--wire-accent, var(--case-accent));
+  stroke: var(--wire-accent, var(--case-accent));
+  stroke-width: 1.4;
+}
+
+.accentFill {
+  fill: color-mix(in srgb, var(--wire-accent, var(--case-accent)) 55%, transparent);
+  stroke: var(--wire-accent, var(--case-accent));
+  stroke-width: 1;
+}

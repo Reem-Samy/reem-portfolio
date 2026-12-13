@@ -1,0 +1,193 @@
+.track {
+  position: relative;
+}
+
+.sticky {
+  display: flex;
+  align-items: center;
+}
+
+[data-pinned='true'] .sticky {
+  position: sticky;
+  top: var(--site-header-h);
+  height: calc(100svh - var(--site-header-h));
+  overflow: hidden;
+}
+
+.viewport {
+  width: 100%;
+  padding-inline: var(--layout-gutter);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+
+[data-pinned='true'] .viewport {
+  overflow: visible;
+}
+
+.rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5rem repeat(var(--stages), clamp(15rem, 24vw, 21rem));
+  grid-template-rows: auto auto auto 9.5rem auto;
+  width: max-content;
+  padding-bottom: 1rem;
+}
+
+.stageGroup {
+  display: contents;
+}
+
+.rowLabel {
+  grid-column: 1;
+  align-self: start;
+  padding: 1.2rem 1rem 1.2rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chapter-muted);
+  border-top: 1px solid var(--chapter-rule);
+}
+
+.rowLabel:nth-of-type(3) {
+  align-self: center;
+  border-top: 0;
+}
+
+.stage {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0 1.25rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.15;
+  color: var(--chapter-ink);
+  opacity: 0.35;
+  transition: opacity 0.5s ease;
+}
+
+.stage[data-on='true'] {
+  opacity: 1;
+}
+
+.stageIndex {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--diagram);
+}
+
+.cell {
+  margin: 0;
+  padding: 1.2rem 1.25rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--chapter-body);
+  border-top: 1px solid var(--chapter-rule);
+  border-left: 1px solid var(--chapter-rule);
+}
+
+.thought {
+  font-style: italic;
+  color: var(--chapter-ink);
+}
+
+.thought::before {
+  content: '“';
+}
+
+.thought::after {
+  content: '”';
+}
+
+.opportunity {
+  position: relative;
+  color: var(--chapter-ink);
+  opacity: 0.4;
+  transition: opacity 0.5s ease;
+}
+
+.opportunity::before {
+  display: block;
+  width: 1.5rem;
+  height: 2px;
+  margin-bottom: 0.7rem;
+  content: '';
+  background: var(--chapter-accent);
+}
+
+.opportunity[data-on='true'] {
+  opacity: 1;
+}
+
+.dot {
+  position: relative;
+  z-index: 2;
+  align-self: stretch;
+  justify-self: center;
+  width: 1px;
+}
+
+.dot::after {
+  position: absolute;
+  top: var(--y);
+  left: 50%;
+  width: 1rem;
+  height: 1rem;
+  content: '';
+  background: var(--chapter-bg);
+  border: 2px solid var(--chapter-muted);
+  border-radius: 50%;
+  translate: -50% -50%;
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    scale 0.5s var(--ease-spring);
+}
+
+.dot[data-on='true']::after {
+  background: var(--diagram);
+  border-color: var(--diagram);
+  scale: 1.25;
+}
+
+.curve {
+  grid-row: 4;
+  grid-column: 2 / -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.curveGhost,
+.curveLine {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.curveGhost {
+  stroke: var(--chapter-rule);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+}
+
+.curveLine {
+  stroke: var(--diagram);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+[data-pinned='true'] .curveLine {
+  stroke-dashoffset: 1;
+}
+
+@media (max-width: 767.98px) {
+  .rail {
+    grid-template-columns: 5.5rem repeat(var(--stages), 15rem);
+  }
+}

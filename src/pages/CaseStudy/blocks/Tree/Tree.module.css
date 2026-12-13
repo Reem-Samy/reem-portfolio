@@ -1,0 +1,121 @@
+.tree {
+  display: grid;
+  justify-items: center;
+}
+
+.root {
+  padding: 1rem 1.75rem;
+  font-family: var(--font-display);
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-ink-950);
+  background: var(--diagram);
+  border-radius: 999px;
+}
+
+.stem {
+  width: 1.5px;
+  height: 2.5rem;
+  background: var(--diagram);
+  transform-origin: 50% 0;
+}
+
+.span {
+  position: relative;
+  width: 100%;
+  padding-top: 2.5rem;
+}
+
+.branches {
+  display: grid;
+  grid-template-columns: repeat(var(--branches), minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  right: calc(50% / var(--branches));
+  left: calc(50% / var(--branches));
+  height: 1.5px;
+  background: var(--diagram);
+}
+
+.branch {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.branch::before {
+  position: absolute;
+  top: -2.5rem;
+  left: 50%;
+  width: 1.5px;
+  height: 2.5rem;
+  content: '';
+  background: var(--diagram);
+}
+
+.head {
+  padding: 0.75rem 1.1rem;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  color: var(--chapter-ink);
+  background: var(--chapter-card);
+  border: 1.5px solid var(--diagram);
+  border-radius: 0.85rem;
+}
+
+.leaves {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0 0 0 0.9rem;
+  list-style: none;
+  border-left: 1px dashed color-mix(in srgb, var(--diagram) 60%, transparent);
+}
+
+.leaf {
+  position: relative;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--chapter-body);
+  background: var(--chapter-bg);
+  border: 1px solid var(--chapter-rule);
+  border-radius: 0.55rem;
+}
+
+.leaf::before {
+  position: absolute;
+  top: 50%;
+  left: -0.95rem;
+  width: 0.9rem;
+  height: 1px;
+  content: '';
+  background: color-mix(in srgb, var(--diagram) 60%, transparent);
+}
+
+@media (max-width: 1023.98px) {
+  .span {
+    padding-top: 1.5rem;
+  }
+
+  .branches {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 2rem 1rem;
+  }
+
+  .bar,
+  .branch::before {
+    display: none;
+  }
+}

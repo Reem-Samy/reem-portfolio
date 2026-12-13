@@ -1,0 +1,70 @@
+.ladder {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  flex-basis: 0;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.figure {
+  margin: 0 0 0.6rem;
+  overflow: hidden;
+  background: var(--chapter-card);
+  border-radius: 1rem;
+}
+
+.figure img {
+  width: 100%;
+  height: auto;
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--chapter-accent);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--chapter-ink);
+}
+
+.note {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--chapter-body);
+}
+
+.ruler {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.75rem;
+  padding-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--chapter-muted);
+  border-top: 1.5px solid var(--diagram);
+  transform-origin: 0 50%;
+}
+
+@media (max-width: 767.98px) {
+  .ladder {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ruler {
+    display: none;
+  }
+}

@@ -1,0 +1,203 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.wheel {
+  position: relative;
+  width: min(100%, 40rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.track,
+.arc {
+  fill: none;
+}
+
+.track {
+  stroke: var(--chapter-rule);
+  stroke-width: 0.4;
+  stroke-dasharray: 1 1.5;
+}
+
+.arc {
+  stroke: var(--diagram);
+  stroke-width: 0.6;
+  stroke-linecap: round;
+}
+
+.orbit {
+  position: absolute;
+  inset: 4%;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  background: var(--diagram);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 0.4rem color-mix(in srgb, var(--diagram) 25%, transparent),
+    0 0 2rem var(--diagram);
+  translate: -50% -50%;
+}
+
+.core {
+  position: absolute;
+  inset: 30%;
+  display: grid;
+  place-content: center;
+  gap: 0.4rem;
+  text-align: center;
+  background: radial-gradient(circle, color-mix(in srgb, var(--diagram) 18%, var(--chapter-bg)), var(--chapter-bg) 72%);
+  border-radius: 50%;
+}
+
+.coreLabel {
+  composes: type-eyebrow from global;
+
+  color: var(--chapter-muted);
+}
+
+.coreText {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.7rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1;
+  color: var(--chapter-ink);
+}
+
+.nodes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nodeItem {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  translate: -50% -50%;
+}
+
+.node {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  min-width: 7.5rem;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  color: var(--chapter-ink);
+  cursor: pointer;
+  background: var(--chapter-card);
+  border: 1px solid var(--chapter-rule);
+  border-radius: 1rem;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    scale 0.5s var(--ease-spring);
+}
+
+.node[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--diagram) 22%, var(--chapter-card));
+  border-color: var(--diagram);
+  scale: 1.08;
+}
+
+.nodeIndex {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--diagram);
+}
+
+.nodeTitle {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.detail {
+  display: grid;
+  gap: 1rem;
+  min-height: 14rem;
+}
+
+.detailIndex {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--chapter-accent);
+}
+
+.detailTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-md);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--chapter-ink);
+  animation: loop-in 0.6s var(--ease-out-expo);
+}
+
+.detailText {
+  max-width: 30rem;
+  margin: 0;
+  font-size: var(--font-size-body-md);
+  line-height: 1.7;
+  color: var(--chapter-body);
+  animation: loop-in 0.8s var(--ease-out-expo);
+}
+
+@keyframes loop-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detailTitle,
+  .detailText {
+    animation: none;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .wheel {
+    width: calc(100% - 4rem);
+  }
+
+  .node {
+    min-width: 0;
+    padding: 0.5rem 0.65rem;
+  }
+
+  .nodeTitle {
+    font-size: 0.78rem;
+  }
+}

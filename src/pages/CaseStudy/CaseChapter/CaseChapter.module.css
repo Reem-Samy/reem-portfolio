@@ -1,0 +1,109 @@
+.chapter {
+  --chapter-bg: var(--color-bg);
+  --chapter-ink: var(--color-text-heading);
+  --chapter-body: var(--color-text-body);
+  --chapter-muted: var(--color-text-muted);
+  --chapter-rule: var(--color-hairline);
+  --chapter-card: var(--color-surface);
+  --chapter-accent: var(--color-accent);
+  --diagram: var(--case-accent);
+
+  position: relative;
+  padding-block: clamp(5rem, 10vw, 9rem);
+  color: var(--chapter-ink);
+  background: var(--chapter-bg);
+}
+
+.chapter[data-tone='deep'] {
+  --chapter-bg: #0a0c10;
+  --chapter-card: #12151b;
+}
+
+.chapter[data-tone='paper'] {
+  --chapter-bg: var(--color-paper);
+  --chapter-ink: var(--color-ink-950);
+  --chapter-body: var(--color-ink-700);
+  --chapter-muted: var(--color-ink-600);
+  --chapter-rule: rgb(14 16 21 / 12%);
+  --chapter-card: #f1f1ef;
+  --chapter-accent: var(--color-orange-800);
+  --diagram: color-mix(in srgb, var(--case-accent) 70%, #0e1015);
+}
+
+.header {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  margin-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+
+.number {
+  position: absolute;
+  top: -0.72em;
+  right: 0;
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 16vw, 15rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: transparent;
+  pointer-events: none;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--chapter-ink) 11%, transparent);
+}
+
+.titles {
+  position: relative;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.kicker {
+  color: var(--chapter-muted);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--chapter-ink);
+}
+
+.mask {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.line {
+  display: inline-block;
+}
+
+.accent {
+  color: var(--chapter-accent);
+}
+
+.intro {
+  position: relative;
+  max-width: 34rem;
+  margin: 0;
+  font-size: var(--font-size-body-md);
+  line-height: 1.7;
+  color: var(--chapter-body);
+}
+
+.body {
+  position: relative;
+}
+
+@media (max-width: 1023.98px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

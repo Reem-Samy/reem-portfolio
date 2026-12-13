@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Fragment, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import { BrandAsterisk } from '../../../components/BrandAsterisk/BrandAsterisk'
+import { Button } from '../../../components/Button/Button'
 import { SectionLabel } from '../../../components/SectionLabel/SectionLabel'
 import { ROUTES } from '../../../config/navigation'
 import { useRootOutletContext } from '../../../layouts/RootLayout/rootOutletContext'
@@ -199,6 +200,11 @@ export function ProjectHero({ project, presentation, position, total }: ProjectH
               ))}
             </ul>
           )}
+          <div className={styles.caseLink} data-hero="fade">
+            <Button to={ROUTES.caseStudy(project.slug)} cursor="Read">
+              View full case study
+            </Button>
+          </div>
         </div>
 
         {stageView ? (

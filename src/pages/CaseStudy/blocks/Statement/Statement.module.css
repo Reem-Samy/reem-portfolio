@@ -1,0 +1,23 @@
+.wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+}
+
+.mark {
+  width: clamp(0.5rem, 1vw, 0.85rem);
+  height: clamp(0.5rem, 1vw, 0.85rem);
+  margin-top: 0.75em;
+  background: var(--chapter-accent);
+}
+
+.text {
+  max-width: 58rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1rem + 2.6vw, 3.6rem);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--chapter-ink);
+}

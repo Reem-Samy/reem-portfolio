@@ -1,0 +1,132 @@
+.scroller {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+
+.canvas {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(8.5rem, 1fr));
+  grid-template-rows: repeat(var(--rows), auto);
+  gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 4rem);
+  align-items: center;
+  justify-items: center;
+  min-width: calc(var(--cols) * 10.5rem);
+  padding-block: 1rem;
+}
+
+.wires {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wire,
+.arrow {
+  fill: none;
+  stroke: var(--diagram);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wire {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.edgeLabel {
+  position: absolute;
+  z-index: 2;
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  white-space: nowrap;
+  color: var(--chapter-ink);
+  background: var(--chapter-bg);
+  border: 1px solid color-mix(in srgb, var(--diagram) 50%, transparent);
+  border-radius: 999px;
+  translate: -50% -50%;
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  max-width: 13rem;
+  text-align: center;
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+  color: var(--chapter-ink);
+}
+
+.node[data-kind='start'],
+.node[data-kind='end'] {
+  padding: 0.75rem 1.4rem;
+  background: color-mix(in srgb, var(--diagram) 16%, var(--chapter-bg));
+  border: 1.5px solid var(--diagram);
+  border-radius: 999px;
+}
+
+.node[data-kind='end'] {
+  background: var(--diagram);
+}
+
+.node[data-kind='end'] .label {
+  color: var(--color-ink-950);
+}
+
+.node[data-kind='step'] {
+  padding: 0.9rem 1.1rem;
+  background: var(--chapter-card);
+  border: 1px solid var(--chapter-rule);
+  border-radius: 0.9rem;
+}
+
+.node[data-kind='decision'] {
+  display: grid;
+  place-items: center;
+  width: 9rem;
+  aspect-ratio: 1;
+  padding: 1.6rem;
+}
+
+.node[data-kind='decision']::before {
+  position: absolute;
+  inset: 16%;
+  z-index: -1;
+  content: '';
+  background: var(--chapter-bg);
+  border: 1.5px solid var(--chapter-accent);
+  border-radius: 0.6rem;
+  transform: rotate(45deg);
+}
+
+.node[data-kind='decision'] .label {
+  font-size: 0.85rem;
+}
+
+.node[data-kind='screen'] {
+  padding: 0.6rem 0.6rem 0.8rem;
+  background: var(--chapter-card);
+  border: 1px solid var(--chapter-rule);
+  border-radius: 1rem;
+}
+
+.thumb {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 9.5rem;
+  border-radius: 0.55rem;
+  box-shadow: 0 0.6rem 1.4rem rgb(0 0 0 / 25%);
+}

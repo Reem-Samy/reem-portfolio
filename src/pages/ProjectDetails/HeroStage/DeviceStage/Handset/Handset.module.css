@@ -1,0 +1,126 @@
+.handset {
+  --radius: calc(var(--device-w) * 0.062);
+  --bezel: 1.45%;
+  --frame: #3b3d42;
+
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+}
+
+.handset[data-orientation='portrait'] {
+  --radius: calc(var(--device-w) * 0.14);
+  --bezel: 3.2%;
+}
+
+.body {
+  position: relative;
+  padding: var(--bezel);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 7%), transparent 30%),
+    #060607;
+  box-shadow:
+    0 0 0 calc(var(--device-w) * 0.0042) var(--frame),
+    0 0 0 calc(var(--device-w) * 0.0056) #1c1d20,
+    inset 0 0 0 1px rgb(255 255 255 / 10%);
+  backface-visibility: hidden;
+}
+
+.body > :first-child {
+  border-radius: calc(var(--radius) * 0.78);
+}
+
+.slice {
+  position: absolute;
+  inset: calc(var(--device-w) * -0.004);
+  border-radius: calc(var(--radius) + var(--device-w) * 0.004);
+  background: linear-gradient(135deg, #55585e, #2a2c30 45%, #1a1b1e);
+  transform: translateZ(calc(var(--slice) * -1.3px));
+}
+
+.slice[data-back] {
+  background:
+    radial-gradient(circle at 18% 22%, rgb(255 255 255 / 10%), transparent 30%),
+    linear-gradient(135deg, #3a3c41, #1b1c1f);
+}
+
+.sensor {
+  position: absolute;
+  top: 50%;
+  left: 0.55%;
+  width: calc(var(--device-w) * 0.0075);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #34435e, #08090c 70%);
+}
+
+.handset[data-orientation='portrait'] .sensor {
+  top: 1.2%;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.button {
+  position: absolute;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #5d6066, #2c2e32);
+  transform: translateZ(-4px);
+}
+
+.handset[data-orientation='landscape'] .button {
+  height: calc(var(--device-w) * 0.005);
+}
+
+.handset[data-orientation='landscape'] [data-button='action'] {
+  top: calc(var(--device-w) * -0.0085);
+  left: 13%;
+  width: 3.4%;
+}
+
+.handset[data-orientation='landscape'] [data-button='volume-up'] {
+  top: calc(var(--device-w) * -0.0085);
+  left: 19%;
+  width: 6%;
+}
+
+.handset[data-orientation='landscape'] [data-button='volume-down'] {
+  top: calc(var(--device-w) * -0.0085);
+  left: 27%;
+  width: 6%;
+}
+
+.handset[data-orientation='landscape'] [data-button='power'] {
+  bottom: calc(var(--device-w) * -0.0085);
+  left: 22%;
+  width: 9%;
+}
+
+.handset[data-orientation='portrait'] .button {
+  width: calc(var(--device-w) * 0.012);
+}
+
+.handset[data-orientation='portrait'] [data-button='action'] {
+  top: 13%;
+  left: calc(var(--device-w) * -0.02);
+  height: 3.4%;
+}
+
+.handset[data-orientation='portrait'] [data-button='volume-up'] {
+  top: 19%;
+  left: calc(var(--device-w) * -0.02);
+  height: 6%;
+}
+
+.handset[data-orientation='portrait'] [data-button='volume-down'] {
+  top: 27%;
+  left: calc(var(--device-w) * -0.02);
+  height: 6%;
+}
+
+.handset[data-orientation='portrait'] [data-button='power'] {
+  top: 22%;
+  right: calc(var(--device-w) * -0.02);
+  height: 9%;
+}

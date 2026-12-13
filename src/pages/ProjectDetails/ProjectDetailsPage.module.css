@@ -1,6 +1,0 @@
-.note,
-.label {
-  composes: type-body from global;
-
-  color: var(--color-text-muted);
-}

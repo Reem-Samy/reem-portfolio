@@ -1,0 +1,30 @@
+.overview {
+  padding-block: clamp(4.5rem, 10vw, 9.5rem);
+  background: var(--color-bg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.aside {
+  padding-top: 0.6rem;
+}
+
+.text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1rem + 2.3vw, 3.4rem);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--color-text-heading);
+}
+
+@media (max-width: 1023.98px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

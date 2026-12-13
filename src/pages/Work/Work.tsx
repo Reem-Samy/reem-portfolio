@@ -39,8 +39,11 @@ export function WorkPage() {
   const requested = searchParams.get(CATEGORY_PARAM)
   const active = filters.some((filter) => filter.slug === requested) ? requested : null
   const visible = active ? projects.filter((project) => project.category?.slug === active) : projects
-  const withImages = visible.filter((project) => project.previewUrl)
-  const withoutImages = visible.filter((project) => !project.previewUrl)
+  const hasFeatured = projects.some((project) => project.featured && project.previewUrl)
+  const isMain = (project: ProjectListing) =>
+    Boolean(project.previewUrl) && (hasFeatured ? project.featured : true)
+  const withImages = visible.filter(isMain)
+  const withoutImages = visible.filter((project) => !isMain(project))
 
   const handleFilterChange = (slug: string | null) => {
     setSearchParams(slug ? { [CATEGORY_PARAM]: slug } : {}, { replace: true, preventScrollReset: true })

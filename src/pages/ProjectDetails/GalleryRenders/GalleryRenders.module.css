@@ -1,0 +1,108 @@
+.renders {
+  display: grid;
+  gap: clamp(3rem, 7vw, 7rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.render {
+  --ratio: 1.6;
+
+  display: grid;
+  gap: 1.1rem;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.render[data-shape='portrait'] .frame {
+  width: min(100% - 2 * var(--layout-gutter), 88svh * var(--ratio));
+  margin-inline: auto;
+}
+
+.frame:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -6px;
+}
+
+.window {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--ratio);
+  max-height: 92svh;
+  overflow: hidden;
+  background: var(--color-ink-900);
+}
+
+.render[data-shape='portrait'] .window {
+  max-height: none;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.marks {
+  position: absolute;
+  inset: clamp(0.8rem, 2vw, 1.8rem);
+  pointer-events: none;
+  --mark: rgb(253 253 253 / 70%);
+  --len: clamp(0.9rem, 1.6vw, 1.4rem);
+
+  background:
+    linear-gradient(var(--mark), var(--mark)) top left / var(--len) 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) top left / 1px var(--len) no-repeat,
+    linear-gradient(var(--mark), var(--mark)) top right / var(--len) 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) top right / 1px var(--len) no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom left / var(--len) 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom left / 1px var(--len) no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom right / var(--len) 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom right / 1px var(--len) no-repeat;
+  opacity: 0;
+  transition:
+    opacity 0.5s ease,
+    inset 0.7s var(--ease-out-expo);
+}
+
+.frame:hover .marks,
+.frame:focus-visible .marks {
+  inset: clamp(1.2rem, 2.6vw, 2.4rem);
+  opacity: 1;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-block: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-body);
+}
+
+.render[data-shape='portrait'] .caption {
+  justify-content: center;
+}
+
+.captionIndex {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marks {
+    transition: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { isPublicProject, LOCAL_PROJECTS, SHOWCASES } from '../data/showcase'
 import { getSupabaseClient } from './supabase/client'
 
 export interface ProjectSummary {
@@ -7,11 +8,6 @@ export interface ProjectSummary {
   label: string
   coverUrl: string | null
   previewUrl: string | null
-}
-
-export interface ProjectDetails extends ProjectSummary {
-  category: string | null
-  shortDescription: string | null
 }
 
 interface ProjectRow {
@@ -27,14 +23,14 @@ interface ProjectRow {
 
 const SUMMARY_COLUMNS = 'id, slug, title, project_type, thumbnail_url, image, categories(name)'
 
-const resolveImageUrl = (url: string | null) => {
+export const resolveImageUrl = (url: string | null) => {
   if (!url) return null
   if (/^https?:\/\//i.test(url)) return url
   return `${import.meta.env.BASE_URL}${url.replace(/^\//, '')}`
 }
 
 const toSummary = (row: ProjectRow): ProjectSummary | null => {
-  if (!row.slug || !row.title) return null
+  if (!row.slug || !row.title || !isPublicProject(row.slug)) return null
   return {
     id: row.id,
     slug: row.slug,
@@ -81,7 +77,7 @@ interface ListingRow extends Omit<ProjectRow, 'categories'> {
 const LISTING_COLUMNS =
   'id, slug, title, project_type, thumbnail_url, image, is_featured, short_description, categories(name, slug)'
 
-const toTags = (category: string | null, projectType: string | null) => {
+export const toTags = (category: string | null, projectType: string | null) => {
   const tags = category ? [category] : []
   const types = (projectType ?? '')
     .split(/\s+[.·,]\s+|,\s*/)
@@ -123,24 +119,40 @@ export async function fetchPublishedProjects(signal?: AbortSignal): Promise<Proj
 
   const { data, error } = await query.returns<ListingRow[]>()
   if (error) throw new Error(`Could not load projects: ${error.message}`)
-  const projects = (data ?? []).map(toListing).filter((project): project is ProjectListing => project !== null)
+  const projects = mergeShowcase((data ?? []).map(toListing).filter((project): project is ProjectListing => project !== null))
   listingCache = projects
   return projects
 }
 
-export async function fetchProjectBySlug(slug: string, signal?: AbortSignal): Promise<ProjectDetails | null> {
-  const supabase = await getSupabaseClient()
-  let query = supabase.from('projects').select(`${SUMMARY_COLUMNS}, short_description`).eq('slug', slug)
-  if (signal) query = query.abortSignal(signal)
-
-  const { data, error } = await query.returns<ProjectRow[]>().maybeSingle()
-  if (error) throw new Error(`Could not load the project: ${error.message}`)
-  if (!data) return null
-  const summary = toSummary(data)
-  if (!summary) return null
+function withShowcase(project: ProjectListing): ProjectListing {
+  const showcase = SHOWCASES[project.slug]
+  if (!showcase) return project
   return {
-    ...summary,
-    category: data.categories?.name ?? null,
-    shortDescription: data.short_description ?? null,
+    ...project,
+    previewUrl: project.previewUrl ?? showcase.preview?.src ?? null,
+    coverUrl: project.coverUrl ?? showcase.cover?.src ?? showcase.preview?.src ?? null,
+    description: project.description ?? showcase.copy?.summary ?? null,
   }
+}
+
+function mergeShowcase(remote: ProjectListing[]): ProjectListing[] {
+  const known = new Set(remote.map((project) => project.slug))
+  const local = [...LOCAL_PROJECTS]
+    .filter((project) => !known.has(project.slug))
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map(
+      (project): ProjectListing => ({
+        id: project.id,
+        slug: project.slug,
+        title: project.title,
+        label: project.projectType,
+        coverUrl: null,
+        previewUrl: null,
+        featured: false,
+        description: null,
+        category: project.category,
+        tags: toTags(project.category.name, project.projectType),
+      }),
+    )
+  return [...remote, ...local].map(withShowcase)
 }

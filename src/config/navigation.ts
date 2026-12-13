@@ -1,7 +1,9 @@
 export const ROUTES = {
   home: '/',
   projects: '/projects',
+  categories: '/categories',
   project: (slug: string) => `/projects/${encodeURIComponent(slug)}`,
+  projectsIn: (category: string) => `/projects?category=${encodeURIComponent(category)}`,
   about: '/about',
   services: '/services',
   contact: '/contact',

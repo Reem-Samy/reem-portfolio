@@ -144,6 +144,18 @@
   transition: translate 0.5s var(--ease-out-expo);
 }
 
+.index {
+  display: inline-block;
+  min-width: 2.4em;
+  margin-right: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  vertical-align: 0.9em;
+  color: var(--color-accent-strong);
+}
+
 .description {
   grid-column: 6 / 10;
   font-size: 0.875rem;

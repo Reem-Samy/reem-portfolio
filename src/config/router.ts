@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 import { RootLayout } from '../layouts/RootLayout/RootLayout'
 import { AboutPage } from '../pages/About/About'
+import { CategoriesPage } from '../pages/Categories/Categories'
 import { ContactPage } from '../pages/Contact/Contact'
 import { ContactSentPage } from '../pages/ContactSent/ContactSent'
 import { HomePage } from '../pages/Home/Home'
@@ -24,6 +25,7 @@ export const router = createBrowserRouter([
           { index: true, Component: HomePage },
           { path: 'projects', Component: WorkPage },
           { path: 'projects/:slug', Component: ProjectDetailsPage },
+          { path: 'categories', Component: CategoriesPage },
           { path: 'about', Component: AboutPage },
           { path: 'services', Component: ServicesPage },
           { path: 'contact', Component: ContactPage },

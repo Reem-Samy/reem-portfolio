@@ -1,7 +1,9 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { Button } from '../../../components/Button/Button'
 import { SectionLabel } from '../../../components/SectionLabel/SectionLabel'
+import { ROUTES } from '../../../config/navigation'
 import type { ProjectListing } from '../../../services/projects'
 import { WorkCard } from '../WorkCard/WorkCard'
 import { WorkFilters, type FilterOption } from '../WorkFilters/WorkFilters'
@@ -139,7 +141,12 @@ export function WorkGrid({ projects, filters, total, active, onFilterChange, sta
             <h2 id="work-grid-title" className="visually-hidden">
               Projects
             </h2>
-            <SectionLabel>All work</SectionLabel>
+            <div className={styles.labelRow}>
+              <SectionLabel>All work</SectionLabel>
+              <Button to={ROUTES.categories} variant="outline" icon="arrow" className={styles.categoriesLink}>
+                View all categories
+              </Button>
+            </div>
             {filters.length > 0 && (
               <WorkFilters options={filters} total={total} active={active} onChange={handleFilterChange} />
             )}

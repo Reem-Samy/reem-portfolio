@@ -1,45 +1,29 @@
 import { useCallback } from 'react'
 import { useParams } from 'react-router'
-import { Button } from '../../components/Button/Button'
 import { useAsyncData } from '../../hooks/useAsyncData'
-import { fetchProjectBySlug } from '../../services/projects'
+import { fetchProjectDetail } from '../../services/projectDetails'
+import { fetchPublishedProjects, getCachedPublishedProjects } from '../../services/projects'
 import { NotFoundPage } from '../NotFound/NotFound'
-import { PagePlaceholder } from '../PagePlaceholder/PagePlaceholder'
-import styles from './ProjectDetailsPage.module.css'
+import { ProjectStatus } from './ProjectStatus/ProjectStatus'
+import { ProjectView } from './ProjectView/ProjectView'
 
 export function ProjectDetailsPage() {
   const { slug = '' } = useParams()
-  const loader = useCallback((signal: AbortSignal) => fetchProjectBySlug(slug, signal), [slug])
-  const project = useAsyncData(loader, slug)
-
-  if (project.status === 'loading') {
-    return (
-      <PagePlaceholder title="Project">
-        <p className={styles.note} role="status">
-          Loading project…
-        </p>
-      </PagePlaceholder>
-    )
-  }
-
-  if (project.status === 'error') {
-    return (
-      <PagePlaceholder title="Project">
-        <p className={styles.note}>This project couldn’t be loaded right now.</p>
-        <Button variant="outline" icon="none" onClick={project.retry}>
-          Try again
-        </Button>
-      </PagePlaceholder>
-    )
-  }
-
-  if (!project.data) return <NotFoundPage />
-
-  return (
-    <PagePlaceholder title={project.data.title}>
-      <p className={styles.label} data-project-slug={project.data.slug}>
-        {project.data.label}
-      </p>
-    </PagePlaceholder>
+  const loader = useCallback(
+    (signal: AbortSignal) =>
+      Promise.all([
+        fetchProjectDetail(slug, signal),
+        fetchPublishedProjects(signal).catch(() => getCachedPublishedProjects() ?? []),
+      ]),
+    [slug],
   )
+  const result = useAsyncData(loader, `project:${slug}`)
+  const cachedTitle = getCachedPublishedProjects()?.find((project) => project.slug === slug)?.title ?? null
+
+  if (result.status === 'loading') return <ProjectStatus state="loading" title={cachedTitle} />
+  if (result.status === 'error') return <ProjectStatus state="error" title={cachedTitle} onRetry={result.retry} />
+
+  const [project, projects] = result.data
+  if (!project) return <NotFoundPage />
+  return <ProjectView key={project.slug} project={project} projects={projects} />
 }

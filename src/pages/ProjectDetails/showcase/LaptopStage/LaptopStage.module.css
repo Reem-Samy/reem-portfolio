@@ -1,0 +1,121 @@
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.5rem) var(--layout-gutter) clamp(2.5rem, 5vw, 4rem);
+  overflow-x: clip;
+  perspective: 2400px;
+  background: radial-gradient(60% 55% at 50% 55%, rgb(255 100 28 / 10%), transparent 70%);
+}
+
+.stage[data-mode='pinned'] {
+  height: 100svh;
+  padding-block: clamp(5.5rem, 11vh, 6.5rem) clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.body {
+  position: relative;
+  width: min(100%, 60rem, calc((100svh - 15rem) * 1.48));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.lid {
+  position: relative;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+}
+
+.bezel {
+  position: relative;
+  padding: 2.4% 2.4% 3.2%;
+  border-radius: 2.2% / 3.4%;
+  background: linear-gradient(180deg, #1a1c21, #0c0d10);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 10%),
+    0 0 0 1px #3b3f47,
+    0 60px 120px -50px rgb(0 0 0 / 95%);
+  backface-visibility: hidden;
+}
+
+.camera {
+  position: absolute;
+  top: 0.9%;
+  left: 50%;
+  width: 0.55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% 0;
+  background: #2b2f38;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow-y: auto;
+  border-radius: 0.3rem;
+  background: #fff;
+  scrollbar-width: thin;
+}
+
+.stage[data-mode='pinned'] .screen {
+  overflow: hidden;
+}
+
+.screen:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.page {
+  will-change: transform;
+}
+
+.page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.base {
+  position: relative;
+  width: 116%;
+  height: clamp(0.6rem, 1.5vw, 1.1rem);
+  margin-left: -8%;
+  border-radius: 0 0 1.4rem 1.4rem / 0 0 100% 100%;
+  background: linear-gradient(180deg, #bfc3cb, #8c9099 45%, #5a5e66);
+  box-shadow: 0 30px 50px -20px rgb(0 0 0 / 90%);
+}
+
+.notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 14%;
+  height: 40%;
+  border-radius: 0 0 0.6rem 0.6rem;
+  translate: -50% 0;
+  background: #70747c;
+}
+
+.label {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin: clamp(1.4rem, 3vh, 2.2rem) 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.scrollHint {
+  color: var(--color-accent);
+}
+
+@media (max-width: 767.98px) {
+  .screen {
+    aspect-ratio: 10 / 9;
+  }
+}

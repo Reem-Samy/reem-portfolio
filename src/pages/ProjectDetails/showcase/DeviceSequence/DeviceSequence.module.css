@@ -1,0 +1,276 @@
+.stage {
+  --progress: 0;
+  --ratio: 1;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  width: min(100%, 96rem);
+  margin: 0 auto;
+  padding: 0 var(--layout-gutter) clamp(1rem, 3vw, 2rem);
+}
+
+.stage[data-mode='pinned'] {
+  height: 100svh;
+  padding-block: 5rem 2rem;
+}
+
+.deviceArea {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.device {
+  position: relative;
+}
+
+.stage[data-device='landscape'] .device {
+  width: min(100%, calc((100svh - 12rem) * var(--ratio)));
+  padding: clamp(0.6rem, 1.4vw, 1.1rem);
+  border-radius: clamp(1.6rem, 3.4vw, 3rem);
+  background: linear-gradient(160deg, #3a3f49, #121419 50%, #2b2f37);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 14%),
+    0 0 0 1px rgb(0 0 0 / 60%),
+    0 60px 120px -50px rgb(0 0 0 / 95%),
+    0 0 140px -40px rgb(255 100 28 / 22%);
+  rotate: -2deg;
+}
+
+.notch {
+  position: absolute;
+  top: 50%;
+  left: clamp(0.25rem, 0.6vw, 0.45rem);
+  z-index: 2;
+  width: clamp(0.2rem, 0.35vw, 0.3rem);
+  height: 22%;
+  border-radius: 999px;
+  translate: 0 -50%;
+  background: #050506;
+}
+
+.stage[data-device='watch'] .device {
+  width: clamp(13rem, min(28vw, (100svh - 16rem) * 0.7), 22rem);
+  padding: 9%;
+  border-radius: 30%;
+  background: radial-gradient(120% 90% at 30% 20%, #4a4f59, #16181d 55%, #0b0c0f);
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 10%),
+    inset 0 -8px 30px rgb(0 0 0 / 60%),
+    0 50px 100px -40px rgb(0 0 0 / 95%),
+    0 0 140px -30px rgb(115 42 76 / 45%);
+}
+
+.strap {
+  position: absolute;
+  left: 50%;
+  z-index: -1;
+  width: 70%;
+  height: 65%;
+  translate: -50% 0;
+  background: linear-gradient(90deg, #191b20, #262931 50%, #191b20);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 4%);
+}
+
+.strap[data-side='top'] {
+  bottom: 85%;
+  border-radius: 1.2rem 1.2rem 0 0;
+}
+
+.strap[data-side='bottom'] {
+  top: 85%;
+  border-radius: 0 0 1.2rem 1.2rem;
+}
+
+.crown {
+  position: absolute;
+  top: 26%;
+  right: -5.5%;
+  width: 7%;
+  height: 17%;
+  border-radius: 0.4rem;
+  background: repeating-linear-gradient(180deg, #6d727c 0 2px, #2c2f36 2px 4px);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 50%);
+  transform: rotateX(calc(var(--progress) * 1440deg));
+  background-position-y: calc(var(--progress) * 400px);
+}
+
+.button {
+  position: absolute;
+  top: 52%;
+  right: -3%;
+  width: 3.5%;
+  height: 14%;
+  border-radius: 0.3rem;
+  background: linear-gradient(90deg, #3a3e46, #23262c);
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  background: #000;
+}
+
+.stage[data-device='landscape'] .screen {
+  border-radius: clamp(1rem, 2.4vw, 2.2rem);
+}
+
+.stage[data-device='watch'] .screen {
+  border-radius: 24%;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  opacity: 0;
+  scale: 1.06;
+  filter: blur(6px);
+  transition:
+    opacity 0.6s var(--ease-out-expo),
+    scale 0.9s var(--ease-out-expo),
+    filter 0.6s var(--ease-out-expo);
+}
+
+.layer[data-active] {
+  opacity: 1;
+  scale: 1;
+  filter: none;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.layer[data-tall] .image {
+  height: auto;
+}
+
+.layer[data-tall][data-active] .image {
+  animation: pan 7s 0.8s var(--ease-out-expo) infinite alternate;
+}
+
+@keyframes pan {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 0 calc(-100% + 100cqh);
+  }
+}
+
+.steps {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.7rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-hairline);
+  text-align: left;
+  color: var(--color-text-muted);
+  background: none;
+  cursor: pointer;
+  transition: color var(--duration-fast) ease;
+}
+
+.step:hover,
+.step[aria-current='step'] {
+  color: var(--color-text-heading);
+}
+
+.step:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.stepIndex {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  transition: color var(--duration-fast) ease;
+}
+
+.step[aria-current='step'] .stepIndex {
+  color: var(--color-accent);
+}
+
+.stepName {
+  font-family: var(--font-display);
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.015em;
+  transition: translate 0.5s var(--ease-out-expo);
+}
+
+.step[aria-current='step'] .stepName {
+  translate: 0.6rem 0;
+}
+
+@media (max-width: 1023.98px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  .step {
+    width: auto;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 999px;
+  }
+
+  .step[aria-current='step'] {
+    border-color: var(--color-accent);
+  }
+
+  .stepName {
+    font-size: 0.9375rem;
+  }
+
+  .step[aria-current='step'] .stepName {
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    filter: none;
+    scale: 1;
+    transition: opacity 0.2s linear;
+  }
+
+  .layer[data-tall][data-active] .image {
+    animation: none;
+  }
+
+  .layer[data-tall][data-active] {
+    overflow-y: auto;
+  }
+}

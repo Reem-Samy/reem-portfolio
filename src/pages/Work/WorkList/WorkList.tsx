@@ -138,7 +138,7 @@ export function WorkList({ projects }: WorkListProps) {
 
             <div className={styles.listArea}>
               <ul className={styles.list} onPointerMove={handlePointerMove} onPointerLeave={() => setActiveId(null)}>
-                {projects.map((project) => (
+                {projects.map((project, index) => (
                   <li key={project.id} className={styles.item} data-list="row">
                     <span className={styles.rule} data-list="rule" aria-hidden="true" />
                     <Link
@@ -150,6 +150,9 @@ export function WorkList({ projects }: WorkListProps) {
                       }}
                     >
                       <span className={styles.name} data-list="cell">
+                        <span className={styles.index} aria-hidden="true">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
                         {project.title}
                       </span>
                       <span className={styles.description} data-list="cell">

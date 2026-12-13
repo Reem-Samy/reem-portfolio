@@ -1,0 +1,203 @@
+.stage {
+  --progress: 0;
+
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: clamp(1.5rem, 3.5vh, 2.75rem);
+  padding: 0 var(--layout-gutter) clamp(1rem, 3vw, 2rem);
+  overflow: clip;
+  background:
+    radial-gradient(50% 45% at 30% 55%, rgb(99 202 178 / 12%), transparent 70%),
+    radial-gradient(40% 40% at 75% 50%, rgb(46 70 102 / 28%), transparent 70%);
+}
+
+.stage[data-mode='pinned'] {
+  height: 100svh;
+  padding-block: 5.5rem 2rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.tab {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  background: rgb(255 255 255 / 2%);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.tab:hover {
+  color: var(--color-text-heading);
+  border-color: var(--color-border);
+}
+
+.tab[aria-selected='true'] {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.tabIndex {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  opacity: 0.7;
+}
+
+.dash {
+  display: grid;
+  grid-template-columns: 3150fr 2980fr;
+  gap: clamp(0.75rem, 1.6vw, 1.6rem);
+  width: min(100%, 110rem, calc((100svh - 19rem) * 5.3));
+  margin: 0 auto;
+  padding: clamp(0.6rem, 1.2vw, 1.1rem);
+  border-radius: 1.6rem 1.6rem 3.5rem 3.5rem / 1.6rem 1.6rem 5rem 5rem;
+  background: linear-gradient(180deg, #16181d, #0a0b0d 60%, #050506);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 10%),
+    0 50px 120px -50px rgb(0 0 0 / 95%),
+    0 0 0 1px rgb(255 255 255 / 5%);
+  perspective: 1600px;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 3150 / 1131;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: #000;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 6%), 0 0 60px -20px rgb(99 202 178 / 35%);
+}
+
+.screen[data-screen='cluster'] {
+  transform: rotateY(9deg);
+  transform-origin: 100% 50%;
+}
+
+.screen[data-screen='center'] {
+  aspect-ratio: 2980 / 1131;
+  transform: rotateY(-7deg);
+  transform-origin: 0 50%;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    clip-path 0.9s var(--ease-out-expo),
+    scale 1.2s var(--ease-out-expo);
+  clip-path: inset(0 0 0 100%);
+  scale: 1.04;
+}
+
+.layer[data-media='active'] {
+  clip-path: inset(0 0 0 0);
+  scale: 1;
+}
+
+.info {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  width: min(100%, 52rem);
+  margin: 0 auto;
+  padding-top: 1rem;
+}
+
+.counter {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+}
+
+.counter span {
+  color: var(--color-accent);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-title-lg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--color-text-heading);
+}
+
+.detail {
+  margin: 0.4rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-hairline);
+}
+
+.progress::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: var(--color-accent);
+  transform: scaleX(var(--progress));
+  transform-origin: 0 50%;
+}
+
+@media (max-width: 1023.98px) {
+  .dash {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 1.2rem;
+  }
+
+  .screen[data-screen='cluster'],
+  .screen[data-screen='center'] {
+    transform: none;
+  }
+
+  .info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    transition: opacity 0.2s linear;
+    clip-path: none;
+    scale: 1;
+  }
+}

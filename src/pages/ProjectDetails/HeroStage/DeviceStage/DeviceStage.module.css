@@ -1,0 +1,244 @@
+.track {
+  position: relative;
+}
+
+.sticky {
+  --glow-shift: 0;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 13rem);
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+}
+
+.scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding-block: clamp(1rem, 3vh, 2.5rem) clamp(3rem, 9vh, 6rem);
+  container-type: inline-size;
+  perspective: 2400px;
+  perspective-origin: 50% 30%;
+}
+
+.track[data-device='phone'] .scene {
+  padding-block: clamp(2rem, 6vh, 4rem);
+  perspective: 1800px;
+  perspective-origin: 50% 50%;
+}
+
+.glow {
+  position: absolute;
+  inset: -6% -12% -4%;
+  z-index: -1;
+  background:
+    radial-gradient(40% 42% at calc(40% + var(--glow-shift) * 20%) 44%, var(--glow-a), transparent 70%),
+    radial-gradient(30% 28% at calc(64% - var(--glow-shift) * 26%) 78%, var(--glow-b), transparent 70%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.rig,
+.tilt,
+.device {
+  transform-style: preserve-3d;
+}
+
+.rig {
+  --device-w: min(100cqi, calc((100svh - var(--site-header-h) - 12rem) * var(--fit)));
+
+  width: var(--device-w);
+  will-change: transform;
+}
+
+.track[data-device='phone'] .rig {
+  --device-w: min(84cqi, calc((100svh - var(--site-header-h) - 12rem) * var(--fit)));
+}
+
+.device {
+  width: 100%;
+  will-change: transform;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: calc(var(--device-w) * 0.004);
+  background: #000;
+  isolation: isolate;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--fill, #000);
+}
+
+.layer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.effect {
+  position: absolute;
+  z-index: 2;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.screen[data-transition='curtain'] .effect {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 9%;
+  background: linear-gradient(90deg, transparent, rgb(255 238 214 / 55%) 70%, rgb(255 255 255 / 85%) 96%, transparent);
+  mix-blend-mode: soft-light;
+}
+
+.screen[data-transition='rise'] .effect {
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 16%;
+  background: linear-gradient(180deg, transparent, rgb(200 218 255 / 60%) 50%, transparent);
+  mix-blend-mode: soft-light;
+}
+
+.screen[data-transition='scan'] .effect {
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 12%;
+  border-bottom: 2px solid rgb(150 196 255 / 95%);
+  background: linear-gradient(180deg, transparent, rgb(70 140 255 / 28%));
+  box-shadow: 0 8px 24px rgb(70 140 255 / 55%);
+}
+
+.screen[data-transition='pop'] .effect {
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgb(255 226 170 / 45%), transparent 62%);
+  mix-blend-mode: screen;
+}
+
+.screen[data-transition='iris'] .effect {
+  top: 50%;
+  left: 50%;
+  width: 46%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 2px solid rgb(238 196 104 / 90%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 24px rgb(238 196 104 / 60%),
+    inset 0 0 24px rgb(238 196 104 / 40%);
+}
+
+.glare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(118deg, rgb(255 255 255 / 13%) 0%, transparent 28%, transparent 72%, rgb(255 255 255 / 4%) 100%);
+  background-position: calc(var(--glow-shift) * 40%) 0;
+  background-size: 160% 100%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.power {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  visibility: hidden;
+  opacity: 0;
+  background: #000;
+  pointer-events: none;
+}
+
+.shadow {
+  width: 64%;
+  height: clamp(1rem, 3vw, 2.25rem);
+  margin-top: clamp(1rem, 3vh, 2rem);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 70%), transparent);
+  filter: blur(10px);
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .track {
+    height: calc(100svh - var(--site-header-h) + var(--steps) * 38svh);
+  }
+
+  .sticky {
+    position: sticky;
+    top: calc(var(--site-header-h) + 1rem);
+    min-height: calc(100svh - var(--site-header-h) - 2rem);
+  }
+}
+
+@media not all and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .layer:not([data-layer='0']) {
+    transition:
+      clip-path 0.9s var(--ease-out-expo),
+      opacity 0.7s ease,
+      scale 0.9s var(--ease-out-expo);
+  }
+
+  .screen[data-transition='curtain'] .layer:not([data-layer='0']) {
+    clip-path: inset(0% 100% 0% 0%);
+  }
+
+  .screen[data-transition='rise'] .layer:not([data-layer='0']) {
+    clip-path: inset(100% 0% 0% 0%);
+  }
+
+  .screen[data-transition='scan'] .layer:not([data-layer='0']) {
+    clip-path: inset(0% 0% 100% 0%);
+  }
+
+  .screen[data-transition='iris'] .layer:not([data-layer='0']) {
+    clip-path: circle(0% at 50% 50%);
+  }
+
+  .screen[data-transition='pop'] .layer:not([data-layer='0']) {
+    opacity: 0;
+    scale: 1.1;
+  }
+
+  .screen .layer[data-shown]:not([data-layer='0']) {
+    clip-path: inset(0% 0% 0% 0%);
+    opacity: 1;
+    scale: 1;
+  }
+
+  .screen[data-transition='iris'] .layer[data-shown]:not([data-layer='0']) {
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .sticky {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .rig {
+    --device-w: min(82cqi, calc(62svh * var(--fit)));
+  }
+
+  .track[data-device='phone'] .rig {
+    --device-w: min(90cqi, calc(62svh * var(--fit)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer:not([data-layer='0']) {
+    transition: none;
+  }
+}

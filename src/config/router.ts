@@ -31,6 +31,11 @@ export const router = createBrowserRouter([
             lazy: async () => ({ Component: (await import('../pages/CaseStudy/CaseStudyPage')).CaseStudyPage }),
           },
           { path: 'categories', Component: CategoriesPage },
+          {
+            path: 'digital-art-gallery',
+            HydrateFallback: () => null,
+            lazy: async () => ({ Component: (await import('../pages/Gallery/GalleryPage')).GalleryPage }),
+          },
           { path: 'about', Component: AboutPage },
           { path: 'services', Component: ServicesPage },
           { path: 'contact', Component: ContactPage },

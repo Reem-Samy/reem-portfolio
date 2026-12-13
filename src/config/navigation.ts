@@ -11,6 +11,7 @@ export const ROUTES = {
   contactSent: '/contact/sent',
   resume: '/resume',
   privacy: '/privacy-policy',
+  gallery: '/digital-art-gallery',
   notFound: '/404',
 } as const
 
@@ -19,5 +20,6 @@ export const NAV_ITEMS = [
   { label: 'Work', to: ROUTES.projects },
   { label: 'About', to: ROUTES.about },
   { label: 'Services', to: ROUTES.services },
+  { label: 'Gallery', to: ROUTES.gallery },
   { label: 'Contact', to: ROUTES.contact },
 ] as const

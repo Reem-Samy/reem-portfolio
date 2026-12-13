@@ -12,6 +12,9 @@ export const ROUTES = {
   resume: '/resume',
   privacy: '/privacy-policy',
   gallery: '/digital-art-gallery',
+  skills: '/skills-tools',
+  faq: '/faq',
+  sitemap: '/sitemap',
   notFound: '/404',
 } as const
 

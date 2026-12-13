@@ -1,5 +1,6 @@
 import { gsap } from 'gsap'
 import type Matter from 'matter-js'
+import { boxWithin } from '../../../utils/layout'
 
 type MatterModule = typeof Matter
 type Body = Matter.Body
@@ -38,23 +39,6 @@ const STATIC_OPTIONS: Matter.IChamferableBodyDefinition = {
   isStatic: true,
   restitution: 0.2,
   friction: 0.1,
-}
-
-function boxWithin(element: HTMLElement, ancestor: HTMLElement) {
-  let left = 0
-  let top = 0
-  let node: HTMLElement | null = element
-  while (node && node !== ancestor) {
-    left += node.offsetLeft
-    top += node.offsetTop
-    node = node.offsetParent as HTMLElement | null
-  }
-  if (node !== ancestor) {
-    const a = ancestor.getBoundingClientRect()
-    const e = element.getBoundingClientRect()
-    return { left: e.left - a.left, top: e.top - a.top, width: e.width, height: e.height }
-  }
-  return { left, top, width: element.offsetWidth, height: element.offsetHeight }
 }
 
 function capMetrics(word: HTMLElement) {

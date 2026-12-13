@@ -54,6 +54,12 @@ function MarkerLink({ label, to, href, external = false }: MarkerLinkProps) {
   return <span className={`${styles.link} ${styles.pending}`}>{label}</span>;
 }
 
+const LEGAL_LINKS = [
+  { label: "FAQ", to: ROUTES.faq },
+  { label: "Sitemap", to: ROUTES.sitemap },
+  { label: "Privacy Policy", to: ROUTES.privacy },
+];
+
 export function SiteFooter() {
   const footerRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
@@ -132,6 +138,12 @@ export function SiteFooter() {
               <li>
                 <MarkerLink label="All projects" to={ROUTES.projects} />
               </li>
+              <li>
+                <MarkerLink label="Categories" to={ROUTES.categories} />
+              </li>
+              <li>
+                <MarkerLink label="Skills & tools" to={ROUTES.skills} />
+              </li>
               {featured.map((project) => (
                 <li key={project.id}>
                   <MarkerLink
@@ -202,13 +214,16 @@ export function SiteFooter() {
             <p className={styles.copyright}>
               © {year} Reem Mohamed Samy. All Rights Reserved
             </p>
-            <Link
-              to={ROUTES.privacy}
-              className={`marker ${styles.legalLink}`}
-              aria-current={pathname === ROUTES.privacy ? "page" : undefined}
-            >
-              <span className="marker__label">Privacy Policy</span>
-            </Link>
+            {LEGAL_LINKS.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={`marker ${styles.legalLink}`}
+                aria-current={pathname === link.to ? "page" : undefined}
+              >
+                <span className="marker__label">{link.label}</span>
+              </Link>
+            ))}
           </div>
           <button
             type="button"

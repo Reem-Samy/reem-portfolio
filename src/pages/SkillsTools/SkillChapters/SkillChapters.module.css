@@ -1,0 +1,332 @@
+.section {
+  position: relative;
+  padding-block: clamp(64px, 8vw, 140px);
+}
+
+.head {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(32px, 5vw, 80px);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--color-text-heading);
+}
+
+.mask {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.mask > span {
+  display: inline-block;
+}
+
+.progress {
+  position: sticky;
+  top: 50svh;
+  z-index: 2;
+  height: 0;
+  padding-left: clamp(10px, 1.4vw, 24px);
+  pointer-events: none;
+}
+
+.progress ol {
+  display: grid;
+  padding: 0;
+  pointer-events: auto;
+  gap: 10px;
+  width: max-content;
+  margin: 0;
+  list-style: none;
+  translate: 0 -50%;
+}
+
+.progress a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: var(--tracking-label);
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--color-ink-500);
+  transition: color 0.3s ease;
+}
+
+.progress a::before {
+  content: '';
+  width: 14px;
+  height: 1px;
+  background: currentcolor;
+  transition:
+    width 0.4s var(--ease-out-expo),
+    background-color 0.3s ease;
+}
+
+.progress a[data-current] {
+  color: var(--color-text-heading);
+}
+
+.progress a[data-current]::before {
+  width: 32px;
+  background: var(--color-accent);
+}
+
+.progressLabel {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    max-width 0.5s var(--ease-out-expo),
+    opacity 0.3s ease;
+}
+
+.progress a:hover .progressLabel,
+.progress a:focus-visible .progressLabel {
+  max-width: 16rem;
+  opacity: 1;
+}
+
+.chapters {
+  display: grid;
+  gap: clamp(72px, 10vw, 180px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(40px, 6vw, 120px) minmax(0, 1fr);
+  align-items: center;
+  scroll-margin-top: 120px;
+}
+
+.chapter[data-flip] .text {
+  order: 3;
+}
+
+.chapter[data-flip] .figure {
+  order: 1;
+}
+
+.chapter[data-flip] .rule {
+  order: 2;
+  transform-origin: 100% 50%;
+}
+
+.text {
+  display: grid;
+  justify-items: start;
+  gap: clamp(14px, 1.4vw, 22px);
+}
+
+.number {
+  --fill: 0%;
+
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 3rem + 5vw, 9rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: transparent;
+  background: linear-gradient(0deg, var(--color-accent) var(--fill), transparent var(--fill));
+  background-clip: text;
+  -webkit-text-stroke: 1.2px rgb(253 253 253 / 35%);
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.25em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.6rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-heading);
+}
+
+.summary {
+  max-width: 32rem;
+  margin: 0;
+  font-size: var(--font-size-body-lg);
+  line-height: 1.65;
+  color: var(--color-text-body);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border-soft);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-heading);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.chip:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.tools {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.toolsLabel {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.tools ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-heading);
+}
+
+.toolMark {
+  width: 22px;
+  height: 22px;
+  transition: scale 0.4s var(--ease-spring);
+}
+
+.tool:hover .toolMark {
+  scale: 1.25;
+}
+
+.rule {
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-rule), var(--color-accent));
+  transform-origin: 0 50%;
+}
+
+.chapter[data-flip] .rule {
+  background: linear-gradient(270deg, var(--color-rule), var(--color-accent));
+}
+
+.figure {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(55% 55% at 50% 55%, rgb(255 100 28 / 7%), transparent 70%),
+    linear-gradient(var(--color-hairline) 1px, transparent 1px) 0 0 / 10% 10%,
+    linear-gradient(90deg, var(--color-hairline) 1px, transparent 1px) 0 0 / 10% 10%;
+}
+
+.frame::before,
+.frame::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0 solid var(--color-accent);
+}
+
+.frame::before {
+  top: 0;
+  left: 0;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.frame::after {
+  right: 0;
+  bottom: 0;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.caption {
+  display: flex;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.caption span {
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 1279.98px) {
+  .progress {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .chapter {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .chapter .text,
+  .chapter[data-flip] .text {
+    order: 2;
+  }
+
+  .chapter .figure,
+  .chapter[data-flip] .figure {
+    order: 1;
+    width: min(100%, 420px);
+  }
+
+  .rule {
+    display: none;
+  }
+}

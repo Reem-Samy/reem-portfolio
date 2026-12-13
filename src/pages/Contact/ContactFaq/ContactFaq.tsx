@@ -2,8 +2,10 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SectionLabel } from '../../../components/SectionLabel/SectionLabel'
+import { Button } from '../../../components/Button/Button'
+import { ROUTES } from '../../../config/navigation'
+import { contactFaqItems } from '../../../data/faq'
 import styles from './ContactFaq.module.css'
-import { faqItems } from './faqItems'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -16,7 +18,7 @@ interface ContactFaqProps {
 
 export function ContactFaq({ services }: ContactFaqProps) {
   const rootRef = useRef<HTMLElement>(null)
-  const items = useMemo(() => faqItems(services), [services])
+  const items = useMemo(() => contactFaqItems({ services, deliverables: [] }), [services])
   const [open, setOpen] = useState<ReadonlySet<number>>(() => new Set())
 
   const toggle = (index: number) =>
@@ -119,6 +121,12 @@ export function ContactFaq({ services }: ContactFaqProps) {
           )
         })}
       </ul>
+
+      <div className={styles.more}>
+        <Button to={ROUTES.faq} variant="outline" icon="arrow">
+          View all FAQs
+        </Button>
+      </div>
     </section>
   )
 }

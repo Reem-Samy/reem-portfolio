@@ -37,6 +37,21 @@ export const router = createBrowserRouter([
             lazy: async () => ({ Component: (await import('../pages/Gallery/GalleryPage')).GalleryPage }),
           },
           { path: 'about', Component: AboutPage },
+          {
+            path: 'skills-tools',
+            HydrateFallback: () => null,
+            lazy: async () => ({ Component: (await import('../pages/SkillsTools/SkillsTools')).SkillsToolsPage }),
+          },
+          {
+            path: 'faq',
+            HydrateFallback: () => null,
+            lazy: async () => ({ Component: (await import('../pages/Faq/Faq')).FaqPage }),
+          },
+          {
+            path: 'sitemap',
+            HydrateFallback: () => null,
+            lazy: async () => ({ Component: (await import('../pages/Sitemap/Sitemap')).SitemapPage }),
+          },
           { path: 'services', Component: ServicesPage },
           { path: 'contact', Component: ContactPage },
           { path: 'contact/sent', Component: ContactSentPage },

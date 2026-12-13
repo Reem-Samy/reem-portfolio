@@ -1,0 +1,7 @@
+.page {
+  position: relative;
+  overflow-x: clip;
+  background:
+    radial-gradient(45% 30% at 78% 6%, rgb(255 100 28 / 10%), transparent 70%),
+    var(--color-bg);
+}

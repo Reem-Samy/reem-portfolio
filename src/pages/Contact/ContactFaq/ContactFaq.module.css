@@ -205,3 +205,8 @@
     transition: none;
   }
 }
+
+.more {
+  display: flex;
+  justify-content: center;
+}

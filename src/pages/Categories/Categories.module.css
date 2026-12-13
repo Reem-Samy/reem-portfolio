@@ -1,32 +1,37 @@
 .page {
   position: relative;
   overflow-x: clip;
-  background: var(--color-bg);
-}
-
-.hero {
-  padding: clamp(9rem, 16vw, 14rem) 0 clamp(3rem, 6vw, 5rem);
   background:
-    radial-gradient(40% 60% at 85% 20%, rgb(255 100 28 / 12%), transparent 70%),
+    radial-gradient(50% 40% at 80% 0%, rgb(255 100 28 / 9%), transparent 70%),
     var(--color-bg);
 }
 
-.heroInner {
+.stage {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  align-items: end;
-  gap: 2rem clamp(2rem, 5vw, 5rem);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(20px, 2.4vw, 36px);
+  height: max(100svh, 640px);
+  padding-top: clamp(104px, 9vw, 132px);
+  padding-bottom: clamp(20px, 2.4vw, 36px);
 }
 
-.titles {
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.heading {
   display: grid;
-  gap: 1.25rem;
+  gap: 14px;
 }
 
 .title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--font-size-display-2xl);
+  font-size: clamp(2.4rem, 1.4rem + 3.4vw, 5.2rem);
   font-weight: var(--font-weight-bold);
   line-height: 0.92;
   letter-spacing: -0.045em;
@@ -45,39 +50,45 @@
   display: inline-block;
 }
 
-.aside {
-  display: grid;
-  gap: 1.5rem;
-  justify-items: start;
-}
-
-.summary {
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
   margin: 0;
-  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-  line-height: 1.65;
-  color: var(--color-text-body);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
-.figure {
-  font-family: var(--font-display);
-  font-weight: var(--font-weight-bold);
+.meta b {
+  font-weight: var(--font-weight-regular);
   color: var(--color-accent);
+}
+
+.hint {
+  color: var(--color-ink-500);
+}
+
+.gallery {
+  min-height: 0;
 }
 
 .status {
   display: grid;
   justify-items: start;
-  gap: 1.5rem;
-  margin-block: 0 clamp(4rem, 8vw, 7rem);
+  gap: 1rem;
+  margin: 0;
   color: var(--color-text-body);
 }
 
-.status p {
-  margin: 0;
-}
+@media (max-width: 760px) {
+  .stage {
+    height: max(100svh, 720px);
+  }
 
-@media (max-width: 1023.98px) {
-  .heroInner {
-    grid-template-columns: minmax(0, 1fr);
+  .hint {
+    display: none;
   }
 }

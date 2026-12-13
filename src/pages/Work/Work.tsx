@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
 import { Button } from '../../components/Button/Button'
 import { ContactCta } from '../../components/ContactCta/ContactCta'
+import { isPublicCategory } from '../../data/showcase'
 import { useAsyncData } from '../../hooks/useAsyncData'
 import { useRootOutletContext } from '../../layouts/RootLayout/rootOutletContext'
 import { fetchPublishedProjects, getCachedPublishedProjects, type ProjectListing } from '../../services/projects'
@@ -17,7 +18,7 @@ const CATEGORY_PARAM = 'category'
 function toFilters(projects: ProjectListing[]): FilterOption[] {
   const filters = new Map<string, FilterOption>()
   for (const { category } of projects) {
-    if (!category) continue
+    if (!category || !isPublicCategory(category.slug)) continue
     const filter = filters.get(category.slug)
     if (filter) filter.count += 1
     else filters.set(category.slug, { ...category, count: 1 })

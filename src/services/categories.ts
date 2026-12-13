@@ -1,3 +1,4 @@
+import { isPublicCategory } from '../data/showcase'
 import { fetchPublishedProjects, type ProjectListing } from './projects'
 import { getSupabaseClient } from './supabase/client'
 
@@ -52,5 +53,5 @@ export async function fetchCategoryIndex(signal?: AbortSignal): Promise<Category
       projects: projects.filter((item) => item.category?.slug === category.slug),
     })
   }
-  return entries
+  return entries.filter((entry) => isPublicCategory(entry.slug))
 }

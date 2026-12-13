@@ -1,25 +1,22 @@
 import { gsap } from 'gsap'
 import { useLayoutEffect, useRef } from 'react'
 import { Button } from '../../components/Button/Button'
-import { ContactCta } from '../../components/ContactCta/ContactCta'
 import { SectionLabel } from '../../components/SectionLabel/SectionLabel'
-import { ROUTES } from '../../config/navigation'
 import { useAsyncData } from '../../hooks/useAsyncData'
-import { useScrollReveal } from '../../hooks/useScrollReveal'
 import { useRootOutletContext } from '../../layouts/RootLayout/rootOutletContext'
 import { fetchCategoryIndex } from '../../services/categories'
 import styles from './Categories.module.css'
-import { CategoryIndex } from './CategoryIndex/CategoryIndex'
-import { CategoryStrip } from './CategoryStrip/CategoryStrip'
+import { CategoryAccordion } from './CategoryAccordion/CategoryAccordion'
+
+const pad = (value: number) => String(value).padStart(2, '0')
 
 export function CategoriesPage() {
   const pageRef = useRef<HTMLElement>(null)
   const { isRevealed } = useRootOutletContext()
   const result = useAsyncData(fetchCategoryIndex, 'category-index')
-  const categories = result.status === 'ready' ? result.data : []
-  const populated = categories.filter((category) => category.projects.length > 0)
+  const populated = result.status === 'ready' ? result.data.filter((category) => category.projects.length > 0) : []
   const total = populated.reduce((sum, category) => sum + category.projects.length, 0)
-  useScrollReveal(pageRef, `${result.status}-${categories.length}`)
+  const ready = result.status === 'ready' && populated.length > 0
 
   useLayoutEffect(() => {
     const page = pageRef.current
@@ -28,25 +25,33 @@ export function CategoriesPage() {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const lines = page.querySelectorAll('[data-hero="line"]')
       const fades = page.querySelectorAll('[data-hero="fade"]')
+      const panels = page.querySelectorAll('[data-intro]')
       if (!isRevealed) {
-        gsap.set(lines, { yPercent: 108 })
-        gsap.set(fades, { autoAlpha: 0, y: 20 })
+        gsap.set(lines, { yPercent: 110 })
+        gsap.set(fades, { autoAlpha: 0, y: 16 })
+        gsap.set(panels, { clipPath: 'inset(100% 0% 0% 0%)', y: 60 })
         return
       }
       gsap
-        .timeline({ defaults: { ease: 'power4.out' }, delay: 0.1 })
-        .fromTo(lines, { yPercent: 108 }, { yPercent: 0, duration: 1.2, stagger: 0.12 })
-        .fromTo(fades, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, 0.3)
+        .timeline({ defaults: { ease: 'expo.out' }, delay: 0.05 })
+        .fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: 0.1 })
+        .fromTo(fades, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.2)
+        .fromTo(
+          panels,
+          { clipPath: 'inset(100% 0% 0% 0%)', y: 60 },
+          { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 1.3, stagger: 0.09, clearProps: 'clipPath,y' },
+          0.25,
+        )
     })
     return () => mm.revert()
-  }, [isRevealed])
+  }, [isRevealed, ready])
 
   return (
     <main ref={pageRef} className={styles.page}>
       <title>Categories — Reem Samy</title>
-      <section className={styles.hero} aria-labelledby="categories-title">
-        <div className={`container ${styles.heroInner}`}>
-          <div className={styles.titles}>
+      <section className={`container ${styles.stage}`} aria-labelledby="categories-title">
+        <header className={styles.head}>
+          <div className={styles.heading}>
             <div data-hero="fade">
               <SectionLabel>Browse by discipline</SectionLabel>
             </div>
@@ -63,44 +68,39 @@ export function CategoriesPage() {
               </span>
             </h1>
           </div>
-          <div className={styles.aside} data-hero="fade">
-            {result.status === 'ready' && (
-              <p className={styles.summary}>
-                <span className={styles.figure}>{String(populated.length).padStart(2, '0')}</span> disciplines with
-                work to see, <span className={styles.figure}>{String(total).padStart(2, '0')}</span> published
-                projects in all. Pick one to open its projects.
-              </p>
-            )}
-            <Button to={ROUTES.projects} variant="outline" icon="arrow">
-              View all work
-            </Button>
-          </div>
+          {ready && (
+            <p className={styles.meta} data-hero="fade">
+              <span>
+                <b>{pad(populated.length)}</b> disciplines
+              </span>
+              <span>
+                <b>{pad(total)}</b> projects
+              </span>
+              <span className={styles.hint}>Hover or tap a card to open it</span>
+            </p>
+          )}
+        </header>
+
+        <div className={styles.gallery}>
+          {result.status === 'loading' && (
+            <p className={styles.status} role="status">
+              Loading categories…
+            </p>
+          )}
+          {result.status === 'error' && (
+            <div className={styles.status} role="alert">
+              <p>The categories couldn’t be loaded right now.</p>
+              <Button variant="outline" icon="none" onClick={result.retry}>
+                Try again
+              </Button>
+            </div>
+          )}
+          {result.status === 'ready' && populated.length === 0 && (
+            <p className={styles.status}>No categories have been published yet.</p>
+          )}
+          {ready && <CategoryAccordion categories={populated} />}
         </div>
       </section>
-
-      {result.status === 'loading' && (
-        <p className={`container ${styles.status}`} role="status">
-          Loading categories…
-        </p>
-      )}
-      {result.status === 'error' && (
-        <div className={`container ${styles.status}`} role="alert">
-          <p>The categories couldn’t be loaded right now.</p>
-          <Button variant="outline" icon="none" onClick={result.retry}>
-            Try again
-          </Button>
-        </div>
-      )}
-      {result.status === 'ready' && categories.length === 0 && (
-        <p className={`container ${styles.status}`}>No categories have been published yet.</p>
-      )}
-      {result.status === 'ready' && categories.length > 0 && (
-        <>
-          {populated.length > 0 && <CategoryStrip categories={populated} total={total} />}
-          <CategoryIndex categories={categories} />
-        </>
-      )}
-      <ContactCta />
     </main>
   )
 }

@@ -81,6 +81,14 @@ export const LOCAL_PROJECTS: LocalProject[] = [
 
 export const HIDDEN_PROJECT_SLUGS: ReadonlySet<string> = new Set(['reem-identity', 'maison-elise', 'neon-rings-series'])
 
+export const HIDDEN_CATEGORY_SLUGS: ReadonlySet<string> = new Set([
+  'motion-graphics-animation',
+  'photography',
+  'digital-illustration-concept-art',
+])
+
+export const isPublicCategory = (slug: string | null | undefined) => Boolean(slug) && !HIDDEN_CATEGORY_SLUGS.has(slug as string)
+
 export const isPublicProject = (slug: string | null | undefined) => Boolean(slug) && !HIDDEN_PROJECT_SLUGS.has(slug as string)
 
 export const localProject = (slug: string) => LOCAL_PROJECTS.find((project) => project.slug === slug) ?? null

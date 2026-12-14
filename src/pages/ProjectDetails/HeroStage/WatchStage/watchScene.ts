@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
-import { roundedRect, screenGeometry, strapGeometry } from '../../../../utils/shapes'
+import { screenGeometry } from '../../../../utils/shapes'
+import { createWatchModel, WATCH_SCREEN_Z } from '../../../../utils/watchModel'
 
 export interface WatchScreenSource {
   src: string
@@ -33,7 +33,6 @@ interface Pose {
 }
 
 const SCREEN_WIDTH = 0.82
-const CASE_WIDTH = 1
 const TRANSITION = 0.6
 const HALF = TRANSITION / 2
 
@@ -125,50 +124,13 @@ export function createWatchScene(host: HTMLElement, options: WatchSceneOptions):
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 50)
   camera.position.set(0, 0, 7.2)
 
-  const caseHeight = CASE_WIDTH + 0.17
   const screenHeight = SCREEN_WIDTH / (560 / 668)
   const watch = new THREE.Group()
   scene.add(watch)
 
-  const metal = new THREE.MeshPhysicalMaterial({
-    color: 0x1c1d22,
-    metalness: 0.9,
-    roughness: 0.28,
-    clearcoat: 0.6,
-    clearcoatRoughness: 0.2,
-  })
-  const glass = new THREE.MeshPhysicalMaterial({
-    color: 0x040406,
-    metalness: 0,
-    roughness: 0.04,
-    clearcoat: 1,
-    clearcoatRoughness: 0.02,
-  })
-  const strapMaterial = new THREE.MeshStandardMaterial({ color: 0x17181d, roughness: 0.82, metalness: 0.05 })
-  const accent = new THREE.MeshStandardMaterial({ color: 0xff641c, roughness: 0.35, metalness: 0.4 })
-
-  const caseGeometry = new THREE.ExtrudeGeometry(roundedRect(CASE_WIDTH - 0.08, caseHeight - 0.08, 0.2), {
-    depth: 0.2,
-    bevelEnabled: true,
-    bevelThickness: 0.07,
-    bevelSize: 0.04,
-    bevelSegments: 8,
-    curveSegments: 24,
-  })
-  caseGeometry.translate(0, 0, -0.2)
-  const body = new THREE.Mesh(caseGeometry, metal)
-  watch.add(body)
-
-  const glassGeometry = new THREE.ExtrudeGeometry(roundedRect(CASE_WIDTH - 0.1, caseHeight - 0.1, 0.19), {
-    depth: 0.01,
-    bevelEnabled: true,
-    bevelThickness: 0.035,
-    bevelSize: 0.03,
-    bevelSegments: 6,
-    curveSegments: 24,
-  })
-  glassGeometry.translate(0, 0, 0.04)
-  watch.add(new THREE.Mesh(glassGeometry, glass))
+  const model = createWatchModel('open', 24)
+  watch.add(model.group)
+  const crown = model.crown
 
   const loader = new THREE.TextureLoader()
   const placeholder = new THREE.DataTexture(new Uint8Array([9, 8, 18, 255]), 1, 1)
@@ -191,47 +153,11 @@ export function createWatchScene(host: HTMLElement, options: WatchSceneOptions):
     toneMapped: false,
   })
   const screen = new THREE.Mesh(screenGeometry(SCREEN_WIDTH, screenHeight, 0.07), screenMaterial)
-  screen.position.z = 0.088
+  screen.position.z = WATCH_SCREEN_Z
   watch.add(screen)
 
-  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.12, 48), metal)
-  crown.rotation.z = Math.PI / 2
-  crown.position.set(CASE_WIDTH / 2 + 0.04, 0.2, -0.08)
-  watch.add(crown)
-  const crownRing = new THREE.Mesh(new THREE.TorusGeometry(0.086, 0.012, 12, 48), accent)
-  crownRing.rotation.y = Math.PI / 2
-  crownRing.position.set(CASE_WIDTH / 2 + 0.1, 0.2, -0.08)
-  watch.add(crownRing)
-  const button = new THREE.Mesh(new RoundedBoxGeometry(0.05, 0.26, 0.09, 4, 0.02), metal)
-  button.position.set(CASE_WIDTH / 2 + 0.005, -0.16, -0.08)
-  watch.add(button)
-
-  const strapWidth = CASE_WIDTH * 0.8
-  const upper = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, caseHeight / 2 - 0.12, -0.1),
-    new THREE.Vector3(0, caseHeight / 2 + 0.2, -0.16),
-    new THREE.Vector3(0, caseHeight / 2 + 0.5, -0.42),
-    new THREE.Vector3(0, caseHeight / 2 + 0.66, -0.9),
-    new THREE.Vector3(0, caseHeight / 2 + 0.62, -1.4),
-  ])
-  const lower = new THREE.CatmullRomCurve3(
-    upper.points.map((point) => new THREE.Vector3(point.x, -point.y, point.z)),
-  )
-  const upperStrap = new THREE.Mesh(strapGeometry(upper, strapWidth, 0.07), strapMaterial)
-  const lowerStrap = new THREE.Mesh(strapGeometry(lower, strapWidth, 0.07), strapMaterial)
-  watch.add(upperStrap, lowerStrap)
-
-  const geometries = [
-    caseGeometry,
-    glassGeometry,
-    screen.geometry,
-    crown.geometry,
-    crownRing.geometry,
-    button.geometry,
-    upperStrap.geometry,
-    lowerStrap.geometry,
-  ]
-  const materials = [metal, glass, strapMaterial, accent, screenMaterial]
+  const geometries = [screen.geometry]
+  const materials = [screenMaterial]
 
   let targetTime = 0
   let currentTime = 0
@@ -338,7 +264,6 @@ export function createWatchScene(host: HTMLElement, options: WatchSceneOptions):
     )
     watch.position.set(pose.x, pose.y + float, pose.z)
     crown.rotation.x = currentTime * 1.6
-    crownRing.rotation.x = currentTime * 1.6
     updateScreen(currentTime)
     const moving = before !== currentTime || motion
     if (moving || needsRender) {
@@ -388,6 +313,7 @@ export function createWatchScene(host: HTMLElement, options: WatchSceneOptions):
       observer.disconnect()
       geometries.forEach((geometry) => geometry.dispose())
       materials.forEach((material) => material.dispose())
+      model.dispose()
       textures.forEach((texture) => texture.dispose())
       placeholder.dispose()
       envTexture.dispose()

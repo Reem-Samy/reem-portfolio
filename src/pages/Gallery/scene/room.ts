@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+import { createDecor, createTableMaterial, type DecorSlot } from './decor'
 
 export const ACCENT = new THREE.Color('#ff641c')
 export const TABLE_FRONT = 1.3
@@ -70,7 +71,7 @@ function washCanvas() {
 
 export function createEnvironment(renderer: THREE.WebGLRenderer) {
   const envScene = new THREE.Scene()
-  const shell = new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ color: 0x050506, side: THREE.BackSide }))
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ color: 0x0a0604, side: THREE.BackSide }))
   envScene.add(shell)
   const strip = (width: number, height: number, color: THREE.ColorRepresentation, position: THREE.Vector3, look: THREE.Vector3) => {
     const panel = new THREE.Mesh(new THREE.PlaneGeometry(width, height), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }))
@@ -80,10 +81,11 @@ export function createEnvironment(renderer: THREE.WebGLRenderer) {
     return panel
   }
   const panels = [
-    strip(14, 1.2, 0xbfc3cc, new THREE.Vector3(0, 9, 2), new THREE.Vector3(0, 0, 0)),
-    strip(3, 6, 0x6b6f78, new THREE.Vector3(-10, 3, 6), new THREE.Vector3(0, 0, 0)),
-    strip(3, 6, 0x6b6f78, new THREE.Vector3(10, 3, 6), new THREE.Vector3(0, 0, 0)),
-    strip(10, 0.5, 0x8a3a14, new THREE.Vector3(0, -1, 10), new THREE.Vector3(0, 0, 0)),
+    strip(14, 1.2, 0xd8c2a8, new THREE.Vector3(0, 9, 2), new THREE.Vector3(0, 0, 0)),
+    strip(3, 6, 0x8a6a4c, new THREE.Vector3(-10, 3, 6), new THREE.Vector3(0, 0, 0)),
+    strip(3, 6, 0x6f6a66, new THREE.Vector3(10, 3, 6), new THREE.Vector3(0, 0, 0)),
+    strip(10, 0.5, 0xa4501e, new THREE.Vector3(0, -1, 10), new THREE.Vector3(0, 0, 0)),
+    strip(4, 2.5, 0x7a3c16, new THREE.Vector3(0, 2, -10), new THREE.Vector3(0, 0, 0)),
   ]
   const pmrem = new THREE.PMREMGenerator(renderer)
   const target = pmrem.fromScene(envScene, 0.03)
@@ -104,10 +106,11 @@ export interface StationFixture {
 export interface Room {
   fixtures: StationFixture[]
   setPower: (value: number) => void
+  update: (delta: number, focusX: number) => void
   dispose: () => void
 }
 
-export function createRoom(scene: THREE.Scene, stationXs: number[], start: number, end: number, lowPower: boolean): Room {
+export function createRoom(scene: THREE.Scene, stationXs: number[], decorSlots: DecorSlot[], start: number, end: number, lowPower: boolean): Room {
   const disposables: { dispose: () => void }[] = []
   const track = <T extends { dispose: () => void }>(item: T) => {
     disposables.push(item)
@@ -116,13 +119,13 @@ export function createRoom(scene: THREE.Scene, stationXs: number[], start: numbe
   const length = end - start
   const middle = (start + end) / 2
 
-  const floorMaterial = track(new THREE.MeshStandardMaterial({ color: 0x0b0b0d, roughness: 0.42, metalness: 0.35 }))
+  const floorMaterial = track(new THREE.MeshStandardMaterial({ color: 0x0d0907, roughness: 0.48, metalness: 0.25 }))
   const floor = new THREE.Mesh(track(new THREE.PlaneGeometry(length + 60, 60)), floorMaterial)
   floor.rotation.x = -Math.PI / 2
   floor.position.set(middle, FLOOR_Y, 0)
   scene.add(floor)
 
-  const wallMaterial = track(new THREE.MeshStandardMaterial({ color: 0x0d0e11, roughness: 0.94, metalness: 0 }))
+  const wallMaterial = track(new THREE.MeshStandardMaterial({ color: 0x2a1a10, roughness: 0.96, metalness: 0 }))
   const wallHeight = CEILING_Y - FLOOR_Y
   const backWall = new THREE.Mesh(track(new THREE.PlaneGeometry(length + 60, wallHeight)), wallMaterial)
   backWall.position.set(middle, FLOOR_Y + wallHeight / 2, BACK_WALL_Z)
@@ -136,7 +139,7 @@ export function createRoom(scene: THREE.Scene, stationXs: number[], start: numbe
     side.rotation.y = turn
     scene.add(side)
   }
-  const ceilingMaterial = track(new THREE.MeshStandardMaterial({ color: 0x08090b, roughness: 1 }))
+  const ceilingMaterial = track(new THREE.MeshStandardMaterial({ color: 0x0b0806, roughness: 1 }))
   const ceiling = new THREE.Mesh(track(new THREE.PlaneGeometry(length + 60, 60)), ceilingMaterial)
   ceiling.rotation.x = Math.PI / 2
   ceiling.position.set(middle, CEILING_Y, 0)
@@ -151,7 +154,7 @@ export function createRoom(scene: THREE.Scene, stationXs: number[], start: numbe
   wash.position.set(middle, 1.4, BACK_WALL_Z + 0.03)
   scene.add(wash)
 
-  const seamMaterial = track(new THREE.MeshStandardMaterial({ color: 0x15161a, roughness: 0.7, metalness: 0.2 }))
+  const seamMaterial = track(new THREE.MeshStandardMaterial({ color: 0x1c130d, roughness: 0.7, metalness: 0.2 }))
   const seamGeometry = track(new THREE.BoxGeometry(0.035, wallHeight, 0.03))
   for (let x = start - 6; x <= end + 6; x += 4.6) {
     const seam = new THREE.Mesh(seamGeometry, seamMaterial)
@@ -159,13 +162,15 @@ export function createRoom(scene: THREE.Scene, stationXs: number[], start: numbe
     scene.add(seam)
   }
 
-  const tableMaterial = track(new THREE.MeshPhysicalMaterial({ color: 0x131417, roughness: 0.3, metalness: 0.15, clearcoat: 0.5, clearcoatRoughness: 0.35 }))
+  const table = track(createTableMaterial())
+  const tableMaterial = table.material
   const tableLength = length + 4
+  table.setLength(tableLength)
   const top = new THREE.Mesh(track(new RoundedBoxGeometry(tableLength, 0.12, TABLE_FRONT - TABLE_BACK, 4, 0.03)), tableMaterial)
   top.position.set(middle, -0.06, (TABLE_FRONT + TABLE_BACK) / 2)
   top.receiveShadow = true
   scene.add(top)
-  const legMaterial = track(new THREE.MeshStandardMaterial({ color: 0x0c0d10, roughness: 0.6, metalness: 0.4 }))
+  const legMaterial = track(new THREE.MeshStandardMaterial({ color: 0x16100b, roughness: 0.6, metalness: 0.2 }))
   const legGeometry = track(new THREE.BoxGeometry(0.16, -FLOOR_Y - 0.12, 1.7))
   const legCount = Math.max(2, Math.round(tableLength / 9) + 1)
   for (let index = 0; index < legCount; index += 1) {
@@ -253,13 +258,18 @@ export function createRoom(scene: THREE.Scene, stationXs: number[], start: numbe
     }
   })
 
+  const decor = track(createDecor(scene, decorSlots, BACK_WALL_Z, lowPower))
+  let power = 0
+
   return {
     fixtures,
     setPower: (value) => {
+      power = value
       stripMaterial.opacity = value * 0.9
       floorGlowMaterial.opacity = value * 0.32
       washMaterial.opacity = value
     },
+    update: (delta, focusX) => decor.update(delta, focusX, power),
     dispose: () => {
       for (const item of disposables) item.dispose()
     },

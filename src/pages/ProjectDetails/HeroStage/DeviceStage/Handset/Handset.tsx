@@ -26,7 +26,9 @@ export function Handset({ landscape, children }: HandsetProps) {
       <span className={styles.button} data-button="power" aria-hidden="true" />
       <div className={styles.body}>
         {children}
-        <span className={styles.sensor} aria-hidden="true" />
+        <span className={styles.island} aria-hidden="true">
+          <span className={styles.lens} />
+        </span>
       </div>
     </div>
   )

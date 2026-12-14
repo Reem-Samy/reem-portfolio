@@ -105,7 +105,7 @@ export type ShowcaseBlock =
   | { type: 'deck'; heading: SectionHeading; screens: ShowcaseImage[] }
   | { type: 'phones'; heading: SectionHeading; screens: ShowcaseImage[] }
   | { type: 'cockpit'; heading: SectionHeading; modes: CockpitMode[] }
-  | { type: 'device'; heading: SectionHeading; device: 'watch' | 'landscape'; screens: ShowcaseImage[] }
+  | { type: 'device'; heading: SectionHeading; device: 'watch' | 'landscape' | 'tablet'; screens: ShowcaseImage[] }
   | { type: 'storyboard'; heading: SectionHeading; panels: StoryPanel[] }
   | { type: 'flow'; heading: SectionHeading; steps: FlowStep[] }
   | { type: 'sitemap'; heading: SectionHeading; root: string; branches: SiteBranch[] }

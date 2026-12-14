@@ -74,7 +74,7 @@ export const cookingGameShowcase: ProjectShowcase = {
   blocks: [
     {
       type: 'device',
-      device: 'landscape',
+      device: 'tablet',
       heading: {
         label: 'The game',
         title: ['A kitchen', 'in your hands.'],

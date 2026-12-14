@@ -88,7 +88,7 @@ export function createShowroomScene(canvas: HTMLCanvasElement, stations: Showroo
   renderer.toneMappingExposure = 1.05
 
   const scene = new THREE.Scene()
-  const background = new THREE.Color(0x050507)
+  const background = new THREE.Color(0x080504)
   scene.background = background
   scene.fog = new THREE.Fog(background, 16, 46)
   const environment = createEnvironment(renderer)
@@ -99,9 +99,9 @@ export function createShowroomScene(canvas: HTMLCanvasElement, stations: Showroo
   const kit = new DeviceKit()
   const store = new TextureStore(renderer)
 
-  const hemisphere = new THREE.HemisphereLight(0xa9b0c0, 0x0a0a0c, 0)
+  const hemisphere = new THREE.HemisphereLight(0xffc896, 0x1a0e07, 0)
   scene.add(hemisphere)
-  const key = new THREE.SpotLight(0xffffff, 0, 0, 0.55, 0.9, 0)
+  const key = new THREE.SpotLight(0xffe4c8, 0, 0, 0.55, 0.9, 0)
   scene.add(key, key.target)
   const spots = Array.from({ length: SPOT_POOL }, () => {
     const spot = new THREE.SpotLight(ACCENT, 0, 0, 0.34, 0.85, 1.1)
@@ -121,9 +121,22 @@ export function createShowroomScene(canvas: HTMLCanvasElement, stations: Showroo
   })
   const start = built[0]?.x ?? 0
   const end = built[built.length - 1]?.x ?? 0
+  const decorSlots = built.slice(0, -1).map((station, index) => {
+    const next = built[index + 1]
+    const left = station.x + station.build.width / 2
+    const right = next.x - next.build.width / 2
+    return { x: (left + right) / 2, room: right - left }
+  })
+  if (built.length > 0) {
+    const first = built[0]
+    const last = built[built.length - 1]
+    decorSlots.unshift({ x: first.x - first.build.width / 2 - 1.05, room: 1.5 })
+    decorSlots.push({ x: last.x + last.build.width / 2 + 1.05, room: 1.5 })
+  }
   const room: Room = createRoom(
     scene,
     built.map((station) => station.x),
+    decorSlots,
     start - (built[0]?.build.width ?? 0) / 2,
     end + (built[built.length - 1]?.build.width ?? 0) / 2,
     lowPower,
@@ -516,6 +529,7 @@ export function createShowroomScene(canvas: HTMLCanvasElement, stations: Showroo
       cooldown = Math.max(0, cooldown - delta)
       emitExplore()
     }
+    room.update(reduced ? 0 : delta, current.target.x)
     renderer.render(scene, camera)
   }
   frame = requestAnimationFrame(tick)

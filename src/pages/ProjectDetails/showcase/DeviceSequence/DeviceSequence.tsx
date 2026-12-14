@@ -8,7 +8,7 @@ import styles from './DeviceSequence.module.css'
 interface DeviceSequenceProps {
   id: string
   heading: SectionHeading
-  device: 'watch' | 'landscape'
+  device: 'watch' | 'landscape' | 'tablet'
   screens: ShowcaseImage[]
 }
 
@@ -36,7 +36,18 @@ export function DeviceSequence({ id, heading, device, screens }: DeviceSequenceP
                 <span className={styles.button} aria-hidden="true" />
               </>
             )}
-            {device === 'landscape' && <span className={styles.notch} aria-hidden="true" />}
+            {device === 'landscape' && (
+              <span className={styles.island} aria-hidden="true">
+                <span className={styles.lens} />
+              </span>
+            )}
+            {device === 'tablet' && (
+              <>
+                <span className={styles.cradle} aria-hidden="true" />
+                <span className={styles.dock} aria-hidden="true" />
+                <span className={styles.tabletCamera} aria-hidden="true" />
+              </>
+            )}
             <div className={styles.screen}>
               {screens.map((screen, index) => {
                 const tall = screen.height / screen.width > 1.12 / ratio
